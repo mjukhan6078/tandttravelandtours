@@ -16,7 +16,7 @@ type PageHeroProps = {
 export default function PageHero({ title, subtitle, eyebrow, parent }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-navy">
-      <Image src="/makka.jpg" alt="" fill sizes="100vw" className="-z-20 object-cover opacity-25" />
+      <Image src="/makka.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover opacity-25" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-primary/70" aria-hidden />
       <div className="container-site py-16 md:py-24">
         <AnimatedSection>
