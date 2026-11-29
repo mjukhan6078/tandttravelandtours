@@ -90,7 +90,7 @@ export default function SiteFooter() {
             <Image src="/images/logo.png" alt={SITE_NAME} width={758} height={329} className="h-12 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Karachi travel agency for Umrah, Hajj, visas, flights, hotels, ziaraat and
+            Karachi-based travel agency for Umrah, Hajj, visas, flights, hotels, ziaraat and
             transport.
           </p>
           <button
