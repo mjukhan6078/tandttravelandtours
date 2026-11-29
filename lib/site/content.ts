@@ -174,7 +174,7 @@ export const whyUs: { title: string; text: string; icon: IconKey }[] = [
     icon: "wallet",
   },
   {
-    title: "Talk to a person",
+    title: "Free Consultation",
     text: "Message our team on WhatsApp before, during and after your trip.",
     icon: "headset",
   },

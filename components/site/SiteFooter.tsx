@@ -20,7 +20,7 @@ const trust = [
   { icon: ShieldCheck, title: "Licensed agency", text: "Government licence G.L# 5481" },
   { icon: FileCheck2, title: "Visa paperwork", text: "We prepare the forms and book appointments" },
   { icon: Clock, title: "10+ years experience", text: "Serving pilgrims worldwide" },
-  { icon: Headset, title: "Talk to a person", text: "Our team answers on WhatsApp" },
+  { icon: Headset, title: "Free Consultation", text: "Our team answers on WhatsApp" },
 ];
 
 export default function SiteFooter() {
