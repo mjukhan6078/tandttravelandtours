@@ -215,26 +215,248 @@ export const testimonials = [
   },
 ];
 
-export const faqs = [
+export const FAQ_GROUPS = ["Umrah Packages", "Umrah Visa", "Flight Tickets", "Hotels, Transport and Ziyarat", "Booking, Payment and Cancellation", "Travel Tips and About Us"] as const;
+
+export const faqs: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[] = [
   {
-    q: "What is included in the packages?",
-    a: "Our packages include flights, hotel, breakfast, visa processing, airport transfers and guided ziaraat.",
+    group: "Umrah Packages",
+    q: "What is included in your Umrah packages?",
+    a: "Our packages usually include the Umrah visa, return air tickets, hotel stay in Makkah and Madinah, and transport between Jeddah, Makkah and Madinah. Ziyarat and meals are added depending on the package. We share a written list of inclusions before you pay.",
   },
   {
+    group: "Umrah Packages",
+    q: "What types of packages do you offer?",
+    a: "We offer economy, standard and premium packages, with 3-star to 5-star hotels. We also arrange family, group and custom packages to fit your budget and dates.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "Can I customize my package?",
+    a: "Yes. You can choose your travel dates, airline, hotels, number of nights in each city and room type. Use our Umrah Builder or message us on WhatsApp.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "How many days are your packages?",
+    a: "Our most popular packages are 13, 15, 20 and 28 days. Custom durations are also available.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "What is room sharing (quad, triple, double)?",
+    a: "It means how many people share one room. Quad is 4 people, triple is 3 and double is 2. Fewer people per room costs more.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "How far are the hotels from the Haram?",
+    a: "It depends on the package. Economy hotels are usually farther away and may include a shuttle, while premium hotels are within walking distance. We tell you the exact hotel name and distance before booking.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "Do you offer Umrah packages for families and groups?",
+    a: "Yes. We plan family and group trips, and we can keep your group together in flights, hotels and transport.",
+  },
+  {
+    group: "Umrah Packages",
+    q: "Do you arrange Umrah during Ramadan?",
+    a: "Yes. Ramadan packages are in very high demand, so we recommend booking at least 2 to 3 months in advance.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "Can I apply for the Umrah visa myself?",
+    a: "Pakistani passport holders cannot apply directly. The Umrah visa must be processed through a licensed Umrah operator. As a government-licensed agency (G.L# 5481), we handle the full process for you.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "What documents are required for the Umrah visa?",
+    a: "A passport valid for at least 6 months, a recent passport-size photo with white background, and a copy of your CNIC. For children and families, a B-Form or Family Registration Certificate may be needed. We share the full checklist when you book.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "How long does visa processing take?",
+    a: "Usually a few working days after all documents are complete. During peak season, such as Ramadan, it can take longer, so apply early.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "Can I get only the visa without a package?",
+    a: "Under current Saudi rules, hotel and transport bookings are required before the visa is issued. We can arrange a visa with the minimum required bookings. Ask us for the latest options.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "How long is the Umrah visa valid?",
+    a: "Rules change each season. Under the current rules, you must enter Saudi Arabia within a limited time after the visa is issued, and you can stay for a fixed period after arrival. We confirm the exact dates when your visa is issued.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "What is the Nusuk permit?",
+    a: "Nusuk is the official Saudi app for Umrah. You need an Umrah permit through Nusuk to perform Umrah. We guide you on how to get and use it.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "Are any vaccinations required?",
+    a: "Saudi Arabia sets health requirements each season, such as the meningitis vaccine. We tell you the current requirements before you travel.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "Can women travel for Umrah without a mahram?",
+    a: "Women can perform Umrah, including in organized groups. Rules can change, so please ask us about the current requirements for your case.",
+  },
+  {
+    group: "Umrah Visa",
+    q: "Can my Umrah visa be rejected?",
+    a: "Rejections are rare when documents are correct. Common reasons are wrong details, a poor-quality photo or a past overstay in Saudi Arabia. We check your documents before submitting.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Do you book domestic and international flights?",
+    a: "Yes. We book flights within Pakistan and to destinations worldwide on all major airlines.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "How do I get a fare quote?",
+    a: "Send us your route, travel dates and number of passengers on WhatsApp. We will share the best available options.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Why do fares change so often?",
+    a: "Airline fares depend on seat availability and demand. A quoted fare is confirmed only after the ticket is issued, so book early for the best price.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Can you hold a booking before I pay?",
+    a: "Some airlines allow a short hold. The hold time depends on the airline and fare. We will tell you the deadline when we hold your seat.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "What details do I need to give for booking?",
+    a: "Your full name exactly as written on your passport, passport number and expiry date, and your contact number. A wrong spelling can cause problems at the airport.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "How much baggage is allowed?",
+    a: "It depends on the airline and fare type. Your baggage allowance is shown on your ticket, and we mention it in every quote.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Can I change or cancel my ticket?",
+    a: "Yes, subject to the airline's rules. Most fares have change or cancellation charges, and some low fares are non-refundable. We explain the rules before you book.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "How long does a refund take?",
+    a: "Refunds are processed by the airline and usually take a few weeks. Airline and agency service charges may be deducted.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Do you offer group bookings?",
+    a: "Yes. We arrange group fares for families, Umrah groups, students and companies.",
+  },
+  {
+    group: "Flight Tickets",
+    q: "Do you arrange tickets for Saudi Arabia, the UAE and other Gulf countries?",
+    a: "Yes. These are among our most booked routes.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "Can I book only hotels in Makkah and Madinah?",
+    a: "Yes. We book hotels separately, from budget options to hotels next to the Haram.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "What are check-in and check-out times?",
+    a: "Most hotels in Makkah and Madinah check in around 4 PM and check out around 12 PM. Early check-in or late check-out depends on availability and may cost extra.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "Is food included in the hotel?",
+    a: "It depends on the package. Some include breakfast and some are room-only. We mention meals clearly in your package details.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "Do you provide airport pick-up and drop-off?",
+    a: "Yes. We arrange transfers from Jeddah or Madinah airport to your hotel and back, plus Makkah to Madinah travel by bus, private car or Haramain train.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "What is the shuttle service?",
+    a: "Some hotels that are farther from the Haram offer a free shuttle bus to and from the Haram at set times.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "Do you arrange ziyarat?",
+    a: "Yes. We arrange guided ziyarat of the holy sites in Makkah and Madinah, by group or private vehicle.",
+  },
+  {
+    group: "Hotels, Transport and Ziyarat",
+    q: "Can I extend my hotel stay after arrival?",
+    a: "Usually yes, subject to hotel availability and your visa validity. Contact us as early as possible.",
+  },
+  {
+    group: "Booking, Payment and Cancellation",
     q: "How far in advance should I book?",
-    a: "Book at least 2 to 3 months ahead to get the best choice of hotels and rates.",
+    a: "For Umrah, book at least 1 to 2 months ahead, and 2 to 3 months ahead for Ramadan and school holidays. For flights, earlier booking usually means a lower fare.",
   },
   {
-    q: "Do you provide group discounts?",
-    a: "Yes, we offer special discounts for groups of 10 or more pilgrims.",
+    group: "Booking, Payment and Cancellation",
+    q: "How do I book with you?",
+    a: "Message us on WhatsApp or visit our office. We share a quote, you confirm, submit your documents and payment, and we send your confirmation.",
   },
   {
+    group: "Booking, Payment and Cancellation",
     q: "What payment methods do you accept?",
-    a: "We accept bank transfers, credit cards and digital payment apps.",
+    a: "Cash at our office, and bank transfer to our Meezan Bank business account. Always pay only to the official company account and keep your receipt.",
   },
   {
-    q: "Is travel insurance included?",
-    a: "Travel insurance is optional, but we recommend it, and we can arrange it for you.",
+    group: "Booking, Payment and Cancellation",
+    q: "Do I need to pay in full at the time of booking?",
+    a: "Flight tickets must be paid in full before issue. For Umrah packages, an advance payment confirms your booking, and we tell you when the balance is due before departure.",
+  },
+  {
+    group: "Booking, Payment and Cancellation",
+    q: "Do you offer group discounts?",
+    a: "Yes. Special rates are available for groups and families. Contact us with your group size for a custom quote.",
+  },
+  {
+    group: "Booking, Payment and Cancellation",
+    q: "What is your cancellation policy?",
+    a: "Charges depend on how close to departure you cancel. Visa fees are non-refundable once the visa is issued. Airline and hotel charges follow their own rules. We give you the full terms in writing before you pay.",
+  },
+  {
+    group: "Booking, Payment and Cancellation",
+    q: "Will I get a receipt and written confirmation?",
+    a: "Yes. You receive a payment receipt and a written booking confirmation for every service.",
+  },
+  {
+    group: "Booking, Payment and Cancellation",
+    q: "Is your agency licensed?",
+    a: "Yes. T&T Travel & Tours is a government-licensed travel agency, G.L# 5481.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "What should I carry for Umrah?",
+    a: "Your passport, printed visa and tickets, hotel vouchers, ihram for men, comfortable footwear, personal medicines with prescriptions, and some Saudi riyals in cash. We share a full checklist before departure.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "Can I take Zamzam water back to Pakistan?",
+    a: "Most airlines allow one 5-litre Zamzam bottle per passenger, bought at the airport or approved outlets. Rules depend on the airline, so we confirm this with your ticket.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "What if I face a problem during my trip?",
+    a: "Our team is available on WhatsApp throughout your trip for help with hotels, transport or flights.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "Do you provide guidance on how to perform Umrah?",
+    a: "Yes. We brief you before departure and can share a step-by-step Umrah guide.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "Where is your office?",
+    a: "S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad, Karachi. You are welcome to visit us during office hours.",
+  },
+  {
+    group: "Travel Tips and About Us",
+    q: "How can I contact you?",
+    a: "Call or WhatsApp us at +92 300 2062324, or email info@tandttravelandtours.com.",
   },
 ];
 

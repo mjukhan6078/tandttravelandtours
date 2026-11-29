@@ -51,7 +51,13 @@ export default function FaqSection({ limit, showViewAll = false }: FaqSectionPro
 
         <AnimatedSection delay={0.1}>
           <Accordion type="single" collapsible defaultValue="item-0" className="space-y-3">
-            {items.map((faq, idx) => (
+            {items.map((faq, idx) => [
+              // Group heading before the first question of each group (full list only).
+              !limit && faq.group !== items[idx - 1]?.group && (
+                <h3 key={faq.group} className="pt-6 text-sm font-bold uppercase tracking-wide text-primary first:pt-0">
+                  {faq.group}
+                </h3>
+              ),
               <AccordionItem
                 key={faq.q}
                 value={`item-${idx}`}
@@ -63,8 +69,8 @@ export default function FaqSection({ limit, showViewAll = false }: FaqSectionPro
                 <AccordionContent className="text-[15px] leading-relaxed text-muted-foreground">
                   {faq.a}
                 </AccordionContent>
-              </AccordionItem>
-            ))}
+              </AccordionItem>,
+            ])}
           </Accordion>
           {showViewAll && (
             <Link
