@@ -101,8 +101,8 @@ function transportSection() {
     .join("\n");
   const routes = transportRoutes
     .map((r) => {
-      const rates = transportVehicles.map((v) => `${v.name} ${pkr(r.rates[v.id])}`).join(", ");
-      return `- ${r.from} → ${r.to}${r.group === "ziaraat" ? " (tour)" : " (either direction)"}, ${r.duration}. ${r.note} Per vehicle per trip: ${rates}.`;
+      const rates = transportVehicles.map((v) => `${v.name} SAR ${r.sar[v.id]} (${pkr(r.rates[v.id])})`).join(", ");
+      return `- ${r.from} → ${r.to}${r.group === "ziaraat" ? " (tour)" : ""}, ${r.duration}. ${r.note} Per vehicle per trip: ${rates}.`;
     })
     .join("\n");
   return `## Transport in Saudi Arabia\nVehicles:\n${vehicles}\nRoutes:\n${routes}`;
@@ -117,7 +117,7 @@ function visaSection() {
         .join("; ");
       return `## ${v.name}
 ${v.tagline}. Eligibility: ${v.eligibility}
-${facts}. Fee: ${pkr(v.fee)} ${v.feeNote}.
+${facts}. Fee: ${v.feeSar ? `SAR ${v.feeSar} (${pkr(v.fee)})` : pkr(v.fee)} ${v.feeNote}.
 Documents: ${docs}
 ${v.notes.map((n) => `- ${n}`).join("\n")}`;
     })
@@ -128,7 +128,7 @@ function ziaraatSection() {
   const rows = ziaraatTours
     .map(
       (t) =>
-        `- ${t.name} (${t.duration}): ${t.summary} ${pkr(t.pricePerPerson)} per person on a shared guided tour. Includes ${t.includes.join(", ")}. Stops: ${t.stops.map((s) => s.name).join(", ")}.`
+        `- ${t.name} (${t.duration}): ${t.summary} SAR ${t.sharedSar} (${pkr(t.pricePerPerson)}) per person on a shared tour; a private tour is priced per vehicle. Includes ${t.includes.join(", ")}. Stops: ${t.stops.map((s) => s.name).join(", ")}.`
     )
     .join("\n");
   return `## Ziaraat tours\n${rows}\nA private ziaraat by vehicle is priced from the transport rates above.`;

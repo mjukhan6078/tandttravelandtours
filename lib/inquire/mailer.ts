@@ -98,7 +98,9 @@ export async function emailInquiry(r: InquiryRecord): Promise<void> {
   });
   const wa = `https://wa.me/${whatsAppNumber(r.phone)}`;
   const tel = `tel:${r.phone.replace(/[^\d+]/g, "")}`;
-  const subject = `[Website] ${title}: ${r.name}${r.interest && !isBuilder ? ` (${r.interest})` : ""} · ${r.phone}`;
+  const subject = `[Website] ${title}: ${r.name}${r.interest && !isBuilder ? ` (${r.interest})` : ""} · ${r.phone}${
+    r.channel === "whatsapp" ? " · sent on WhatsApp" : ""
+  }`;
   const nextStep = isBuilder
     ? "Reply on WhatsApp, confirm hotel availability and send the final price. The estimate uses the website's rates."
     : "Reply to the customer on WhatsApp or by phone.";

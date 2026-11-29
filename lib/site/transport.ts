@@ -1,14 +1,16 @@
 /**
- * Routes and vehicles shown on /services/transport.
+ * Routes and vehicles shown on /services/transport and priced in the Umrah builder.
  *
- * ⚠️ SAMPLE RATES — every PKR figure below is a dummy value. Replace with T&T's
- * real per-trip rates, check the vehicle line-up, then set
- * TRANSPORT_IS_PLACEHOLDER to false (it controls the "sample rates" notice).
+ * Rates are Muhabiya Transport's standard price list (valid until 31 January), in
+ * SAR per vehicle per trip. `rates` holds the PKR figure at SAR_TO_PKR.
  */
 
 export const TRANSPORT_IS_PLACEHOLDER = false;
 
-export type VehicleId = "sedan" | "h1" | "gmc" | "hiace" | "coaster" | "bus";
+/** PKR per Saudi riyal used for every transport price. */
+export const SAR_TO_PKR = 76;
+
+export type VehicleId = "sedan" | "h1" | "gmc" | "hiace" | "coaster";
 
 export type TransportVehicle = {
   id: VehicleId;
@@ -19,55 +21,13 @@ export type TransportVehicle = {
   perks: string[];
 };
 
+/** Smallest first: the builder picks the first vehicle that seats the group. */
 export const transportVehicles: TransportVehicle[] = [
-  {
-    id: "sedan",
-    name: "Sedan",
-    model: "Toyota Camry or similar",
-    seats: 4,
-    bags: 2,
-    perks: ["Private car", "Air-conditioned"],
-  },
-  {
-    id: "h1",
-    name: "Family van",
-    model: "Hyundai H1 / Staria",
-    seats: 7,
-    bags: 6,
-    perks: ["Room for luggage", "Air-conditioned"],
-  },
-  {
-    id: "gmc",
-    name: "GMC",
-    model: "GMC Yukon or similar",
-    seats: 7,
-    bags: 4,
-    perks: ["Premium SUV", "Leather seats"],
-  },
-  {
-    id: "hiace",
-    name: "Hiace",
-    model: "Toyota Hiace",
-    seats: 11,
-    bags: 10,
-    perks: ["Small groups", "Air-conditioned"],
-  },
-  {
-    id: "coaster",
-    name: "Coaster",
-    model: "Toyota Coaster",
-    seats: 20,
-    bags: 20,
-    perks: ["Mini-bus", "Group luggage hold"],
-  },
-  {
-    id: "bus",
-    name: "Coach bus",
-    model: "Full-size coach",
-    seats: 45,
-    bags: 45,
-    perks: ["Large groups", "Luggage hold"],
-  },
+  { id: "sedan", name: "Camry", model: "Toyota Camry or similar", seats: 3, bags: 3, perks: ["Private car", "Air-conditioned"] },
+  { id: "h1", name: "Staria", model: "Hyundai Staria", seats: 7, bags: 10, perks: ["Family van", "Room for luggage"] },
+  { id: "gmc", name: "GMC", model: "GMC Yukon or similar", seats: 7, bags: 7, perks: ["Premium SUV", "Leather seats"] },
+  { id: "hiace", name: "Grand Cabin", model: "Toyota Hiace Grand Cabin", seats: 10, bags: 15, perks: ["Small groups", "Air-conditioned"] },
+  { id: "coaster", name: "Coaster", model: "Toyota Coaster", seats: 15, bags: 25, perks: ["Mini-bus", "Group luggage hold"] },
 ];
 
 export type RouteGroup = "airport" | "intercity" | "ziaraat";
@@ -75,7 +35,7 @@ export type RouteGroup = "airport" | "intercity" | "ziaraat";
 export const ROUTE_GROUPS: { id: RouteGroup; label: string }[] = [
   { id: "airport", label: "Airport transfers" },
   { id: "intercity", label: "Between cities" },
-  { id: "ziaraat", label: "Ziaraat tours" },
+  { id: "ziaraat", label: "Ziaraat and day trips" },
 ];
 
 export type TransportRoute = {
@@ -87,13 +47,26 @@ export type TransportRoute = {
   distanceKm?: number;
   duration: string;
   note: string;
-  /** Note for the return direction (airport and between-city routes run both ways). */
-  backNote?: string;
-  /** PKR per vehicle, per trip. */
+  /** SAR per vehicle, per trip. */
+  sar: Record<VehicleId, number>;
+  /** PKR per vehicle, per trip (sar × SAR_TO_PKR). */
   rates: Record<VehicleId, number>;
 };
 
-export const transportRoutes: TransportRoute[] = [
+/** SAR in the price list's column order: Camry, Staria, Grand Cabin, Coaster, GMC. */
+type SarRow = [number, number, number, number, number];
+
+type RouteSpec = Omit<TransportRoute, "sar" | "rates"> & {
+  sar: SarRow;
+  /** The return direction (from ↔ to), unless the route is one-way or a tour. */
+  back?: { note: string; sar: SarRow };
+};
+
+const toRates = ([sedan, h1, hiace, coaster, gmc]: SarRow) => ({ sedan, h1, hiace, coaster, gmc });
+const toPkr = (sar: Record<VehicleId, number>) =>
+  Object.fromEntries(Object.entries(sar).map(([k, v]) => [k, v * SAR_TO_PKR])) as Record<VehicleId, number>;
+
+const ROUTE_SPECS: RouteSpec[] = [
   {
     id: "jed-makkah",
     group: "airport",
@@ -102,19 +75,18 @@ export const transportRoutes: TransportRoute[] = [
     distanceKm: 100,
     duration: "~1 h 15 min",
     note: "Meet & greet at arrivals, straight to your Makkah hotel.",
-    backNote: "Pick-up from your Makkah hotel, timed for your flight.",
-    rates: { sedan: 18000, h1: 25000, gmc: 29000, hiace: 34000, coaster: 54000, bus: 90000 },
+    sar: [220, 270, 330, 450, 450],
+    back: { note: "Pick-up from your Makkah hotel, timed for your flight.", sar: [175, 225, 275, 400, 375] },
   },
   {
-    id: "med-airport",
+    id: "jed-makkah-umrah",
     group: "airport",
-    from: "Madinah Airport",
-    to: "Madinah hotel",
-    distanceKm: 20,
-    duration: "~30 min",
-    note: "Meet & greet at arrivals, straight to your Madinah hotel.",
-    backNote: "Pick-up from your Madinah hotel, timed for your flight.",
-    rates: { sedan: 12000, h1: 17000, gmc: 19000, hiace: 23000, coaster: 36000, bus: 60000 },
+    from: "Jeddah Airport",
+    to: "Makkah hotel (Umrah visa)",
+    distanceKm: 100,
+    duration: "~1 h 15 min",
+    note: "Arrival transfer for pilgrims on an Umrah visa, straight to your Makkah hotel.",
+    sar: [250, 300, 350, 500, 500],
   },
   {
     id: "jed-madinah",
@@ -124,8 +96,29 @@ export const transportRoutes: TransportRoute[] = [
     distanceKm: 420,
     duration: "~4 h 15 min",
     note: "Direct from the airport to Madinah, with a rest stop on the way.",
-    backNote: "From your Madinah hotel to Jeddah Airport, with a rest stop on the way.",
-    rates: { sedan: 58000, h1: 81000, gmc: 93000, hiace: 110000, coaster: 174000, bus: 290000 },
+    sar: [425, 475, 575, 850, 850],
+    back: { note: "From your Madinah hotel to Jeddah Airport, with a rest stop on the way.", sar: [375, 425, 525, 800, 800] },
+  },
+  {
+    id: "jed-madinah-umrah",
+    group: "airport",
+    from: "Jeddah Airport",
+    to: "Madinah hotel (Umrah visa)",
+    distanceKm: 420,
+    duration: "~4 h 15 min",
+    note: "Arrival transfer for pilgrims on an Umrah visa, with a rest stop on the way to Madinah.",
+    sar: [500, 550, 650, 950, 950],
+  },
+  {
+    id: "med-airport",
+    group: "airport",
+    from: "Madinah Airport",
+    to: "Madinah hotel",
+    distanceKm: 20,
+    duration: "~30 min",
+    note: "Meet & greet at arrivals, straight to your Madinah hotel.",
+    sar: [125, 175, 275, 350, 275],
+    back: { note: "Pick-up from your Madinah hotel, timed for your flight.", sar: [100, 150, 225, 300, 225] },
   },
   {
     id: "makkah-madinah",
@@ -135,8 +128,37 @@ export const transportRoutes: TransportRoute[] = [
     distanceKm: 450,
     duration: "~4 h 30 min",
     note: "Hotel to hotel, with a rest stop on the way.",
-    backNote: "Hotel to hotel, with a rest stop on the way.",
-    rates: { sedan: 55000, h1: 77000, gmc: 88000, hiace: 105000, coaster: 165000, bus: 275000 },
+    sar: [375, 425, 525, 800, 800],
+    back: { note: "Hotel to hotel, with a rest stop on the way.", sar: [375, 425, 525, 800, 800] },
+  },
+  {
+    id: "makkah-madinah-badr",
+    group: "intercity",
+    from: "Makkah hotel",
+    to: "Madinah hotel (via Badr)",
+    duration: "~6 hours",
+    note: "Hotel to hotel, stopping at Badr on the way to Madinah.",
+    sar: [475, 525, 625, 900, 900],
+  },
+  {
+    id: "makkah-train",
+    group: "intercity",
+    from: "Makkah hotel",
+    to: "Makkah train station",
+    duration: "~20 min",
+    note: "To the Haramain train station in Makkah.",
+    sar: [125, 150, 225, 275, 275],
+    back: { note: "From the Haramain train station to your Makkah hotel.", sar: [125, 150, 225, 275, 275] },
+  },
+  {
+    id: "madinah-train",
+    group: "intercity",
+    from: "Madinah hotel",
+    to: "Madinah train station",
+    duration: "~20 min",
+    note: "To the Haramain train station in Madinah.",
+    sar: [125, 150, 225, 275, 275],
+    back: { note: "From the Haramain train station to your Madinah hotel.", sar: [125, 150, 225, 275, 275] },
   },
   {
     id: "makkah-ziaraat",
@@ -145,7 +167,7 @@ export const transportRoutes: TransportRoute[] = [
     to: "Makkah ziaraat",
     duration: "~3 hours",
     note: "Jabal al-Noor, Jabal Thawr, Mina, Muzdalifah and Arafat, back to your hotel.",
-    rates: { sedan: 15000, h1: 21000, gmc: 24000, hiace: 28500, coaster: 45000, bus: 75000 },
+    sar: [175, 250, 275, 400, 350],
   },
   {
     id: "madinah-ziaraat",
@@ -154,17 +176,39 @@ export const transportRoutes: TransportRoute[] = [
     to: "Madinah ziaraat",
     duration: "~3 hours",
     note: "Masjid Quba, Uhud, Masjid al-Qiblatain and the Seven Mosques, back to your hotel.",
-    rates: { sedan: 13000, h1: 18000, gmc: 21000, hiace: 25000, coaster: 39000, bus: 65000 },
+    sar: [175, 250, 275, 400, 350],
+  },
+  {
+    id: "makkah-taif",
+    group: "ziaraat",
+    from: "Makkah hotel",
+    to: "Taif and back",
+    duration: "Day trip",
+    note: "A day trip to Taif, back to your Makkah hotel.",
+    sar: [400, 450, 575, 850, 850],
+  },
+  {
+    id: "jeddah-taif",
+    group: "ziaraat",
+    from: "Jeddah",
+    to: "Taif and back",
+    duration: "Day trip",
+    note: "A day trip from Jeddah to Taif and back.",
+    sar: [525, 675, 775, 975, 975],
   },
 ];
 
+/** Every bookable direction: airport, between-city and station routes also run back (`<id>~back`). */
+export const transportRoutes: TransportRoute[] = ROUTE_SPECS.flatMap(({ back, sar, ...r }) => {
+  const forward = { ...r, sar: toRates(sar), rates: toPkr(toRates(sar)) };
+  if (!back) return [forward];
+  const ret = toRates(back.sar);
+  return [forward, { ...r, id: `${r.id}~back`, from: r.to, to: r.from, note: back.note, sar: ret, rates: toPkr(ret) }];
+});
+
 export const MAX_PASSENGERS = 60;
 
-/**
- * One choice in the transfer picker on /services/transport. Airport and
- * between-city routes run both ways (same rate); ziaraat tours start and end at
- * the hotel.
- */
+/** One choice in the transfer picker on /services/transport (one per route direction). */
 export type TransferOption = {
   id: string;
   routeId: string;
@@ -176,21 +220,16 @@ export type TransferOption = {
   note: string;
 };
 
-export const transferOptions: TransferOption[] = transportRoutes.flatMap((r) => {
-  const out: TransferOption = {
-    id: r.id,
-    routeId: r.id,
-    group: r.group,
-    from: r.from,
-    to: r.to,
-    distanceKm: r.distanceKm,
-    duration: r.duration,
-    note: r.note,
-  };
-  return r.group === "ziaraat"
-    ? [out]
-    : [out, { ...out, id: `${r.id}~back`, from: r.to, to: r.from, note: r.backNote ?? r.note }];
-});
+export const transferOptions: TransferOption[] = transportRoutes.map((r) => ({
+  id: r.id,
+  routeId: r.id,
+  group: r.group,
+  from: r.from,
+  to: r.to,
+  distanceKm: r.distanceKm,
+  duration: r.duration,
+  note: r.note,
+}));
 
 export const transferById = (id: string) => transferOptions.find((t) => t.id === id)!;
 
@@ -202,7 +241,7 @@ const NEXT_PREFERENCE: RouteGroup[] = ["intercity", "airport", "ziaraat"];
 /** A sensible next transfer: starts where the last one ended, prefers moving on over going back. */
 export function suggestNextTransfer(last: TransferOption): TransferOption {
   const here = endsAt(last);
-  const reverseOfLast = last.id.endsWith("~back") ? last.routeId : `${last.routeId}~back`;
+  const reverseOfLast = last.id.endsWith("~back") ? last.id.slice(0, -"~back".length) : `${last.id}~back`;
   const candidates = transferOptions.filter((t) => t.from === here && t.id !== reverseOfLast && t.id !== last.id);
   for (const g of NEXT_PREFERENCE) {
     const hit = candidates.find((t) => t.group === g);

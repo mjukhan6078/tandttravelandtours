@@ -88,6 +88,11 @@ const TOOL_SPECS: { name: string; description: string; input_schema: Record<stri
           description: '"auto" picks the cheapest vehicle that seats the group.',
         },
         ziaraat: { type: "array", items: { type: "string", enum: CITIES }, description: "Cities to add a ziaraat tour in." },
+        ziaraat_transport: {
+          type: "string",
+          enum: ["shared", "private"],
+          description: '"shared": SAR 15 per person per city. "private": a private vehicle, priced per trip. Default shared.',
+        },
         visa: { type: "boolean", description: "Add the Umrah visa for every traveller." },
         flights: { type: "boolean", description: "Add return flights from Karachi (estimate)." },
       },
@@ -131,6 +136,7 @@ type QuoteInput = {
   transport: "all_transfers" | "none";
   vehicle: VehicleId | "auto";
   ziaraat: CityId[];
+  ziaraat_transport?: "shared" | "private";
   visa: boolean;
   flights: boolean;
 };
@@ -211,6 +217,7 @@ function quote(input: QuoteInput) {
     cars: carsNeeded(vehicleById(vehicleId), guests),
     legVehicles: {},
     ziaraat: [...new Set(input.ziaraat.filter((c) => CITIES.includes(c)))],
+    ziaraatMode: input.ziaraat_transport === "private" ? "private" : "shared",
     visa: input.visa,
     flights: input.flights,
   };

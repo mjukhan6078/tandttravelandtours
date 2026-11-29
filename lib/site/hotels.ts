@@ -20,12 +20,14 @@ export const HOTEL_CITIES: {
   { id: "madinah", name: "Madinah", landmark: "Masjid an-Nabawi" },
 ];
 
-export type RoomType = "double" | "triple" | "quad";
+export type RoomType = "double" | "triple" | "quad" | "quint" | "suite";
 
 export const ROOM_TYPES: { id: RoomType; label: string; guests: number }[] = [
   { id: "double", label: "Double", guests: 2 },
   { id: "triple", label: "Triple", guests: 3 },
   { id: "quad", label: "Quad", guests: 4 },
+  { id: "quint", label: "Quint", guests: 5 },
+  { id: "suite", label: "Suite", guests: 6 },
 ];
 
 export type Hotel = {
@@ -67,7 +69,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 100,
     perks: ["Haram view rooms", "Breakfast included", "Direct mall access"],
-    rates: { double: 95000, triple: 110000, quad: 125000 },
+    rates: { double: 95000, triple: 110000, quad: 125000, quint: 140000, suite: 155000 },
   },
   {
     id: "swissotel-makkah",
@@ -77,7 +79,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 150,
     perks: ["Breakfast included", "Family rooms", "Prayer hall"],
-    rates: { double: 78000, triple: 92000, quad: 105000 },
+    rates: { double: 78000, triple: 92000, quad: 105000, quint: 118000, suite: 131000 },
   },
   {
     id: "pullman-zamzam-makkah",
@@ -87,7 +89,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 150,
     perks: ["Breakfast included", "Kaaba view options"],
-    rates: { double: 72000, triple: 85000, quad: 98000 },
+    rates: { double: 72000, triple: 85000, quad: 98000, quint: 111000, suite: 124000 },
   },
   {
     id: "hilton-suites-makkah",
@@ -97,7 +99,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 200,
     perks: ["Suites with kitchenette", "Breakfast included"],
-    rates: { double: 68000, triple: 80000, quad: 92000 },
+    rates: { double: 68000, triple: 80000, quad: 92000, quint: 104000, suite: 116000 },
   },
   {
     id: "anjum-makkah",
@@ -107,7 +109,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 250,
     perks: ["Breakfast included", "Large family rooms"],
-    rates: { double: 55000, triple: 65000, quad: 75000 },
+    rates: { double: 55000, triple: 65000, quad: 75000, quint: 85000, suite: 95000 },
   },
   {
     id: "elaf-ajyad",
@@ -117,7 +119,7 @@ export const hotels: Hotel[] = [
     stars: 4,
     distanceM: 400,
     perks: ["Walking distance", "Breakfast included"],
-    rates: { double: 32000, triple: 38000, quad: 44000 },
+    rates: { double: 32000, triple: 38000, quad: 44000, quint: 50000, suite: 56000 },
   },
   {
     id: "snood-ajyad",
@@ -127,7 +129,7 @@ export const hotels: Hotel[] = [
     stars: 3,
     distanceM: 700,
     perks: ["Walking distance", "Budget friendly"],
-    rates: { double: 18000, triple: 21000, quad: 24000 },
+    rates: { double: 18000, triple: 21000, quad: 24000, quint: 27000, suite: 30000 },
   },
   {
     id: "kiswah-towers",
@@ -138,7 +140,7 @@ export const hotels: Hotel[] = [
     distanceM: 2000,
     shuttle: true,
     perks: ["24h shuttle to Haram", "Breakfast included"],
-    rates: { double: 22000, triple: 26000, quad: 30000 },
+    rates: { double: 22000, triple: 26000, quad: 30000, quint: 34000, suite: 38000 },
   },
   {
     id: "le-meridien-towers",
@@ -149,7 +151,7 @@ export const hotels: Hotel[] = [
     distanceM: 2500,
     shuttle: true,
     perks: ["Shuttle to Haram", "Breakfast included", "Spacious rooms"],
-    rates: { double: 28000, triple: 33000, quad: 38000 },
+    rates: { double: 28000, triple: 33000, quad: 38000, quint: 43000, suite: 48000 },
   },
 
   // Madinah
@@ -161,7 +163,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 50,
     perks: ["Steps from the Masjid", "Breakfast included"],
-    rates: { double: 85000, triple: 98000, quad: 110000 },
+    rates: { double: 85000, triple: 98000, quad: 110000, quint: 122000, suite: 134000 },
   },
   {
     id: "dar-al-taqwa",
@@ -171,7 +173,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 50,
     perks: ["Masjid view options", "Breakfast included"],
-    rates: { double: 70000, triple: 82000, quad: 94000 },
+    rates: { double: 70000, triple: 82000, quad: 94000, quint: 106000, suite: 118000 },
   },
   {
     id: "anwar-al-madinah",
@@ -182,7 +184,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 100,
     perks: ["Breakfast included", "Family rooms"],
-    rates: { double: 60000, triple: 70000, quad: 80000 },
+    rates: { double: 60000, triple: 70000, quad: 80000, quint: 90000, suite: 100000 },
   },
   {
     id: "madinah-hilton",
@@ -192,7 +194,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 100,
     perks: ["Breakfast included", "Shopping centre below"],
-    rates: { double: 58000, triple: 68000, quad: 78000 },
+    rates: { double: 58000, triple: 68000, quad: 78000, quint: 88000, suite: 98000 },
   },
   {
     id: "elaf-taiba",
@@ -202,7 +204,7 @@ export const hotels: Hotel[] = [
     stars: 4,
     distanceM: 150,
     perks: ["Walking distance", "Breakfast included"],
-    rates: { double: 34000, triple: 40000, quad: 46000 },
+    rates: { double: 34000, triple: 40000, quad: 46000, quint: 52000, suite: 58000 },
   },
   {
     id: "shaza-madina",
@@ -212,7 +214,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 250,
     perks: ["Breakfast included", "Quiet rooms"],
-    rates: { double: 45000, triple: 53000, quad: 61000 },
+    rates: { double: 45000, triple: 53000, quad: 61000, quint: 69000, suite: 77000 },
   },
   {
     id: "pullman-zamzam-madina",
@@ -222,7 +224,7 @@ export const hotels: Hotel[] = [
     stars: 5,
     distanceM: 400,
     perks: ["Breakfast included", "Large rooms"],
-    rates: { double: 38000, triple: 45000, quad: 52000 },
+    rates: { double: 38000, triple: 45000, quad: 52000, quint: 59000, suite: 66000 },
   },
   {
     id: "saja-madinah",
@@ -233,7 +235,7 @@ export const hotels: Hotel[] = [
     distanceM: 1200,
     shuttle: true,
     perks: ["Shuttle to Masjid", "Budget friendly"],
-    rates: { double: 20000, triple: 24000, quad: 28000 },
+    rates: { double: 20000, triple: 24000, quad: 28000, quint: 32000, suite: 36000 },
   },
 ];
 

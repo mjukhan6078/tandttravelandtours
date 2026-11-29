@@ -7,6 +7,7 @@ import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
   MAX_PASSENGERS,
+  SAR_TO_PKR,
   TRANSPORT_IS_PLACEHOLDER,
   findTransfer,
   suggestNextTransfer,
@@ -466,7 +467,8 @@ function VehicleCard({
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <p className="text-xs text-muted-foreground">{priceLabel}</p>
-              <p className="text-xl font-extrabold text-primary">{pkr(price)}</p>
+              <p className="text-xl font-extrabold text-primary">SAR {(price / SAR_TO_PKR).toLocaleString("en-PK")}</p>
+              <p className="text-sm font-bold text-navy">{pkr(price)}</p>
               <p className="mt-0.5 text-xs font-medium text-muted-foreground">
                 {fits
                   ? `≈ ${pkr(price / passengers)} per person`

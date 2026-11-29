@@ -140,6 +140,10 @@ export async function POST(request: Request) {
         { status: 502 }
       );
     }
+  } else if (isEmailConfigured()) {
+    // WhatsApp sends go to the inbox too, so info@ sees every query. The customer
+    // is already in WhatsApp, so a mail failure is only logged.
+    await emailInquiry(record).catch((err) => console.error("[inquire] could not email WhatsApp inquiry", record.id, err));
   }
 
   return NextResponse.json({ ok: true, id: record.id });

@@ -6,6 +6,8 @@
  * change often), then set VISA_IS_PLACEHOLDER to false (it controls the notice).
  */
 
+import { SAR_TO_PKR } from "./transport";
+
 export const VISA_IS_PLACEHOLDER = false;
 
 export type Traveller = "adult" | "child" | "infant";
@@ -33,6 +35,8 @@ export type VisaType = {
   facts: { label: string; value: string }[];
   /** PKR per person. */
   fee: number;
+  /** SAR per person, when the fee is set in riyals (fee is then feeSar × SAR_TO_PKR). */
+  feeSar?: number;
   feeNote: string;
   documents: VisaDocument[];
   notes: string[];
@@ -52,7 +56,8 @@ export const visaTypes: VisaType[] = [
       { label: "Stay", value: "Up to 90 days" },
       { label: "Entry", value: "Single entry" },
     ],
-    fee: 45000,
+    feeSar: 500,
+    fee: 500 * SAR_TO_PKR,
     feeNote: "per person, includes Saudi medical insurance",
     documents: [
       {

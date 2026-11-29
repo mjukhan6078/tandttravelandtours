@@ -1,9 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Clock, Hotel, Info, Landmark, MapPin, Minus, Plus, Users } from "lucide-react";
+import { Check, Clock, Hotel, Info, Landmark, MapPin, Minus, Plus, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
@@ -14,6 +13,8 @@ import {
   type ZiaraatCity,
   type ZiaraatTour,
 } from "@/lib/site/ziaraat";
+import { SAR_TO_PKR, transportRoutes } from "@/lib/site/transport";
+import { bestVehicle, carsNeeded, vehicleById } from "@/lib/site/pricing";
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
 
@@ -101,8 +102,8 @@ export default function ZiaraatBrowser() {
                 </span>
                 <span className="shrink-0 text-right">
                   <span className="block text-xs text-muted-foreground">From</span>
-                  <span className="block text-lg font-extrabold text-primary">{pkr(t.pricePerPerson)}</span>
-                  <span className="block text-xs text-muted-foreground">per person</span>
+                  <span className="block text-lg font-extrabold text-primary">SAR {t.sharedSar}</span>
+                  <span className="block text-xs text-muted-foreground">{pkr(t.pricePerPerson)} per person</span>
                 </span>
               </button>
             );
@@ -179,8 +180,15 @@ function Route({ tour }: { tour: ZiaraatTour }) {
 function BookingCard({ tour }: { tour: ZiaraatTour }) {
   const { openWith } = useInquire();
   const [people, setPeople] = useState(2);
-  const total = tour.pricePerPerson * people;
-  const message = `Assalam o Alaikum, I'd like to book the ${tour.name} for ${people} ${people > 1 ? "people" : "person"}.`;
+  const [mode, setMode] = useState<"shared" | "private">("shared");
+  const route = tour.privateRouteId ? transportRoutes.find((r) => r.id === tour.privateRouteId) : undefined;
+  const vehicle = vehicleById(bestVehicle(people));
+  const cars = carsNeeded(vehicle, people);
+  // Private with no route rate: price on request.
+  const total = mode === "shared" ? tour.pricePerPerson * people : route ? route.rates[vehicle.id] * cars : null;
+  const message = `Assalam o Alaikum, I'd like to book the ${tour.name} for ${people} ${people > 1 ? "people" : "person"}, ${
+    mode === "shared" ? "shared transport" : `private ${vehicle.name}`
+  }.`;
 
   return (
     <aside className="rounded-[2rem] bg-gradient-to-br from-navy to-primary p-6 text-white md:p-8 lg:sticky lg:top-28">
@@ -230,12 +238,43 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
         </div>
       </div>
 
+      <div className="mt-3 grid grid-cols-2 gap-1.5 rounded-2xl bg-white/10 p-1.5" role="group" aria-label="Transport">
+        {(
+          [
+            ["shared", "Shared"],
+            ["private", "Private vehicle"],
+          ] as const
+        ).map(([m, label]) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={mode === m}
+            onClick={() => setMode(m)}
+            className={cn(
+              "rounded-xl px-3 py-2 text-sm font-bold transition",
+              mode === m ? "bg-white text-navy" : "text-white/80 hover:bg-white/10"
+            )}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-5 flex items-end justify-between border-t border-white/10 pt-5">
         <div>
           <p className="text-xs text-white/60">
-            {pkr(tour.pricePerPerson)} × {people}
+            {mode === "shared"
+              ? `SAR ${tour.sharedSar} × ${people} people`
+              : `${cars} × ${vehicle.name} (${vehicle.seats} seats), per vehicle`}
           </p>
-          <p className="text-3xl font-extrabold">{pkr(total)}</p>
+          {total === null ? (
+            <p className="text-xl font-extrabold">Private price on request</p>
+          ) : (
+            <>
+              <p className="text-3xl font-extrabold">SAR {(total / SAR_TO_PKR).toLocaleString("en-PK")}</p>
+              <p className="text-sm font-semibold text-white/80">{pkr(total)}</p>
+            </>
+          )}
         </div>
       </div>
 
@@ -258,13 +297,6 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
         </a>
       </div>
 
-      <Link
-        href="/services/transport"
-        className="group mt-5 flex items-center gap-1.5 text-sm text-white/70 transition hover:text-white"
-      >
-        Prefer a private vehicle for your family?
-        <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-      </Link>
     </aside>
   );
 }

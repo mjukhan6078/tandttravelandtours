@@ -114,7 +114,8 @@ function Overview({ visa }: { visa: VisaType }) {
       <div className="flex flex-col justify-between gap-6 border-t border-white/10 bg-white/5 p-6 md:p-8 lg:border-l lg:border-t-0">
         <div>
           <p className="text-xs font-medium text-white/60">Service fee from</p>
-          <p className="mt-1 text-3xl font-extrabold">PKR {visa.fee.toLocaleString("en-PK")}</p>
+          {visa.feeSar && <p className="mt-1 text-3xl font-extrabold">SAR {visa.feeSar.toLocaleString("en-PK")}</p>}
+          <p className={visa.feeSar ? "text-lg font-bold" : "mt-1 text-3xl font-extrabold"}>PKR {visa.fee.toLocaleString("en-PK")}</p>
           <p className="mt-1 text-sm text-white/70">{visa.feeNote}</p>
         </div>
         <div className="flex flex-wrap gap-3">

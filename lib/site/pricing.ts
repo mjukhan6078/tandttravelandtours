@@ -11,7 +11,7 @@
  */
 
 import { ROOM_TYPES, hotels, type Hotel, type RoomType } from "./hotels";
-import { transportRoutes, transportVehicles, type TransportVehicle, type VehicleId } from "./transport";
+import { SAR_TO_PKR, transportRoutes, transportVehicles, type TransportVehicle, type VehicleId } from "./transport";
 import { visaTypes } from "./visa";
 
 export const PRICING_IS_PLACEHOLDER = false;
@@ -96,7 +96,7 @@ export const roomCount = (rooms: Rooms) => ROOM_TYPES.reduce((n, r) => n + rooms
 
 /** Fill rooms of the preferred type, then one smaller room for any remainder. */
 export function suggestRooms(guests: number, pref: RoomType): Rooms {
-  const rooms: Rooms = { double: 0, triple: 0, quad: 0 };
+  const rooms = Object.fromEntries(ROOM_TYPES.map((r) => [r.id, 0])) as Rooms;
   const beds = ROOM_TYPES.find((r) => r.id === pref)!.guests;
   rooms[pref] = Math.floor(guests / beds);
   const rest = guests % beds;
@@ -141,23 +141,28 @@ export function transfersFor(stops: Stop[]): Transfer[] {
   if (!stops.length) return [];
   const first = stops[0].city;
   const last = stops[stops.length - 1].city;
-  const airportRoute = (c: CityId) => (c === "makkah" ? "jed-makkah" : "med-airport");
+  // Builder travellers arrive on an Umrah visa, so Jeddah arrivals use that rate.
+  const arrivalRoute = (c: CityId) => (c === "makkah" ? "jed-makkah-umrah" : "med-airport");
+  const departureRoute = (c: CityId) => (c === "makkah" ? "jed-makkah~back" : "med-airport~back");
   const out: Transfer[] = [
-    { id: "arrive", label: `${AIRPORT[first].name} → ${CITY_LABEL[first]} hotel`, routeId: airportRoute(first) },
+    { id: "arrive", label: `${AIRPORT[first].name} → ${CITY_LABEL[first]} hotel`, routeId: arrivalRoute(first) },
   ];
   stops.slice(1).forEach((s, i) => {
     const from = stops[i].city;
     out.push({
       id: `move-${i + 1}`,
       label: `${CITY_LABEL[from]} hotel → ${CITY_LABEL[s.city]} hotel`,
-      routeId: "makkah-madinah",
+      routeId: from === "makkah" ? "makkah-madinah" : "makkah-madinah~back",
     });
   });
-  out.push({ id: "depart", label: `${CITY_LABEL[last]} hotel → ${AIRPORT[last].name}`, routeId: airportRoute(last) });
+  out.push({ id: "depart", label: `${CITY_LABEL[last]} hotel → ${AIRPORT[last].name}`, routeId: departureRoute(last) });
   return out;
 }
 
 const routeRate = (routeId: string, v: VehicleId) => transportRoutes.find((r) => r.id === routeId)!.rates[v];
+
+/** SAR per person for a shared Makkah or Madinah ziaraat tour. */
+export const ZIARAAT_SHARED_SAR = 15;
 
 export const ZIARAAT_ROUTE: Record<CityId, string> = {
   makkah: "makkah-ziaraat",
@@ -197,6 +202,8 @@ export type PlannerState = {
   /** Selective mode: vehicle per transfer id; "" = no vehicle for that leg. */
   legVehicles: Record<string, VehicleId | "">;
   ziaraat: CityId[];
+  /** Shared tour priced per person, or a private vehicle priced per trip. */
+  ziaraatMode: "shared" | "private";
   visa: boolean;
   flights: boolean;
 };
@@ -262,11 +269,19 @@ export function calculateQuote(state: PlannerState) {
     state.transportMode === "full" ? vehicleById(state.vehicleId) : vehicleById(bestVehicle(guests));
   const ziaraatCars = state.transportMode === "full" ? state.cars : carsNeeded(ziaraatVehicle, guests);
   state.ziaraat.forEach((city) => {
-    lines.push({
-      label: `${CITY_LABEL[city]} ziaraat`,
-      detail: `${ziaraatCars} × ${ziaraatVehicle.name}`,
-      amount: routeRate(ZIARAAT_ROUTE[city], ziaraatVehicle.id) * ziaraatCars,
-    });
+    lines.push(
+      state.ziaraatMode === "shared"
+        ? {
+            label: `${CITY_LABEL[city]} ziaraat`,
+            detail: `Shared · ${guests} × SAR ${ZIARAAT_SHARED_SAR}`,
+            amount: ZIARAAT_SHARED_SAR * SAR_TO_PKR * guests,
+          }
+        : {
+            label: `${CITY_LABEL[city]} ziaraat`,
+            detail: `Private · ${ziaraatCars} × ${ziaraatVehicle.name}`,
+            amount: routeRate(ZIARAAT_ROUTE[city], ziaraatVehicle.id) * ziaraatCars,
+          }
+    );
   });
 
   if (state.visa) {

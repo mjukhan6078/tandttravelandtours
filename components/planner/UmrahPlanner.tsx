@@ -37,6 +37,7 @@ import {
   ROUTE_PRESETS,
   VISA_FEE,
   ZIARAAT_ROUTE,
+  ZIARAAT_SHARED_SAR,
   bedsIn,
   bestVehicle,
   breakfastIncluded,
@@ -58,7 +59,7 @@ import {
   type Stop,
 } from "@/lib/site/pricing";
 import { ROOM_TYPES, formatDistance, type RoomType } from "@/lib/site/hotels";
-import { transportRoutes, transportVehicles, type VehicleId } from "@/lib/site/transport";
+import { SAR_TO_PKR, transportRoutes, transportVehicles, type VehicleId } from "@/lib/site/transport";
 import { UMRAH_BUILDER_INTRO, emailInquiry, openWhatsAppInquiry } from "@/lib/inquire/client";
 import QuerySent, { SendButtons, submittedChannel, type SentState } from "@/components/site/QuerySent";
 import { HotelPickerModal, HotelSummary } from "./HotelPicker";
@@ -110,6 +111,7 @@ const INITIAL: PlannerState = {
   cars: 1,
   legVehicles: {},
   ziaraat: ["makkah", "madinah"],
+  ziaraatMode: "shared",
   visa: true,
   flights: false,
 };
@@ -215,7 +217,7 @@ export default function UmrahPlanner() {
             .join("; ") || "not needed"
         }`,
     `Umrah visa: ${state.visa ? `needed for ${plural(everyone, "person", "people")}` : "not needed"}`,
-    `Ziaraat: ${state.ziaraat.length ? state.ziaraat.map((c) => CITY_LABEL[c]).join(" and ") : "not needed"}`,
+    `Ziaraat: ${state.ziaraat.length ? `${state.ziaraat.map((c) => CITY_LABEL[c]).join(" and ")} (${state.ziaraatMode} transport)` : "not needed"}`,
     `Flights: ${state.flights ? "return flights from Karachi needed" : "not needed (has own tickets)"}`,
     "",
     "*PRICE ESTIMATE*",
@@ -972,6 +974,7 @@ function Transport({ state, update }: { state: PlannerState; update: Update }) {
                   </span>
                   <span className="shrink-0 text-right">
                     <span className="block text-sm font-extrabold text-primary">{formatPKR(tripCost(v.id) * cars)}</span>
+                    <span className="block text-[10px] font-semibold text-navy">SAR {((tripCost(v.id) * cars) / SAR_TO_PKR).toLocaleString("en-PK")}</span>
                     <span className="text-[10px] text-muted-foreground">{transfers.length} transfers</span>
                   </span>
                 </button>
@@ -992,6 +995,26 @@ function Transport({ state, update }: { state: PlannerState; update: Update }) {
               label="cars"
               onChange={(cars) => update({ cars })}
             />
+          </div>
+          <div className="mt-4 rounded-2xl border border-border p-3 pl-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Route breakdown</p>
+            <ul className="mt-2 divide-y divide-border">
+              {transfers.map((t) => {
+                const cost = rate(t.routeId, state.vehicleId) * state.cars;
+                return (
+                  <li key={t.id} className="flex items-center justify-between gap-3 py-2">
+                    <span className="text-sm text-navy">{t.label}</span>
+                    <span className="shrink-0 text-right">
+                      <span className="block text-sm font-bold text-primary">{formatPKR(cost)}</span>
+                      <span className="block text-[10px] text-muted-foreground">
+                        SAR {(cost / SAR_TO_PKR).toLocaleString("en-PK")}
+                        {state.cars > 1 ? ` · ${state.cars} cars` : ""}
+                      </span>
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
         </>
       ) : (
@@ -1022,6 +1045,7 @@ function Transport({ state, update }: { state: PlannerState; update: Update }) {
                   {id ? (
                     <>
                       {formatPKR(rate(t.routeId, id) * cars)}
+                      <span className="block text-[10px] font-medium text-muted-foreground">SAR {((rate(t.routeId, id) * cars) / SAR_TO_PKR).toLocaleString("en-PK")}</span>
                       {cars > 1 && <span className="block text-[10px] font-medium text-muted-foreground">{cars} cars</span>}
                     </>
                   ) : (
@@ -1043,8 +1067,15 @@ function Extras({ state, update }: { state: PlannerState; update: Update }) {
   const cities = [...new Set(state.stops.map((s) => s.city))];
   const zVehicle = state.transportMode === "full" ? vehicleById(state.vehicleId) : vehicleById(bestVehicle(guests));
   const zCars = state.transportMode === "full" ? state.cars : carsNeeded(zVehicle, guests);
+  const shared = state.ziaraatMode === "shared";
   const zPrice = (c: CityId) =>
-    transportRoutes.find((r) => r.id === ZIARAAT_ROUTE[c])!.rates[zVehicle.id] * zCars;
+    shared
+      ? ZIARAAT_SHARED_SAR * SAR_TO_PKR * guests
+      : transportRoutes.find((r) => r.id === ZIARAAT_ROUTE[c])!.rates[zVehicle.id] * zCars;
+  const zText = (c: CityId) =>
+    shared
+      ? `${formatPKR(zPrice(c))} (SAR ${zPrice(c) / SAR_TO_PKR}) · SAR ${ZIARAAT_SHARED_SAR} × ${guests} people, shared`
+      : `${formatPKR(zPrice(c))} (SAR ${zPrice(c) / SAR_TO_PKR}) · ${zCars} × ${zVehicle.name}, private`;
 
   return (
     <div className="grid gap-3 md:grid-cols-2">
@@ -1055,8 +1086,8 @@ function Extras({ state, update }: { state: PlannerState; update: Update }) {
         title="Umrah visa processing"
         text={
           state.nationality === "Pakistan"
-            ? `${formatPKR(VISA_FEE)} per person · ${travellers} travellers`
-            : `${formatPKR(VISA_FEE)} per person · rules for ${state.nationality} passports confirmed by our team`
+            ? `${formatPKR(VISA_FEE)} (SAR ${VISA_FEE / SAR_TO_PKR}) per person · ${travellers} travellers`
+            : `${formatPKR(VISA_FEE)} (SAR ${VISA_FEE / SAR_TO_PKR}) per person · rules for ${state.nationality} passports confirmed by our team`
         }
       />
       <ExtraCard
@@ -1075,9 +1106,33 @@ function Extras({ state, update }: { state: PlannerState; update: Update }) {
             update({ ziaraat: state.ziaraat.includes(c) ? state.ziaraat.filter((x) => x !== c) : [...state.ziaraat, c] })
           }
           title={`${CITY_LABEL[c]} ziaraat tour`}
-          text={`${formatPKR(zPrice(c))} · ${zCars} × ${zVehicle.name}, guided`}
+          text={zText(c)}
         />
       ))}
+      <div className="flex items-center justify-between gap-3 rounded-2xl bg-surface p-3 pl-4 md:col-span-2">
+        <p className="text-sm font-bold text-navy">Ziaraat transport</p>
+        <div className="flex gap-1.5" role="group" aria-label="Ziaraat transport">
+          {(
+            [
+              ["shared", "Shared"],
+              ["private", "Private"],
+            ] as const
+          ).map(([mode, label]) => (
+            <button
+              key={mode}
+              type="button"
+              aria-pressed={state.ziaraatMode === mode}
+              onClick={() => update({ ziaraatMode: mode })}
+              className={cn(
+                "rounded-full px-4 py-1.5 text-xs font-bold transition",
+                state.ziaraatMode === mode ? "bg-primary text-white" : "bg-white text-navy hover:bg-secondary"
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }

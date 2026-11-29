@@ -1,10 +1,12 @@
 /**
  * Ziaraat tours shown on /services/ziaraat.
  *
- * ⚠️ SAMPLE RATES — every PKR figure below is a dummy value. Confirm the tours
- * T&T runs and their real prices, then set ZIARAAT_IS_PLACEHOLDER to false (it
- * controls the "sample rates" notice).
+ * Shared tours cost SAR 15 per person in Makkah and Madinah and SAR 30 for the
+ * Taif and Badr trips. A private tour costs the per-vehicle rate of its
+ * transport route (lib/site/transport.ts).
  */
+
+import { SAR_TO_PKR } from "./transport";
 
 export const ZIARAAT_IS_PLACEHOLDER = false;
 
@@ -26,8 +28,12 @@ export type ZiaraatTour = {
   name: string;
   duration: string;
   summary: string;
-  /** PKR per person, on a shared guided tour. */
+  /** SAR per person, on a shared tour. */
+  sharedSar: number;
+  /** PKR per person, on a shared tour (sharedSar × SAR_TO_PKR). */
   pricePerPerson: number;
+  /** Transport route priced per vehicle for a private tour; none means price on request. */
+  privateRouteId?: string;
   includes: string[];
   stops: ZiaraatStop[];
 };
@@ -39,7 +45,9 @@ export const ziaraatTours: ZiaraatTour[] = [
     name: "Makkah ziaraat",
     duration: "~3 hours",
     summary: "The classic morning tour of the sacred sites around Makkah.",
-    pricePerPerson: 3500,
+    sharedSar: 15,
+    pricePerPerson: 15 * SAR_TO_PKR,
+    privateRouteId: "makkah-ziaraat",
     includes: ["Hotel pick-up & drop", "Air-conditioned transport", "Guide"],
     stops: [
       {
@@ -74,7 +82,9 @@ export const ziaraatTours: ZiaraatTour[] = [
     name: "Taif day trip",
     duration: "~10 hours",
     summary: "A cool mountain day out, returning through the miqat for Umrah.",
-    pricePerPerson: 12000,
+    sharedSar: 30,
+    pricePerPerson: 30 * SAR_TO_PKR,
+    privateRouteId: "makkah-taif",
     includes: ["Hotel pick-up & drop", "Air-conditioned transport", "Guide", "Lunch stop"],
     stops: [
       {
@@ -105,7 +115,9 @@ export const ziaraatTours: ZiaraatTour[] = [
     name: "Madinah ziaraat",
     duration: "~3 hours",
     summary: "The main tour of the historic mosques and sites of Madinah.",
-    pricePerPerson: 3000,
+    sharedSar: 15,
+    pricePerPerson: 15 * SAR_TO_PKR,
+    privateRouteId: "madinah-ziaraat",
     includes: ["Hotel pick-up & drop", "Air-conditioned transport", "Guide"],
     stops: [
       {
@@ -136,7 +148,8 @@ export const ziaraatTours: ZiaraatTour[] = [
     name: "Badr day trip",
     duration: "~6 hours",
     summary: "A half-day journey to the site of the first great battle of Islam.",
-    pricePerPerson: 10000,
+    sharedSar: 30,
+    pricePerPerson: 30 * SAR_TO_PKR,
     includes: ["Hotel pick-up & drop", "Air-conditioned transport", "Guide"],
     stops: [
       {
