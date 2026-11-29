@@ -451,7 +451,7 @@ export const faqs: { group: (typeof FAQ_GROUPS)[number]; q: string; a: string }[
   {
     group: "Travel Tips and About Us",
     q: "Where is your office?",
-    a: "S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad, Karachi. You are welcome to visit us during office hours.",
+    a: "Office# S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad, F.B Area Block 4 Shahrah-e-Pakistan Karachi, Pakistan. You are welcome to visit us during office hours.",
   },
   {
     group: "Travel Tips and About Us",

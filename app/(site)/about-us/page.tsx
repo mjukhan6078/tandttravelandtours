@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Us" eyebrow="Our story" subtitle="A licensed Umrah and Hajj travel agency." />
+      <PageHero title="About Us" eyebrow="Our story" subtitle="A licensed Travel Agency" />
 
       <section className="container-site grid items-center gap-12 pb-16 pt-6 lg:grid-cols-2">
         <AnimatedSection className="relative">

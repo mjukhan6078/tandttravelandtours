@@ -7,7 +7,7 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const EMAIL = "info@tandttravelandtours.com";
 export const ADDRESS =
-  "Office# 18, Sohni Shopping Mall, 2nd Floor, Main Karimabad, Karachi, Pakistan";
+  "Office# S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad, F.B Area Block 4 Shahrah-e-Pakistan Karachi, Pakistan";
 
 export const PHONE_TEL = `tel:+${WHATSAPP_NUMBER}`;
 export const WHATSAPP2_DISPLAY = "+92 315 1015950";

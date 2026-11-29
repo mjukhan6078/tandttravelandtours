@@ -38,7 +38,7 @@ const cards = [
   },
   {
     label: "Visit our office",
-    value: "Main Karimabad, Karachi",
+    value: "Main Karimabad, F.B Area, Karachi",
     note: ADDRESS,
     href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Sohni Shopping Mall, Karimabad, Karachi")}`,
     external: true,
