@@ -5,7 +5,7 @@ import UmrahPackages from "@/components/site/UmrahPackages";
 export const metadata: Metadata = {
   title: "Umrah Packages",
   description:
-    "Umrah packages from Karachi with flights, visa, hotels in Makkah and Madinah, transport and ziaraat. Compare by duration, hotel and room sharing.",
+    "Umrah packages with flights, visa, hotels in Makkah and Madinah, transport and ziaraat. Compare by duration, hotel and room sharing.",
 };
 
 export default function UmrahPackagesPage() {
@@ -13,7 +13,7 @@ export default function UmrahPackagesPage() {
     <>
       <PageHero
         title="Umrah Packages"
-        eyebrow="All-inclusive from Karachi"
+        eyebrow="All-inclusive packages"
         parent={{ label: "Services", href: "/services" }}
         subtitle="Flights, visa, hotels, transport and ziaraat in one price. Compare packages by duration, hotel and room sharing."
       />

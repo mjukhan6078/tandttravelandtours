@@ -30,13 +30,13 @@ export default function FaqSection({ limit, showViewAll = false }: FaqSectionPro
             Frequently asked questions
           </h2>
           <p className="mt-3 text-muted-foreground">
-            Quick answers about packages, booking and payments.
+            Answers about packages, booking and payments.
           </p>
           <div className="mt-8 rounded-3xl bg-gradient-to-br from-navy to-primary p-7 text-white">
             <MessageCircleQuestion className="size-9 text-cta" />
             <h3 className="mt-4 text-lg font-bold">Still have a question?</h3>
             <p className="mt-1 text-sm text-white/70">
-              Message our team on WhatsApp — real people, fast replies.
+              Message our team on WhatsApp.
             </p>
             <a
               href={waLink("Assalam o Alaikum, I have a question.")}

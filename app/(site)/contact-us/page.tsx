@@ -7,7 +7,7 @@ import { ADDRESS, MAP_EMBED_URL } from "@/lib/site/contact";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: "Contact T&T Travel and Tours in Karachi for Umrah and Hajj inquiries.",
+  description: "Contact T&T Travel and Tours for Umrah and Hajj inquiries.",
 };
 
 export default function ContactPage() {
@@ -16,7 +16,7 @@ export default function ContactPage() {
       <PageHero
         title="Contact Us"
         eyebrow="Get in touch"
-        subtitle="Questions about Umrah, Hajj, visas or tickets? Our Karachi team is a message away."
+        subtitle="Ask us about Umrah, Hajj, visas or tickets. We answer on WhatsApp and email."
       />
 
       <section className="container-site pb-10 pt-6">
@@ -29,7 +29,7 @@ export default function ContactPage() {
             <span className="eyebrow">Send a message</span>
             <h2 className="mt-3 text-2xl font-extrabold text-navy md:text-3xl">How can we help you?</h2>
             <p className="mb-8 mt-2 text-sm text-muted-foreground">
-              Fill in the form and send it on WhatsApp. Our agent will reply there.
+              Fill in the form and send it by email or WhatsApp. Our agent will reply.
             </p>
             <InquiryForm type="contact" />
           </div>

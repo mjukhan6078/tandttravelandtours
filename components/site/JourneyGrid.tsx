@@ -15,8 +15,8 @@ export default function JourneyGrid() {
         <SectionHeading
           align="center"
           eyebrow="What we do"
-          title="Everything your journey needs"
-          description="Umrah, Hajj, visas, flights and tours — planned end to end by one team."
+          title="What we can book for you"
+          description="Umrah, Hajj, visas, flights and tours, all arranged by one team."
         />
 
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
@@ -46,7 +46,7 @@ export default function JourneyGrid() {
           })}
         </div>
 
-        <div className="mt-14 grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-border bg-border md:grid-cols-4">
+        <div className="mt-14 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border border-border bg-border sm:grid-cols-3">
           {stats.map((s) => (
             <div key={s.label} className="bg-white px-6 py-8 text-center">
               <p className="text-3xl font-extrabold text-primary md:text-4xl">

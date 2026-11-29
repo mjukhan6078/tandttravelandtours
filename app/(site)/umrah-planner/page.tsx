@@ -7,7 +7,7 @@ import UmrahPlanner from "@/components/planner/UmrahPlanner";
 export const metadata: Metadata = {
   title: "Build Your Umrah",
   description:
-    "Map out your Umrah journey with T&T Travel and Tours — set your route and nights, choose hotels, rooms, transport and extras, and see your estimated fare live.",
+    "Plan your Umrah with T&T Travel and Tours: set your route and nights, choose hotels, rooms, transport and extras, and see your estimated fare live.",
 };
 
 const promises = [
@@ -19,12 +19,12 @@ const promises = [
   {
     icon: Handshake,
     title: "A real person confirms",
-    text: "Our Karachi team checks availability and sends your final price.",
+    text: "Our team checks availability and sends your final price.",
   },
   {
     icon: PencilLine,
     title: "Nothing is locked in",
-    text: "Requesting is free — adjust anything with us before you book.",
+    text: "Sending a query is free, and you can change anything before you book.",
   },
 ];
 
@@ -34,7 +34,7 @@ export default function UmrahPlannerPage() {
       <PageHero
         title="Build Your Umrah"
         eyebrow="Umrah journey builder"
-        subtitle="Map your route between Makkah and Madinah, choose hotels, rooms, transport and extras, and watch your Umrah pass come together."
+        subtitle="Map your route between Makkah and Madinah, choose hotels, rooms, transport and extras, and see the price as you go."
       />
       <UmrahPlanner />
       <section className="border-t border-border bg-white py-14">

@@ -17,7 +17,7 @@ export default function HomeAbout() {
         <div>
           <span className="eyebrow">Who we are</span>
           <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">
-            Travel planned by people who do it every day
+            Umrah and Hajj trips are our daily work
           </h2>
           <p className="mt-5 text-white/70">{aboutIntro}</p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -74,8 +74,8 @@ export function ProcessSteps() {
         <SectionHeading
           align="center"
           eyebrow="How it works"
-          title="From first message to safe return"
-          description="A simple four-step process — we keep you updated at every stage."
+          title="From your first message to your return"
+          description="Four steps, with updates from us at each one."
         />
         <ol className="relative grid gap-8 md:grid-cols-4 md:gap-6">
           <div

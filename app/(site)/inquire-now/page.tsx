@@ -12,13 +12,13 @@ export default function InquireNowPage() {
     <>
       <PageHero
         title="Inquire Now"
-        eyebrow="We're here to help"
+        eyebrow="Ask us"
         subtitle="Ask us anything about Umrah, Hajj, visas, tickets or tours."
       />
       <FormPage
         type="inquire"
         heading="Ask our travel experts"
-        intro="Real people, fast replies — before, during and after your journey."
+        intro="Our team answers before, during and after your trip."
       />
     </>
   );

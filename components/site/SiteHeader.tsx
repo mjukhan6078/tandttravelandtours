@@ -135,7 +135,7 @@ export default function SiteHeader() {
             </span>
             <span className="leading-tight">
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Talk to an expert
+                Talk to our team
               </span>
               <span className="block text-sm font-bold text-foreground">{WHATSAPP_DISPLAY}</span>
             </span>

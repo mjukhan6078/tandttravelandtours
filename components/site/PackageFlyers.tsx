@@ -47,7 +47,7 @@ export default function PackageFlyers() {
         <SectionHeading
           eyebrow="Umrah packages"
           title="Latest Umrah package offers"
-          description="Hotels in Makkah and Madinah, visa, flights and transport — tap a flyer to view it in full. Ask us for current dates and rates."
+          description="Hotels in Makkah and Madinah, visa, flights and transport. Tap a flyer to see it full size, and ask us for current dates and rates."
           action={
             <div className="flex gap-2 lg:hidden">
               <button

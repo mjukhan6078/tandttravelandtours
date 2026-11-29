@@ -14,8 +14,8 @@ export default function ServiceCards({ withHeading = true }: { withHeading?: boo
         {withHeading && (
           <SectionHeading
             eyebrow="Our services"
-            title="Tailored services for every traveller"
-            description="Pick one service or let us arrange the complete journey."
+            title="Book one service or the whole trip"
+            description="Each service has its own page with rates and details."
             action={
               <Link
                 href="/services"

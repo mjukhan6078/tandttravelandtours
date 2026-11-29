@@ -13,12 +13,12 @@ export default function GetAQuotePage() {
       <PageHero
         title="Get a Quote"
         eyebrow="Free, no obligation"
-        subtitle="Tell us about your trip and we will send you a tailored package with clear pricing."
+        subtitle="Tell us about your trip and we will send you a package with a full price breakdown."
       />
       <FormPage
         type="quote"
-        heading="A package built around you"
-        intro="Share your dates, travellers and preferences — we handle flights, visa, hotels and transport."
+        heading="A package for your dates and budget"
+        intro="Share your dates, travellers and preferences. We book the flights, visa, hotels and transport."
       />
     </>
   );

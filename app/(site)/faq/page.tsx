@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function FaqPage() {
   return (
     <>
-      <PageHero title="FAQ" eyebrow="Help centre" subtitle="Answers to common questions about our packages and services." />
+      <PageHero title="FAQ" eyebrow="Help centre" subtitle="Common questions about our packages and services." />
       <FaqSection />
     </>
   );

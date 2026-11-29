@@ -104,7 +104,7 @@ export const ziaraatTours: ZiaraatTour[] = [
     city: "madinah",
     name: "Madinah ziaraat",
     duration: "~3 hours",
-    summary: "The essential tour of the historic mosques and sites of Madinah.",
+    summary: "The main tour of the historic mosques and sites of Madinah.",
     pricePerPerson: 3000,
     includes: ["Hotel pick-up & drop", "Air-conditioned transport", "Guide"],
     stops: [

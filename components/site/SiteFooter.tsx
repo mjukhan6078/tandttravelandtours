@@ -18,9 +18,9 @@ import { WhatsAppIcon } from "./icons";
 
 const trust = [
   { icon: ShieldCheck, title: "Licensed agency", text: "Government licence G.L# 5481" },
-  { icon: FileCheck2, title: "Visa & documents handled", text: "Checklists, forms and appointments" },
-  { icon: Clock, title: "10+ years experience", text: "Serving pilgrims from Karachi" },
-  { icon: Headset, title: "Real people, fast replies", text: "Talk to our team on WhatsApp" },
+  { icon: FileCheck2, title: "Visa paperwork", text: "We prepare the forms and book appointments" },
+  { icon: Clock, title: "10+ years experience", text: "Serving pilgrims worldwide" },
+  { icon: Headset, title: "Talk to a person", text: "Our team answers on WhatsApp" },
 ];
 
 export default function SiteFooter() {
@@ -38,11 +38,11 @@ export default function SiteFooter() {
         <div className="flex flex-col items-start justify-between gap-6 rounded-3xl border border-white/10 bg-gradient-to-br from-navy-2 to-primary/60 p-8 md:flex-row md:items-center md:p-10">
           <div>
             <h2 className="max-w-xl text-2xl font-bold text-white md:text-3xl">
-              Your next journey starts with one conversation
+              Tell us about your next trip
             </h2>
             <p className="mt-2 max-w-xl text-sm text-white/70">
-              Tell us where you want to go. Our Karachi team plans the itinerary, handles the
-              visa and books every flight and hotel.
+              Tell us where you want to go. We plan the itinerary, apply for the visa
+              and book your flights and hotels.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -90,8 +90,8 @@ export default function SiteFooter() {
             <Image src="/images/logo.png" alt={SITE_NAME} width={758} height={329} className="h-12 w-auto" />
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-relaxed">
-            Karachi-based travel agency for Umrah, Hajj, visas, flights, hotels, ziaraat and
-            transport — good choice for your trip.
+            Karachi travel agency for Umrah, Hajj, visas, flights, hotels, ziaraat and
+            transport.
           </p>
           <button
             type="button"

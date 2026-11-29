@@ -252,7 +252,7 @@ export default function UmrahPlanner() {
           <Panel index="01" title="Who's travelling?" subtitle="Your group, children's ages, nationality and room preference.">
             <Travellers state={state} update={update} />
           </Panel>
-          <Panel index="02" title="Choose your hotels" subtitle="Pick a hotel, room types and breakfast for every stop — or skip a hotel for transit.">
+          <Panel index="02" title="Choose your hotels" subtitle="Pick a hotel, room types and breakfast for each stop, or skip the hotel if you are only passing through.">
             <Hotels state={state} update={update} />
           </Panel>
           <Panel index="03" title="Getting around" subtitle="One vehicle for every transfer, or choose per route.">
@@ -725,8 +725,8 @@ function Travellers({ state, update }: { state: PlannerState; update: Update }) 
             })}
           </div>
           <p className="mt-3 rounded-xl bg-secondary/60 px-3 py-2 text-xs font-semibold text-primary">
-            ≈ {rooms} room{rooms > 1 ? "s" : ""} per stop for {guests} guest{guests > 1 ? "s" : ""}. Fine-tune each
-            hotel below.
+            ≈ {rooms} room{rooms > 1 ? "s" : ""} per stop for {guests} guest{guests > 1 ? "s" : ""}. You can change the
+            rooms for each hotel below.
           </p>
         </div>
       </div>
@@ -840,7 +840,7 @@ function Hotels({ state, update }: { state: PlannerState; update: Update }) {
                     >
                       {beds < guests ? <TriangleAlert className="size-3.5" /> : <BedDouble className="size-3.5" />}
                       {roomCount(stop.rooms)} room{roomCount(stop.rooms) === 1 ? "" : "s"} · {beds} beds for {guests} guest{guests === 1 ? "" : "s"}
-                      {beds < guests && " — add a room"}
+                      {beds < guests && " (add a room)"}
                     </p>
                     {included ? (
                       <span className="flex items-center gap-1.5 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
@@ -867,7 +867,7 @@ function Hotels({ state, update }: { state: PlannerState; update: Update }) {
                 </>
               ) : (
                 <p className="mt-3 rounded-2xl bg-surface px-4 py-3 text-sm text-muted-foreground">
-                  No hotel at this stop — useful if you&apos;re staying with family or only passing through.
+                  No hotel at this stop, for when you&apos;re staying with family or only passing through.
                 </p>
               )}
             </div>
@@ -1338,7 +1338,7 @@ function RequestDialog({
                 <p className="text-xs font-bold uppercase tracking-[0.18em] text-cta">Almost there</p>
                 <h2 className="mt-1 text-xl font-extrabold text-navy">Send your query</h2>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Estimated {formatPKR(total)} — our team will confirm availability and the final price.
+                  Estimated {formatPKR(total)}. Our team will confirm availability and the final price.
                 </p>
               </div>
               <button type="button" onClick={onClose} className="rounded-full p-2 hover:bg-muted" aria-label="Close">

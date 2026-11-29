@@ -16,7 +16,7 @@ export default function ServicesPage() {
       <PageHero
         title="Services"
         eyebrow="What we offer"
-        subtitle="Everything you need for a smooth pilgrimage or holiday — book one service or the complete journey."
+        subtitle="Book one service, or let us arrange your whole pilgrimage or holiday."
       />
       <ServiceCards withHeading={false} />
       <PackageFlyers />

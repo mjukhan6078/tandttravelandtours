@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     template: "%s – T&T Travel and Tours",
   },
   description:
-    "Plan your sacred Umrah and Hajj journey with T&T Travel and Tours. Trusted packages, visa support, and guided ziarat.",
+    "Umrah and Hajj packages from T&T Travel and Tours, a licensed travel agency: flights, visa, hotels, transport and guided ziaraat.",
 };
 
 export default function RootLayout({

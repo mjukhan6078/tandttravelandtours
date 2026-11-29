@@ -132,8 +132,8 @@ export default function UmrahPackages() {
             <div>
               <h2 className="text-2xl font-extrabold">Want different dates or hotels?</h2>
               <p className="mt-1 max-w-xl text-white/75">
-                Build your own Umrah: pick your route, hotels, travellers and transport, and see an
-                estimate instantly.
+                Build your own Umrah. Pick your route, hotels, travellers and transport to see an
+                estimate.
               </p>
             </div>
           </div>

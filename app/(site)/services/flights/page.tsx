@@ -15,7 +15,7 @@ export default function FlightsPage() {
         title="Flight Tickets"
         eyebrow="Domestic & international"
         parent={{ label: "Services", href: "/services" }}
-        subtitle="Tell us where and when you want to fly. We compare the airlines and send you the best fares."
+        subtitle="Tell us where and when you want to fly. We compare airlines and send you the fares."
       />
       <FlightSearch />
     </>

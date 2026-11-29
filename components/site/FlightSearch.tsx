@@ -51,17 +51,17 @@ const extras = [
   {
     icon: Users,
     title: "Group fares",
-    text: "Special arrangements and discounts for groups of 10 or more.",
+    text: "Discounts for groups of 10 or more.",
   },
   {
     icon: CalendarClock,
     title: "Flexible dates",
-    text: "Tell us your window and we'll find the best day to fly.",
+    text: "Give us a range of dates and we'll find the cheapest day to fly.",
   },
   {
     icon: Headset,
-    title: "Changes handled",
-    text: "Date changes and re-issues handled by our team, not a call centre.",
+    title: "Date changes",
+    text: "Our own team changes dates and re-issues tickets for you.",
   },
 ];
 
@@ -202,7 +202,7 @@ export default function FlightSearch() {
           <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <p className="flex items-start gap-2 text-sm text-muted-foreground">
               <Info className="mt-0.5 size-4 shrink-0 text-primary" />
-              We check every airline and send you the best fares, usually within the hour.
+              We compare airlines and usually send you fares within the hour.
             </p>
             <div className="flex shrink-0 gap-2">
               <button

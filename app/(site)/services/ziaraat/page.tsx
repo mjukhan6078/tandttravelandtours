@@ -15,7 +15,7 @@ export default function ZiaraatPage() {
         title="Ziaraat Tours"
         eyebrow="Guided tours"
         parent={{ label: "Services", href: "/services" }}
-        subtitle="Visit the sacred sites of Makkah and Madinah with a guide who knows their history. Pick a tour, see every stop, and book for your group."
+        subtitle="Visit the holy sites of Makkah and Madinah with a guide who knows their history. Each tour lists every stop, and you can book for your whole group."
       />
       <ZiaraatBrowser />
     </>

@@ -32,7 +32,7 @@ export default function QuerySent({ sent, onReset }: { sent: SentState; onReset?
         {isEmail ? <CircleCheck className="size-9" /> : <WhatsAppIcon className="size-9" />}
       </motion.span>
       <h3 className="mt-4 text-lg font-bold text-navy">
-        {isEmail ? "JazakAllah — query sent!" : "Almost done — tap Send in WhatsApp"}
+        {isEmail ? "JazakAllah, your query is sent" : "Almost done: tap Send in WhatsApp"}
       </h3>
       <p className="mt-1 max-w-xs text-sm text-muted-foreground">
         {isEmail

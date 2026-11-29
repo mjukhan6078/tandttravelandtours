@@ -8,7 +8,7 @@ import { ArrowRight, Check, ChevronRight } from "lucide-react";
 import { heroQuickLinks, heroWords } from "@/lib/site/content";
 import { iconMap } from "./icons";
 
-const trustPoints = ["Transparent pricing", "Customized packages", "Family & group planning"];
+const trustPoints = ["Clear prices", "Packages built around your dates", "Family and group trips"];
 
 export default function HomeHero() {
   const [index, setIndex] = useState(0);
@@ -44,7 +44,7 @@ export default function HomeHero() {
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/85 backdrop-blur"
           >
             <span className="size-2 rounded-full bg-cta" />
-            Licensed travel agency in Karachi · G.L# 5481
+            Licensed travel agency · G.L# 5481
           </motion.span>
 
           <motion.h1
@@ -76,8 +76,8 @@ export default function HomeHero() {
             transition={{ delay: 0.2, duration: 0.6 }}
             className="mt-6 max-w-xl text-base text-white/75 md:text-lg"
           >
-            Flights, visa, hotels near Haramain, transport and guided ziaraat — planned end to
-            end by one trusted team from Karachi.
+            Flights, Visa, Hotels near Haramain, Transport and guided Ziaraat, all planned by
+            one team, wherever in the world you travel from.
           </motion.p>
 
           <motion.div
@@ -122,7 +122,7 @@ export default function HomeHero() {
 
       {/* Quick links strip overlapping the next section */}
       <div className="container-site relative -mb-px">
-        <div className="grid grid-cols-2 gap-2 rounded-t-3xl bg-white p-3 sm:grid-cols-4 md:p-4">
+        <div className="grid grid-cols-2 gap-2 rounded-t-3xl bg-white p-3 sm:grid-cols-5 md:p-4 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
           {heroQuickLinks.map(({ label, href, icon }) => {
             const Icon = iconMap[icon];
             return (

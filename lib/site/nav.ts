@@ -19,7 +19,7 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "Umrah Packages", href: "/services/umrah", desc: "Flights, hotels, visa & ziaraat" },
       { label: "Flight Tickets", href: "/services/flights", desc: "Domestic & international" },
-      { label: "Visa Assistance", href: "/services/visa", desc: "Hassle-free applications" },
+      { label: "Visa Assistance", href: "/services/visa", desc: "We prepare your application" },
       { label: "Hotel Booking", href: "/services/hotels", desc: "Near Haramain" },
       { label: "Transport", href: "/services/transport", desc: "Airport & intercity transfers" },
       { label: "Ziaraat", href: "/services/ziaraat", desc: "Guided tours of sacred sites" },

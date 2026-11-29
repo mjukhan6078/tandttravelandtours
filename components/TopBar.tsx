@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import { MapPin, Mail, Phone } from "lucide-react";
-import { EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site/contact";
+import { EMAIL, WHATSAPP2_DISPLAY, WHATSAPP2_URL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/site/contact";
 
 interface LocationConfig {
   city: string;
@@ -44,6 +44,18 @@ function getStoredLocation(): LocationConfig | null {
     /* ignore */
   }
   return null;
+}
+
+/** City from the device time zone (e.g. "America/New_York" -> New York / America), used when GPS location is blocked. */
+function timezoneLocation(): LocationConfig | null {
+  try {
+    const [region, ...rest] = Intl.DateTimeFormat().resolvedOptions().timeZone.split("/");
+    if (!rest.length) return null;
+    const city = rest[rest.length - 1].replace(/_/g, " ");
+    return city === DEFAULT_LOCATION.city ? DEFAULT_LOCATION : { city, country: region };
+  } catch {
+    return null;
+  }
 }
 
 function getStoredHijriAdjust(): number {
@@ -129,9 +141,6 @@ export default function TopBar() {
   const [gregorianDate, setGregorianDate] = useState("");
   const [location, setLocation] = useState<LocationConfig>(DEFAULT_LOCATION);
   const [liveTime, setLiveTime] = useState("");
-  const [locationStatus, setLocationStatus] = useState<"idle" | "asking" | "ready" | "denied">(
-    "idle"
-  );
   const hijriPopoverRef = useRef<HTMLDivElement>(null);
 
   const loadHijriDate = useCallback(async (adjustment: number) => {
@@ -145,24 +154,16 @@ export default function TopBar() {
     const next = await reverseGeocode(latitude, longitude);
     setLocation(next);
     localStorage.setItem(LOCATION_KEY, JSON.stringify(next));
-    setLocationStatus("ready");
   }, []);
 
   const requestLocation = useCallback(() => {
-    if (typeof window === "undefined" || !("geolocation" in navigator)) {
-      setLocationStatus("denied");
-      return;
-    }
-
-    setLocationStatus("asking");
+    if (typeof window === "undefined" || !("geolocation" in navigator)) return;
     navigator.geolocation.getCurrentPosition(
       async (position) => {
         await applyLocation(position.coords.latitude, position.coords.longitude);
       },
       () => {
-        setLocationStatus("denied");
-        const stored = getStoredLocation();
-        if (stored) setLocation(stored);
+        // Blocked or failed: keep the saved or time-zone location shown on load.
       },
       {
         enableHighAccuracy: false,
@@ -173,11 +174,8 @@ export default function TopBar() {
   }, [applyLocation]);
 
   useEffect(() => {
-    const stored = getStoredLocation();
-    if (stored) {
-      setLocation(stored);
-      setLocationStatus("ready");
-    }
+    const fallback = getStoredLocation() ?? timezoneLocation();
+    if (fallback) setLocation(fallback);
     requestLocation();
   }, [requestLocation]);
 
@@ -245,23 +243,59 @@ export default function TopBar() {
               {liveTime}
             </span>
           )}
-          <div className="text-white/75 text-[10px] sm:text-xs whitespace-nowrap hidden sm:flex items-center gap-1.5 min-w-0">
-            <MapPin className="h-3 w-3 text-brand-cyan shrink-0" />
-            <span className="text-brand-cyan font-medium truncate">{location.city}</span>
-            <span className="text-white/40">/</span>
-            <span className="text-white/75 truncate">{location.country}</span>
-            {locationStatus === "asking" && (
-              <span className="text-white/40 ml-1">(locating…)</span>
+          <div className="flex items-center gap-1 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
+            {hijriDate && (
+              <>
+                <div className="relative" ref={hijriPopoverRef}>
+                  <button
+                    type="button"
+                    onClick={() => setHijriOpen((open) => !open)}
+                    className="inline-flex items-center gap-1 text-brand-cyan font-medium hover:text-white transition-colors max-w-[46vw] sm:max-w-none"
+                    aria-haspopup="dialog"
+                    aria-expanded={hijriOpen}
+                    title="Adjust Hijri date"
+                  >
+                    <span className={`truncate ${hijriLoading ? "opacity-60" : ""}`}>
+                      {hijriDate}
+                    </span>
+                    {hijriAdjust !== 0 && (
+                      <span className="text-[9px] text-white/40 shrink-0">
+                        ({hijriAdjust > 0 ? `+${hijriAdjust}` : hijriAdjust})
+                      </span>
+                    )}
+                  </button>
+
+                  {hijriOpen && (
+                    <div className="absolute left-0 top-full mt-2 w-48 rounded-lg border border-border bg-background shadow-lg p-2 z-[60]">
+                      <p className="px-2 pb-2 text-[10px] text-muted-foreground">
+                        Update Hijri date
+                      </p>
+                      <div className="flex flex-col gap-0.5">
+                        {ADJUST_OPTIONS.map((value) => {
+                          const selected = value === hijriAdjust;
+                          return (
+                            <button
+                              key={value}
+                              type="button"
+                              onClick={() => selectHijriAdjust(value)}
+                              className={`rounded-md px-2 py-1.5 text-left text-xs transition-colors ${
+                                selected
+                                  ? "bg-primary text-primary-foreground"
+                                  : "text-foreground hover:bg-muted"
+                              }`}
+                            >
+                              {formatAdjustLabel(value)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <span className="text-white/40">·</span>
+              </>
             )}
-            {locationStatus === "denied" && (
-              <button
-                type="button"
-                onClick={requestLocation}
-                className="ml-1 text-brand-cyan underline underline-offset-2 hover:text-white"
-              >
-                Use my location
-              </button>
-            )}
+            <span className="text-white/75">{gregorianDate}</span>
           </div>
         </div>
 
@@ -270,70 +304,24 @@ export default function TopBar() {
             <Mail className="h-3.5 w-3.5 text-brand-cyan" />
             {EMAIL}
           </a>
-          <a
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 transition hover:text-white"
-          >
+          <span className="inline-flex items-center gap-1.5">
             <Phone className="h-3.5 w-3.5 text-brand-cyan" />
-            WhatsApp {WHATSAPP_DISPLAY}
-          </a>
+            WhatsApp
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
+              {WHATSAPP_DISPLAY}
+            </a>
+            <span className="text-white/40">/</span>
+            <a href={WHATSAPP2_URL} target="_blank" rel="noopener noreferrer" className="transition hover:text-white">
+              {WHATSAPP2_DISPLAY}
+            </a>
+          </span>
         </div>
 
-        <div className="flex items-center gap-1 text-[10px] sm:text-xs whitespace-nowrap shrink-0">
-          {hijriDate && (
-            <>
-              <div className="relative" ref={hijriPopoverRef}>
-                <button
-                  type="button"
-                  onClick={() => setHijriOpen((open) => !open)}
-                  className="inline-flex items-center gap-1 text-brand-cyan font-medium hover:text-white transition-colors max-w-[46vw] sm:max-w-none"
-                  aria-haspopup="dialog"
-                  aria-expanded={hijriOpen}
-                  title="Adjust Hijri date"
-                >
-                  <span className={`truncate ${hijriLoading ? "opacity-60" : ""}`}>
-                    {hijriDate}
-                  </span>
-                  {hijriAdjust !== 0 && (
-                    <span className="text-[9px] text-white/40 shrink-0">
-                      ({hijriAdjust > 0 ? `+${hijriAdjust}` : hijriAdjust})
-                    </span>
-                  )}
-                </button>
-
-                {hijriOpen && (
-                  <div className="absolute right-0 top-full mt-2 w-48 rounded-lg border border-border bg-background shadow-lg p-2 z-[60]">
-                    <p className="px-2 pb-2 text-[10px] text-muted-foreground">
-                      Update Hijri date
-                    </p>
-                    <div className="flex flex-col gap-0.5">
-                      {ADJUST_OPTIONS.map((value) => {
-                        const selected = value === hijriAdjust;
-                        return (
-                          <button
-                            key={value}
-                            type="button"
-                            onClick={() => selectHijriAdjust(value)}
-                            className={`rounded-md px-2 py-1.5 text-left text-xs transition-colors ${
-                              selected
-                                ? "bg-primary text-primary-foreground"
-                                : "text-foreground hover:bg-muted"
-                            }`}
-                          >
-                            {formatAdjustLabel(value)}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-              <span className="text-white/40">·</span>
-            </>
-          )}
-          <span className="text-white/75">{gregorianDate}</span>
+        <div className="text-white/75 text-[10px] sm:text-xs whitespace-nowrap hidden sm:flex items-center gap-1.5 min-w-0">
+          <MapPin className="h-3 w-3 text-brand-cyan shrink-0" />
+          <span className="text-brand-cyan font-medium truncate">{location.city}</span>
+          <span className="text-white/40">/</span>
+          <span className="text-white/75 truncate">{location.country}</span>
         </div>
       </div>
     </div>

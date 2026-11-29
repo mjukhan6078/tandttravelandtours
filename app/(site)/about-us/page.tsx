@@ -11,13 +11,13 @@ import { aboutHighlights, aboutIntro } from "@/lib/site/content";
 export const metadata: Metadata = {
   title: "About Us",
   description:
-    "Learn about T&T Travel and Tours — your trusted partner for Umrah and Hajj from Karachi.",
+    "About T&T Travel and Tours, a licensed Umrah and Hajj travel agency serving pilgrims wherever they travel from.",
 };
 
 export default function AboutPage() {
   return (
     <>
-      <PageHero title="About Us" eyebrow="Our story" subtitle="Your trusted partner in spiritual journeys." />
+      <PageHero title="About Us" eyebrow="Our story" subtitle="A licensed Umrah and Hajj travel agency." />
 
       <section className="container-site grid items-center gap-12 pb-16 pt-6 lg:grid-cols-2">
         <AnimatedSection className="relative">
@@ -35,7 +35,7 @@ export default function AboutPage() {
         <AnimatedSection delay={0.1}>
           <span className="eyebrow">Who we are</span>
           <h2 className="mt-3 text-3xl font-extrabold text-navy md:text-4xl">
-            Good choice for your trip
+            Over ten years of Umrah and Hajj travel
           </h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">{aboutIntro}</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-3">

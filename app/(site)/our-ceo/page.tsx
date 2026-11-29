@@ -3,7 +3,7 @@ import { ComingSoon } from "@/components/site/PageHero";
 
 export const metadata: Metadata = {
   title: "Our CEO",
-  description: "Meet the CEO of T&T Travel and Tours — coming soon.",
+  description: "The CEO of T&T Travel and Tours. Profile coming soon.",
 };
 
 export default function OurCeoPage() {
