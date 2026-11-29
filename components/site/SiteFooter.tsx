@@ -9,6 +9,9 @@ import {
   EMAIL,
   PHONE_TEL,
   SITE_NAME,
+  WHATSAPP2_DISPLAY,
+  WHATSAPP2_NAME,
+  WHATSAPP2_TEL,
   WHATSAPP_DISPLAY,
   WHATSAPP_NAME,
   waLink,
@@ -119,6 +122,13 @@ export default function SiteFooter() {
               <a href={PHONE_TEL} className="transition hover:text-white">
                 {WHATSAPP_DISPLAY}
                 <span className="block text-xs text-white/50">{WHATSAPP_NAME}</span>
+              </a>
+            </li>
+            <li className="flex gap-3">
+              <Phone className="mt-0.5 size-4 shrink-0 text-cta" />
+              <a href={WHATSAPP2_TEL} className="transition hover:text-white">
+                {WHATSAPP2_DISPLAY}
+                <span className="block text-xs text-white/50">{WHATSAPP2_NAME}</span>
               </a>
             </li>
             <li className="flex gap-3">

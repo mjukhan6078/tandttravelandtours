@@ -12,6 +12,8 @@ export const ADDRESS =
 export const PHONE_TEL = `tel:+${WHATSAPP_NUMBER}`;
 export const WHATSAPP2_DISPLAY = "+92 315 1015950";
 export const WHATSAPP2_URL = "https://wa.me/923151015950";
+export const WHATSAPP2_NAME = "Muhammad Anas Khan";
+export const WHATSAPP2_TEL = "tel:+923151015950";
 export const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(
   "Sohni Shopping Mall, Karimabad, Karachi"
 )}&output=embed`;
