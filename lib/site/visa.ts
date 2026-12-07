@@ -1,9 +1,7 @@
 /**
- * Visa types, document checklists and steps shown on /services/visa.
- *
- * ⚠️ SAMPLE DATA — fees are dummy values, and the requirements are a general
- * guide for Pakistani passport holders. Confirm them with T&T (Saudi rules
- * change often), then set VISA_IS_PLACEHOLDER to false (it controls the notice).
+ * Visa types, document checklists and steps shown on /services/visa: the Umrah
+ * visa and visas for other countries. Requirements are a general guide for
+ * Pakistani passport holders.
  */
 
 import { SAR_TO_PKR } from "./transport";
@@ -27,22 +25,287 @@ export type VisaDocument = {
   weArrange?: boolean;
 };
 
-export type VisaType = {
+/** One destination under the international visa, with its own facts and checklist. */
+export type VisaCountry = {
   id: string;
+  name: string;
+  flag: string;
+  facts: { label: string; value: string }[];
+  documents: VisaDocument[];
+  notes: string[];
+};
+
+export type VisaType = {
+  id: "umrah" | "international";
   name: string;
   tagline: string;
   eligibility: string;
   facts: { label: string; value: string }[];
-  /** PKR per person. */
-  fee: number;
+  /** PKR per person; unset means the fee depends on the country (price on request). */
+  fee?: number;
   /** SAR per person, when the fee is set in riyals (fee is then feeSar × SAR_TO_PKR). */
   feeSar?: number;
   feeNote: string;
   documents: VisaDocument[];
   notes: string[];
+  /** Destinations with their own checklist (international visa only). */
+  countries?: VisaCountry[];
 };
 
 const ALL: Traveller[] = ["adult", "child", "infant"];
+
+/* ---------- International visa destinations ---------- */
+
+const ADULT: Traveller[] = ["adult"];
+
+const doc = {
+  passport: (months: number, pages = "first and second pages"): VisaDocument => ({
+    id: "passport",
+    title: "Passport scan",
+    detail: `Clear scan of the ${pages}, valid for at least ${months} months from your travel date.`,
+    for: ALL,
+  }),
+  cnic: {
+    id: "cnic",
+    title: "Smart CNIC or B-Form",
+    detail: "Front and back. Children can use a Juvenile card or NADRA B-Form.",
+    for: ALL,
+  } as VisaDocument,
+  photo: (detail = "One recent photo with a white background."): VisaDocument => ({
+    id: "photo",
+    title: "Passport-size photo",
+    detail,
+    for: ALL,
+  }),
+  embassyPhoto: (extra = ""): VisaDocument => ({
+    id: "photo",
+    title: "Photo, 35 × 45 mm",
+    detail: `Recent, non-glossy, white background, not used on an earlier visa. Women's photos must be without a head covering.${extra}`,
+    for: ALL,
+  }),
+  contacts: {
+    id: "contacts",
+    title: "Contact details",
+    detail: "Your phone number, email address and an emergency contact number.",
+    for: ADULT,
+  } as VisaDocument,
+  coverLetter: {
+    id: "cover",
+    title: "Cover letter",
+    detail: "A short letter stating the purpose of your visit.",
+    for: ADULT,
+  } as VisaDocument,
+  income: (period: string): VisaDocument => ({
+    id: "income",
+    title: "Proof of income",
+    detail: `Your ${period} income: salary slips, employment letter or business documents.`,
+    for: ADULT,
+  }),
+  history: {
+    id: "history",
+    title: "Travel history",
+    detail: "Copies of earlier visas and travel stamps, if you have any.",
+    for: ADULT,
+  } as VisaDocument,
+  hotel: {
+    id: "hotel",
+    title: "Hotel reservation",
+    detail: "Booked for your travel dates.",
+    for: ALL,
+    weArrange: true,
+  } as VisaDocument,
+  hotelAndTicket: {
+    id: "booking",
+    title: "Return ticket & hotel booking",
+    detail: "Confirmed round-trip flight and hotel for the same dates.",
+    for: ALL,
+    weArrange: true,
+  } as VisaDocument,
+};
+
+const visitFacts = (processing: string, stay: string, validity?: string) => [
+  { label: "Processing", value: processing },
+  validity ? { label: "Validity", value: validity } : { label: "Visa type", value: "Visit visa" },
+  { label: "Stay", value: stay },
+  { label: "Entry", value: "Single entry" },
+];
+
+const EMBASSY_NOTE = "The embassy can ask for more documents or information at any stage.";
+
+const VISA_COUNTRIES: VisaCountry[] = [
+  {
+    id: "uae",
+    name: "UAE (Dubai)",
+    flag: "🇦🇪",
+    facts: visitFacts("3–5 working days", "30 or 60 days"),
+    documents: [
+      doc.passport(6, "first, second and third pages"),
+      doc.cnic,
+      doc.photo(),
+      {
+        id: "parents",
+        title: "Parents' names & emergency contact",
+        detail: "Your mother's and father's full names, plus an emergency contact number.",
+        for: ALL,
+      },
+      {
+        id: "bank",
+        title: "Bank statement",
+        detail: "Last 6 months, with a bank stamp and bank certificate.",
+        for: ADULT,
+      },
+      doc.hotelAndTicket,
+      {
+        id: "job",
+        title: "Visiting card or employee ID",
+        detail: "If you have one.",
+        for: ADULT,
+      },
+      {
+        id: "exit",
+        title: "UAE exit stamp",
+        detail: "A clear scan of your last UAE exit stamp, if you left the UAE recently.",
+        for: ALL,
+      },
+    ],
+    notes: [
+      "48- and 96-hour transit visas are also available for stopovers in Dubai.",
+      "Children under 18 travelling without both parents need a consent letter (NOC) from the parents.",
+      "Women under 25 travelling alone need a guardian's consent letter (NOC) and the guardian's CNIC copy.",
+      "Overstaying is fined by the UAE for every extra day, so leave or extend before the visa ends.",
+    ],
+  },
+  {
+    id: "uae-5-year",
+    name: "UAE 5-year visa",
+    flag: "🇦🇪",
+    facts: [
+      { label: "Processing", value: "7–10 working days" },
+      { label: "Validity", value: "5 years" },
+      { label: "Stay", value: "Set by UAE immigration" },
+      { label: "Entry", value: "Multiple entry" },
+    ],
+    documents: [
+      doc.passport(6),
+      doc.photo("Coloured passport-size photos."),
+      {
+        id: "bank",
+        title: "Bank statement",
+        detail: "Last 6 months.",
+        for: ADULT,
+      },
+      {
+        id: "job",
+        title: "Job or business proof",
+        detail: "Employment letter, or business registration documents.",
+        for: ADULT,
+      },
+      {
+        id: "insurance",
+        title: "Travel insurance",
+        detail: "Required for the 5-year visa.",
+        for: ALL,
+        weArrange: true,
+      },
+    ],
+    notes: ["A long-term multiple-entry tourist visa for regular visitors to the UAE."],
+  },
+  {
+    id: "azerbaijan",
+    name: "Azerbaijan (Baku)",
+    flag: "🇦🇿",
+    facts: visitFacts("About 7 working days", "30 days"),
+    documents: [
+      doc.passport(6, "first and last pages"),
+      doc.photo("One passport-size photo."),
+      doc.cnic,
+      doc.contacts,
+      {
+        id: "hotel",
+        title: "First hotel in Azerbaijan",
+        detail: "The name of the hotel where you stay first.",
+        for: ALL,
+        weArrange: true,
+      },
+    ],
+    notes: [
+      "Travel insurance isn't required, but we recommend it.",
+      "Visa fees aren't refunded if the visa is refused. You receive the official refusal letter.",
+    ],
+  },
+  {
+    id: "malaysia",
+    name: "Malaysia",
+    flag: "🇲🇾",
+    facts: visitFacts("4–5 working days", "30 days", "3 months"),
+    documents: [doc.passport(8), doc.embassyPhoto(), doc.cnic, doc.contacts],
+    notes: ["Tell us your travel date when you apply.", EMBASSY_NOTE],
+  },
+  {
+    id: "thailand",
+    name: "Thailand",
+    flag: "🇹🇭",
+    facts: visitFacts("10–12 working days", "30 days", "3 months"),
+    documents: [
+      doc.passport(8),
+      doc.embassyPhoto(),
+      doc.coverLetter,
+      doc.cnic,
+      doc.contacts,
+      doc.income("yearly"),
+      {
+        id: "bank",
+        title: "Bank statement",
+        detail: "Last 6 months, with a bank certificate showing at least PKR 300,000 per person.",
+        for: ADULT,
+      },
+      doc.history,
+      doc.hotel,
+    ],
+    notes: ["The embassy may call you in person for an interview.", EMBASSY_NOTE],
+  },
+  {
+    id: "singapore",
+    name: "Singapore",
+    flag: "🇸🇬",
+    facts: visitFacts("10–12 working days", "Up to 30 days"),
+    documents: [
+      doc.passport(8),
+      doc.embassyPhoto(" Face clearly visible with ears showing, dark clothes, mouth closed and no glasses."),
+      doc.coverLetter,
+      doc.cnic,
+      doc.contacts,
+      doc.income("monthly"),
+      doc.hotel,
+    ],
+    notes: ["Tell us your travel date when you apply.", EMBASSY_NOTE],
+  },
+  {
+    id: "indonesia",
+    name: "Indonesia",
+    flag: "🇮🇩",
+    facts: visitFacts("8–10 working days", "30 days", "3 months"),
+    documents: [
+      doc.passport(8),
+      doc.embassyPhoto(),
+      doc.coverLetter,
+      doc.cnic,
+      doc.contacts,
+      doc.income("yearly"),
+      doc.history,
+      doc.hotel,
+    ],
+    notes: ["Tell us your travel date when you apply.", EMBASSY_NOTE],
+  },
+  {
+    id: "sri-lanka",
+    name: "Sri Lanka",
+    flag: "🇱🇰",
+    facts: visitFacts("4–5 working days", "30 days", "3 months"),
+    documents: [doc.passport(8), doc.cnic, doc.contacts, doc.hotel],
+    notes: ["Tell us your travel date when you apply.", EMBASSY_NOTE],
+  },
+];
 
 export const visaTypes: VisaType[] = [
   {
@@ -51,10 +314,10 @@ export const visaTypes: VisaType[] = [
     tagline: "For pilgrims travelling to perform Umrah",
     eligibility: "Pakistani passport holders travelling for Umrah, alone, with family or in a group.",
     facts: [
-      { label: "Processing", value: "3–5 working days" },
-      { label: "Validity", value: "90 days" },
-      { label: "Stay", value: "Up to 90 days" },
-      { label: "Entry", value: "Single entry" },
+      { label: "Processing", value: "24 hours" },
+      { label: "Validity", value: "1 year" },
+      { label: "Stay", value: "Up to 90 days (except Hajj period)" },
+      { label: "Entry", value: "Multiple entry" },
     ],
     feeSar: 500,
     fee: 500 * SAR_TO_PKR,
@@ -109,37 +372,39 @@ export const visaTypes: VisaType[] = [
         for: ALL,
         weArrange: true,
       },
+      {
+        id: "transport",
+        title: "Transport voucher",
+        detail: "Confirmed transport in Saudi Arabia for the trip.",
+        for: ALL,
+        weArrange: true,
+      },
     ],
     notes: [
-      "An Umrah visa can't be used to perform Hajj.",
+      "An Umrah visa can't be used to perform Hajj, and you can't stay in Saudi Arabia during the Hajj period on it.",
+      "The visa is valid for a year and allows multiple entries, with up to 90 days in the country.",
       "Visiting the Rawdah in Madinah needs a separate permit on the Nusuk app. We can help you book it.",
     ],
   },
   {
-    id: "tourist",
-    name: "Saudi tourist visa",
-    tagline: "For travellers who already hold a US, UK or Schengen visa",
+    id: "international",
+    name: "International visa",
+    tagline: "Visit, tourist and business visas for other countries",
     eligibility:
-      "Pakistani passport holders with a valid US, UK or Schengen visa that has been used at least once.",
+      "Pakistani passport holders travelling abroad for tourism, family visits or business. Tell us the country and we send the exact requirements.",
     facts: [
-      { label: "Processing", value: "1–3 working days" },
-      { label: "Validity", value: "1 year" },
-      { label: "Stay", value: "Up to 90 days per visit" },
-      { label: "Entry", value: "Multiple entry" },
+      { label: "Processing", value: "Depends on the country" },
+      { label: "Visa type", value: "Visit, tourist or business" },
+      { label: "Stay & entry", value: "Set by the embassy" },
+      { label: "We help with", value: "Checklist, bookings & file" },
     ],
-    fee: 55000,
-    feeNote: "per person, includes Saudi medical insurance",
+    feeNote: "Embassy fees differ by country. We quote after checking your case.",
+    countries: VISA_COUNTRIES,
     documents: [
       {
         id: "passport",
         title: "Original passport",
-        detail: "Valid for at least 6 months from travel date.",
-        for: ALL,
-      },
-      {
-        id: "visa",
-        title: "Valid US, UK or Schengen visa",
-        detail: "Already used at least once to enter that country.",
+        detail: "Valid for at least 6 months from travel date, with blank pages, plus old passports if you have them.",
         for: ALL,
       },
       {
@@ -155,28 +420,41 @@ export const visaTypes: VisaType[] = [
         for: ["child", "infant"],
       },
       {
+        id: "frc",
+        title: "Family Registration Certificate (FRC)",
+        detail: "From NADRA, to show the relation to the parent travelling.",
+        for: ["child", "infant"],
+      },
+      {
         id: "photo",
-        title: "Passport-size photo",
-        detail: "Recent photo with a white background.",
+        title: "Passport-size photos",
+        detail: "Recent photos in the size the embassy asks for.",
         for: ALL,
       },
       {
-        id: "polio",
-        title: "Polio vaccination certificate",
-        detail: "NIMS polio certificate, checked at departure from Pakistan.",
-        for: ALL,
+        id: "bank",
+        title: "Bank statement",
+        detail: "Usually the last 6 months, with a bank maintenance letter.",
+        for: ["adult"],
+      },
+      {
+        id: "job",
+        title: "Job or business proof",
+        detail: "Employment letter and salary slips, or business registration and tax returns.",
+        for: ["adult"],
       },
       {
         id: "booking",
-        title: "Return ticket & hotel booking",
-        detail: "Confirmed flights and stay for the trip.",
+        title: "Flight reservation & hotel booking",
+        detail: "Reservations for the dates you apply for.",
         for: ALL,
         weArrange: true,
       },
     ],
     notes: [
-      "You can perform Umrah on a tourist visa outside the Hajj season.",
-      "The tourist visa can't be used to perform Hajj.",
+      "Every country has its own list. We send you the exact documents once you tell us where you're going.",
+      "Apply well before your travel date. Some embassies take several weeks.",
+      "The embassy makes the final decision on every visa.",
     ],
   },
 ];
@@ -199,3 +477,4 @@ export const visaSteps: { title: string; text: string }[] = [
     text: "Your visa is sent to you on WhatsApp and email, ready to print.",
   },
 ];
+

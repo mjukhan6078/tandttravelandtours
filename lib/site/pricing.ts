@@ -174,7 +174,7 @@ export const ZIARAAT_ROUTE: Record<CityId, string> = {
 export const NATIONALITIES = ["Pakistan", "United Kingdom", "United States", "Canada", "UAE", "Other"];
 
 /** Umrah visa fee per person, from the visa page. */
-export const VISA_FEE = visaTypes.find((v) => v.id === "umrah")!.fee;
+export const VISA_FEE = visaTypes.find((v) => v.id === "umrah")!.fee!;
 
 export const FLIGHTS = {
   label: "Return flights from Karachi (estimate)",

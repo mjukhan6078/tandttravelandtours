@@ -2,7 +2,21 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { BadgeCheck, Check, FileCheck2, Info, Lightbulb, PartyPopper, Stamp } from "lucide-react";
+import {
+  BadgeCheck,
+  CalendarCheck,
+  Check,
+  Clock,
+  FileCheck2,
+  Globe2,
+  Hourglass,
+  Info,
+  Lightbulb,
+  MapPin,
+  PartyPopper,
+  Repeat,
+  Stamp,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
@@ -16,20 +30,48 @@ import {
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
 
-/** "an Umrah visa" / "a Saudi tourist visa". */
+/** "an Umrah visa" / "an International visa". */
 const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
 
+const VISA_ICON = { umrah: Stamp, international: Globe2 } as const;
+
+const FACT_ICON: Record<string, typeof Clock> = {
+  Processing: Clock,
+  Validity: CalendarCheck,
+  Stay: Hourglass,
+  Entry: Repeat,
+  "Visa type": Globe2,
+  "Stay & entry": Hourglass,
+  "We help with": FileCheck2,
+};
+
 export default function VisaBrowser() {
-  const [visaId, setVisaId] = useState(visaTypes[0].id);
-  const visa = visaTypes.find((v) => v.id === visaId)!;
+  const [visaId, setVisaId] = useState<VisaType["id"]>(visaTypes[0].id);
+  const [countryId, setCountryId] = useState("uae");
+  const [country, setCountry] = useState("");
+  const base = visaTypes.find((v) => v.id === visaId)!;
+  const picked = base.countries?.find((c) => c.id === countryId);
+  // A picked destination brings its own facts, checklist and notes.
+  const visa: VisaType = picked
+    ? { ...base, facts: picked.facts, documents: picked.documents, notes: picked.notes }
+    : base;
+  const isOther = !!base.countries && !picked;
+
+  // The request names the visa, plus the country for an international one.
+  const visaLabel = picked
+    ? `a visa for ${picked.name}`
+    : isOther && country.trim()
+      ? `a visa for ${country.trim()}`
+      : withArticle(visa.name);
 
   return (
     <section className="bg-white pb-20 pt-8 md:pb-28">
       <div className="container-site">
         {/* Visa type switch */}
-        <div role="tablist" aria-label="Choose visa type" className="grid gap-3 sm:grid-cols-2">
+        <div role="tablist" aria-label="Choose visa type" className="grid gap-4 sm:grid-cols-2">
           {visaTypes.map((v) => {
             const active = v.id === visaId;
+            const Icon = VISA_ICON[v.id];
             return (
               <button
                 key={v.id}
@@ -37,50 +79,91 @@ export default function VisaBrowser() {
                 aria-selected={active}
                 onClick={() => setVisaId(v.id)}
                 className={cn(
-                  "flex items-center gap-4 rounded-3xl border p-5 text-left transition",
+                  "group relative flex items-center gap-4 overflow-hidden rounded-3xl border-2 p-5 text-left transition md:p-6",
                   active
-                    ? "border-transparent bg-navy text-white shadow-xl shadow-navy/20"
-                    : "border-border bg-surface text-navy hover:border-primary/40"
+                    ? "border-primary bg-secondary/60 shadow-xl shadow-primary/10"
+                    : "border-border bg-white hover:border-primary/40"
                 )}
               >
                 <span
                   className={cn(
                     "grid size-14 shrink-0 place-items-center rounded-2xl transition",
-                    active ? "bg-cta text-white" : "bg-white text-primary"
+                    active ? "bg-primary text-white" : "bg-surface text-primary"
                   )}
                 >
-                  <Stamp className="size-7" />
+                  <Icon className="size-7" />
                 </span>
-                <span>
-                  <span className="block text-xl font-extrabold">{v.name}</span>
-                  <span className={cn("block text-sm", active ? "text-white/70" : "text-muted-foreground")}>
-                    {v.tagline}
-                  </span>
+                <span className="flex-1">
+                  <span className="block text-xl font-extrabold text-navy">{v.name}</span>
+                  <span className="block text-sm text-muted-foreground">{v.tagline}</span>
+                </span>
+                <span
+                  className={cn(
+                    "grid size-6 shrink-0 place-items-center rounded-full border-2 transition",
+                    active ? "border-primary bg-primary text-white" : "border-border"
+                  )}
+                >
+                  {active && <Check className="size-3.5" strokeWidth={3} />}
                 </span>
               </button>
             );
           })}
         </div>
 
+        {base.countries && (
+          <div className="mt-6">
+            <p className="text-sm font-bold text-navy">Choose your destination</p>
+            <div role="group" aria-label="Destination" className="mt-3 flex flex-wrap gap-2">
+              {[...base.countries, { id: "other", name: "Other country", flag: "🌍" }].map((c) => {
+                const active = c.id === countryId;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCountryId(c.id)}
+                    className={cn(
+                      "inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition",
+                      active
+                        ? "border-primary bg-primary text-white shadow-md shadow-primary/20"
+                        : "border-border bg-white text-navy hover:border-primary/40"
+                    )}
+                  >
+                    <span aria-hidden>{c.flag}</span>
+                    {c.name}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {VISA_IS_PLACEHOLDER && (
           <p className="mt-6 flex items-start gap-2 rounded-2xl border border-cta/30 bg-cta/10 px-4 py-3 text-sm text-navy">
             <Info className="mt-0.5 size-4 shrink-0 text-cta" />
-            Sample fees shown for illustration. Saudi visa rules change often, so message us to
+            Sample fees shown for illustration. Visa rules change often, so message us to
             confirm the latest requirements and fee.
           </p>
         )}
 
         <AnimatePresence mode="wait">
           <motion.div
-            key={visa.id}
+            key={`${visa.id}-${picked?.id ?? ""}`}
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.25 }}
           >
-            <Overview visa={visa} />
+            <Overview
+              visa={visa}
+              title={picked ? `${picked.flag} ${picked.name} visa` : visa.name}
+              visaLabel={visaLabel}
+              askCountry={isOther}
+              country={country}
+              onCountry={setCountry}
+            />
             <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-              <Checklist visa={visa} />
+              <Checklist visa={visa} visaLabel={visaLabel} />
               <div className="space-y-8">
                 <Steps />
                 <Notes notes={visa.notes} />
@@ -93,55 +176,119 @@ export default function VisaBrowser() {
   );
 }
 
-function Overview({ visa }: { visa: VisaType }) {
+function Overview({
+  visa,
+  title,
+  visaLabel,
+  askCountry,
+  country,
+  onCountry,
+}: {
+  visa: VisaType;
+  title: string;
+  visaLabel: string;
+  askCountry: boolean;
+  country: string;
+  onCountry: (v: string) => void;
+}) {
   const { openWith } = useInquire();
-  const message = `Assalam o Alaikum, I'd like to apply for ${withArticle(visa.name)}.`;
+  const message = `Assalam o Alaikum, I'd like to apply for ${visaLabel}.`;
 
   return (
-    <div className="mt-6 grid overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-primary text-white lg:grid-cols-[1.4fr_1fr]">
-      <div className="p-6 md:p-8">
-        <p className="text-xs font-bold uppercase tracking-[0.18em] text-cta">Who it&apos;s for</p>
-        <p className="mt-2 max-w-xl text-white/85">{visa.eligibility}</p>
-        <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {visa.facts.map((f) => (
-            <div key={f.label} className="rounded-2xl bg-white/10 p-4">
-              <dt className="text-xs font-medium text-white/60">{f.label}</dt>
-              <dd className="mt-1 font-bold">{f.value}</dd>
+    <div className="mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-primary text-white">
+      <div className="grid lg:grid-cols-[1.5fr_1fr]">
+        <div className="p-6 md:p-8">
+          <h2 className="text-2xl font-extrabold md:text-3xl">{title}</h2>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-cta">Who it&apos;s for</p>
+          <p className="mt-2 max-w-xl text-white/85">{visa.eligibility}</p>
+
+          {askCountry && (
+            <label className="mt-5 flex max-w-md items-center gap-3 rounded-2xl bg-white px-4 py-3 text-navy">
+              <MapPin className="size-5 shrink-0 text-primary" />
+              <span className="flex-1">
+                <span className="block text-xs font-semibold text-muted-foreground">Which country?</span>
+                <input
+                  value={country}
+                  onChange={(e) => onCountry(e.target.value)}
+                  maxLength={60}
+                  placeholder="e.g. UAE, UK, Turkey, Malaysia"
+                  className="w-full bg-transparent font-bold outline-none placeholder:font-normal placeholder:text-muted-foreground"
+                />
+              </span>
+            </label>
+          )}
+        </div>
+
+        <div className="flex flex-col justify-between gap-6 border-t border-white/10 bg-white/5 p-6 md:p-8 lg:border-l lg:border-t-0">
+          <div>
+            {visa.fee === undefined ? (
+              <>
+                <p className="text-xs font-medium text-white/60">Fee</p>
+                <p className="mt-1 text-3xl font-extrabold">Price on request</p>
+              </>
+            ) : (
+              <>
+                <p className="text-xs font-medium text-white/60">Visa fee</p>
+                {visa.feeSar && (
+                  <p className="mt-1 text-3xl font-extrabold">SAR {visa.feeSar.toLocaleString("en-PK")}</p>
+                )}
+                <p className={visa.feeSar ? "text-lg font-bold" : "mt-1 text-3xl font-extrabold"}>
+                  PKR {visa.fee.toLocaleString("en-PK")}
+                </p>
+              </>
+            )}
+            <p className="mt-1 text-sm text-white/70">{visa.feeNote}</p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <button
+              type="button"
+              onClick={() => openWith({ interest: "Visa", message })}
+              className="rounded-full bg-cta px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+            >
+              Apply now
+            </button>
+            <a
+              href={waLink(message)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
+            >
+              <WhatsAppIcon className="size-4" />
+              WhatsApp us
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <dl className="grid grid-cols-2 border-t border-white/10 md:grid-cols-4">
+        {visa.facts.map((f, i) => {
+          const Icon = FACT_ICON[f.label] ?? Info;
+          return (
+            <div
+              key={f.label}
+              className={cn(
+                "flex items-start gap-3 p-5 md:p-6",
+                i % 2 === 1 && "border-l border-white/10",
+                i >= 2 && "border-t border-white/10 md:border-t-0",
+                i === 2 && "md:border-l"
+              )}
+            >
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-cta">
+                <Icon className="size-5" />
+              </span>
+              <div>
+                <dt className="text-xs font-medium text-white/60">{f.label}</dt>
+                <dd className="mt-0.5 font-bold leading-snug">{f.value}</dd>
+              </div>
             </div>
-          ))}
-        </dl>
-      </div>
-      <div className="flex flex-col justify-between gap-6 border-t border-white/10 bg-white/5 p-6 md:p-8 lg:border-l lg:border-t-0">
-        <div>
-          <p className="text-xs font-medium text-white/60">Service fee from</p>
-          {visa.feeSar && <p className="mt-1 text-3xl font-extrabold">SAR {visa.feeSar.toLocaleString("en-PK")}</p>}
-          <p className={visa.feeSar ? "text-lg font-bold" : "mt-1 text-3xl font-extrabold"}>PKR {visa.fee.toLocaleString("en-PK")}</p>
-          <p className="mt-1 text-sm text-white/70">{visa.feeNote}</p>
-        </div>
-        <div className="flex flex-wrap gap-3">
-          <button
-            type="button"
-            onClick={() => openWith({ interest: "Visa", message })}
-            className="rounded-full bg-cta px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
-          >
-            Apply now
-          </button>
-          <a
-            href={waLink(message)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
-          >
-            <WhatsAppIcon className="size-4" />
-            WhatsApp us
-          </a>
-        </div>
-      </div>
+          );
+        })}
+      </dl>
     </div>
   );
 }
 
-function Checklist({ visa }: { visa: VisaType }) {
+function Checklist({ visa, visaLabel }: { visa: VisaType; visaLabel: string }) {
   const [traveller, setTraveller] = useState<Traveller>("adult");
   const [ticked, setTicked] = useState<Record<string, boolean>>({});
 
@@ -153,8 +300,8 @@ function Checklist({ visa }: { visa: VisaType }) {
   const travellerLabel = TRAVELLERS.find((t) => t.id === traveller)!.label.toLowerCase();
 
   const waText = done
-    ? `Assalam o Alaikum, I have all documents ready for ${withArticle(visa.name)} (${travellerLabel}). How do I send them?`
-    : `Assalam o Alaikum, I'm applying for ${withArticle(visa.name)} (${travellerLabel}). I still need help with: ${missing
+    ? `Assalam o Alaikum, I have all documents ready for ${visaLabel} (${travellerLabel}). How do I send them?`
+    : `Assalam o Alaikum, I'm applying for ${visaLabel} (${travellerLabel}). I still need help with: ${missing
         .map((d) => d.title)
         .join(", ")}.`;
 

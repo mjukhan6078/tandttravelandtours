@@ -4,7 +4,7 @@ import { ROOM_TYPES, hotels, formatDistance } from "@/lib/site/hotels";
 import { BOOKING, BREAKFAST_PER_PERSON_NIGHT, FLIGHTS, ROUTE_PRESETS, breakfastIncluded, formatPKR } from "@/lib/site/pricing";
 import { transportRoutes, transportVehicles } from "@/lib/site/transport";
 import { PACKAGE_INCLUDES, PACKAGE_SEASON, PACKAGE_SHARING, SHOW_SEASON_NOTICE, umrahPackages } from "@/lib/site/umrah-packages";
-import { visaTypes } from "@/lib/site/visa";
+import { visaTypes, type VisaDocument } from "@/lib/site/visa";
 import { ziaraatTours } from "@/lib/site/ziaraat";
 
 /**
@@ -108,18 +108,26 @@ function transportSection() {
   return `## Transport in Saudi Arabia\nVehicles:\n${vehicles}\nRoutes:\n${routes}`;
 }
 
+const factLine = (facts: { label: string; value: string }[]) =>
+  facts.map((f) => `${f.label}: ${f.value}`).join("; ");
+const docLine = (docs: VisaDocument[]) =>
+  docs
+    .map((d) => `${d.title}${d.weArrange ? " (T&T arranges)" : ""}: ${d.detail} [for ${d.for.join(", ")}]`)
+    .join("; ");
+
 function visaSection() {
   return visaTypes
     .map((v) => {
-      const facts = v.facts.map((f) => `${f.label}: ${f.value}`).join("; ");
-      const docs = v.documents
-        .map((d) => `${d.title}${d.weArrange ? " (T&T arranges)" : ""}: ${d.detail} [for ${d.for.join(", ")}]`)
-        .join("; ");
+      const facts = factLine(v.facts);
+      const docs = docLine(v.documents);
+      const countries = (v.countries ?? [])
+        .map((c) => `### ${c.name}\n${factLine(c.facts)}. Fee: price on request.\nDocuments: ${docLine(c.documents)}\n${c.notes.map((n) => `- ${n}`).join("\n")}`)
+        .join("\n");
       return `## ${v.name}
 ${v.tagline}. Eligibility: ${v.eligibility}
-${facts}. Fee: ${v.feeSar ? `SAR ${v.feeSar} (${pkr(v.fee)})` : pkr(v.fee)} ${v.feeNote}.
+${facts}. Fee: ${v.fee === undefined ? "price on request" : v.feeSar ? `SAR ${v.feeSar} (${pkr(v.fee)})` : pkr(v.fee)}, ${v.feeNote}.
 Documents: ${docs}
-${v.notes.map((n) => `- ${n}`).join("\n")}`;
+${v.notes.map((n) => `- ${n}`).join("\n")}${countries ? `\nDestinations with their own requirements (other countries: general list above):\n${countries}` : ""}`;
     })
     .join("\n\n");
 }

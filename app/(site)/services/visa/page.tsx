@@ -5,7 +5,7 @@ import VisaBrowser from "@/components/site/VisaBrowser";
 export const metadata: Metadata = {
   title: "Visa Assistance",
   description:
-    "Umrah and Saudi tourist visa help: document checklist, processing times and fees, with T&T Travel and Tours handling the application.",
+    "Umrah visas processed in 24 hours, and visit, tourist and business visas for other countries, with T&T Travel and Tours handling the application.",
 };
 
 export default function VisaPage() {
@@ -13,9 +13,9 @@ export default function VisaPage() {
     <>
       <PageHero
         title="Visa Assistance"
-        eyebrow="Saudi visas"
+        eyebrow="Umrah & international"
         parent={{ label: "Services", href: "/services" }}
-        subtitle="Pick your visa, check which documents you need, and our team will prepare and submit the application."
+        subtitle="Umrah visas in 24 hours, and visas for other countries. Check your documents and we handle the application."
       />
       <VisaBrowser />
     </>

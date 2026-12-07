@@ -12,6 +12,7 @@ import {
   PlaneTakeoff,
   Plus,
   Headset,
+  X,
   Users,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -27,7 +28,11 @@ import {
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
 
-type TripType = "oneway" | "return";
+type TripType = "oneway" | "return" | "multi";
+
+type Leg = { from: string; to: string; date: string; cabin: Cabin };
+
+const MAX_LEGS = 6;
 
 const label = (code: string) => {
   const a = airportByCode(code);
@@ -78,8 +83,32 @@ export default function FlightSearch() {
   const [infants, setInfants] = useState(0);
   const [cabin, setCabin] = useState<Cabin>("Economy");
   const [error, setError] = useState("");
+  const [legs, setLegs] = useState<Leg[]>([]);
+
+  function chooseTrip(next: TripType) {
+    // Start multi-city from the route already picked, plus a second flight onward from there.
+    if (next === "multi" && legs.length === 0)
+      setLegs([
+        { from, to, date: depart, cabin },
+        { from: to, to: from, date: "", cabin },
+      ]);
+    setTrip(next);
+  }
+
+  const updateLeg = (i: number, patch: Partial<Leg>) =>
+    setLegs((ls) => ls.map((l, j) => (j === i ? { ...l, ...patch } : l)));
 
   function validate(): string {
+    if (trip === "multi") {
+      for (const [i, l] of legs.entries()) {
+        const n = `Flight ${i + 1}`;
+        if (l.from === l.to) return `${n}: departure and destination can't be the same.`;
+        if (!l.date) return `${n}: choose a date.`;
+        if (l.date < todayISO()) return `${n}: the date is in the past.`;
+        if (i > 0 && l.date < legs[i - 1].date) return `${n} can't be before flight ${i}.`;
+      }
+      return "";
+    }
     if (from === to) return "Departure and destination can't be the same.";
     if (!depart) return "Choose a departure date.";
     if (depart < todayISO()) return "The departure date is in the past.";
@@ -98,6 +127,12 @@ export default function FlightSearch() {
     ]
       .filter(Boolean)
       .join(", ");
+    if (trip === "multi") {
+      const route = legs
+        .map((l, i) => `${i + 1}) ${label(l.from)} → ${label(l.to)} on ${prettyDate(l.date)}, ${l.cabin}`)
+        .join("; ");
+      return `Assalam o Alaikum, I'd like fares for a multi-city trip: ${route}. ${pax}.`;
+    }
     const dates =
       trip === "return"
         ? `departing ${prettyDate(depart)}, returning ${prettyDate(ret)}`
@@ -130,15 +165,16 @@ export default function FlightSearch() {
                 [
                   ["return", "Return"],
                   ["oneway", "One way"],
+                  ["multi", "Multi-city"],
                 ] as const
               ).map(([id, text]) => (
                 <button
                   key={id}
                   type="button"
                   aria-pressed={trip === id}
-                  onClick={() => setTrip(id)}
+                  onClick={() => chooseTrip(id)}
                   className={cn(
-                    "rounded-full px-5 py-2 text-sm font-semibold transition",
+                    "rounded-full px-4 py-2 text-sm sm:px-5 font-semibold transition",
                     trip === id ? "bg-primary text-white shadow-sm" : "text-navy/70 hover:text-navy"
                   )}
                 >
@@ -146,6 +182,7 @@ export default function FlightSearch() {
                 </button>
               ))}
             </div>
+            {trip !== "multi" && (
             <label className="flex items-center gap-2 text-sm font-semibold text-navy">
               <span className="sr-only">Cabin class</span>
               <select
@@ -158,9 +195,64 @@ export default function FlightSearch() {
                 ))}
               </select>
             </label>
+            )}
           </div>
 
           {/* Route + dates */}
+          {trip === "multi" ? (
+            <div className="mt-5 space-y-3">
+              {legs.map((leg, i) => (
+                <div
+                  key={i}
+                  className="grid gap-3 md:grid-cols-[auto_1fr_1fr_0.8fr_0.8fr_auto] md:items-center"
+                >
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary md:w-16">
+                    Flight {i + 1}
+                  </span>
+                  <AirportSelect label="From" icon={PlaneTakeoff} value={leg.from} onChange={(v) => updateLeg(i, { from: v })} />
+                  <AirportSelect label="To" icon={PlaneLanding} value={leg.to} onChange={(v) => updateLeg(i, { to: v })} />
+                  <DateField label="Date" value={leg.date} onChange={(v) => updateLeg(i, { date: v })} />
+                  <label className="block rounded-2xl border border-border px-4 py-2.5 transition focus-within:border-primary">
+                    <span className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground">
+                      <Plane className="size-3.5 text-primary" />
+                      Class
+                    </span>
+                    <select
+                      value={leg.cabin}
+                      onChange={(e) => updateLeg(i, { cabin: e.target.value as Cabin })}
+                      className="mt-0.5 w-full bg-transparent text-base font-bold text-navy outline-none"
+                    >
+                      {CABINS.map((c) => (
+                        <option key={c}>{c}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <button
+                    type="button"
+                    aria-label={`Remove flight ${i + 1}`}
+                    disabled={legs.length <= 2}
+                    onClick={() => setLegs((ls) => ls.filter((_, j) => j !== i))}
+                    className="grid size-10 place-items-center justify-self-end rounded-full border border-border text-navy transition hover:border-destructive hover:text-destructive disabled:invisible"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              ))}
+              {legs.length < MAX_LEGS && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const last = legs[legs.length - 1];
+                    setLegs([...legs, { from: last.to, to: last.from, date: "", cabin: last.cabin }]);
+                  }}
+                  className="inline-flex items-center gap-2 rounded-full border border-dashed border-primary px-5 py-2 text-sm font-semibold text-primary transition hover:bg-primary/5"
+                >
+                  <Plus className="size-4" />
+                  Add another flight
+                </button>
+              )}
+            </div>
+          ) : (
           <div className="mt-5 grid gap-3 md:grid-cols-[1fr_auto_1fr] lg:grid-cols-[1fr_auto_1fr_0.8fr_0.8fr]">
             <AirportSelect label="From" icon={PlaneTakeoff} value={from} onChange={setFrom} />
             <button
@@ -185,6 +277,7 @@ export default function FlightSearch() {
               />
             </div>
           </div>
+          )}
 
           {/* Passengers */}
           <div className="mt-4 grid gap-3 sm:grid-cols-3">
