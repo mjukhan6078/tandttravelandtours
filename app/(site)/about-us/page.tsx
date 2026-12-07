@@ -3,6 +3,7 @@ import Image from "next/image";
 import AnimatedSection from "@/components/AnimatedSection";
 import HomeAbout from "@/components/site/HomeAbout";
 import HomeTestimonials from "@/components/site/HomeTestimonials";
+import VideoReviews from "@/components/site/VideoReviews";
 import JourneyGrid from "@/components/site/JourneyGrid";
 import PageHero from "@/components/site/PageHero";
 import { iconMap } from "@/components/site/icons";
@@ -56,6 +57,7 @@ export default function AboutPage() {
       <HomeAbout />
       <JourneyGrid />
       <HomeTestimonials />
+      <VideoReviews />
     </>
   );
 }

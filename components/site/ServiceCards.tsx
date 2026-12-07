@@ -4,36 +4,19 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
 import { services } from "@/lib/site/content";
-import SectionHeading from "./SectionHeading";
 import { iconMap } from "./icons";
 
-export default function ServiceCards({ withHeading = true }: { withHeading?: boolean }) {
+export default function ServiceCards() {
   return (
     <section className="bg-white py-16 md:py-24">
       <div className="container-site">
-        {withHeading && (
-          <SectionHeading
-            eyebrow="Our services"
-            title="Book one service or the whole trip"
-            description="Each service has its own page with rates and details."
-            action={
-              <Link
-                href="/services"
-                className="group inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 text-sm font-semibold text-navy transition hover:border-primary hover:text-primary"
-              >
-                All services <ArrowRight className="size-4 transition group-hover:translate-x-1" />
-              </Link>
-            }
-          />
-        )}
-
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {services.map((s, i) => {
             const Icon = iconMap[s.icon];
             return (
               <motion.article
                 key={s.id}
-                id={withHeading ? undefined : s.id}
+                id={s.id}
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-60px" }}

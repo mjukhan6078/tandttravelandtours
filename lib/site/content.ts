@@ -202,8 +202,8 @@ export const GOOGLE_REVIEW_COUNT = 8;
 export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJ85lRzClBsz4RIQ8ZOIQoTJg";
 export const GOOGLE_WRITE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ85lRzClBsz4RIQ8ZOIQoTJg";
 
-/** Copied word for word from the Google reviews (all 5 stars). Three more reviews are star ratings without text. */
-export const testimonials = [
+/** Copied word for word from the Google reviews (all 5 stars), with the photos posted on them (public/reviews/). Three more reviews are star ratings without text. */
+export const testimonials: { text: string; author: string; photos?: string[] }[] = [
   {
     text: "I had an amazing Umrah experience with TNT Travel & Tours. Excellent hotels, smooth arrangements, and outstanding customer service. They provide VIP services at very economical rates, making the entire journey comfortable and worry-free. Highly recommended to everyone planning their Umrah.",
     author: "Uzma Fatima",
@@ -211,10 +211,12 @@ export const testimonials = [
   {
     text: "Alhamdulillah, we had a wonderful Umrah. By Allah's grace, we performed all the rituals beautifully, and we were blessed with very comfortable transport throughout the journey.",
     author: "Zeeshan Khan",
+    photos: [1, 2, 3, 4, 5].map((n) => `/reviews/zeeshan-${n}.jpg`),
   },
   {
     text: "Wonderful experience, best guidance, facilities, support and advice provided which increases the pleasure of whole journey as well as gives the best value for money. Highly recommend as wide range of hotels, airlines and transport options are available which can accommodate every budget ceiling.",
     author: "shabdullah2002",
+    photos: [1, 2, 3, 4].map((n) => `/reviews/shabdullah-${n}.jpg`),
   },
   {
     text: "Travel to umrah through T&T travel recently. It was really nice and affordable on urgent basis and remained cooperative throughout the travel. Jazak Allah Khair 🤲🏻😇",
@@ -224,6 +226,27 @@ export const testimonials = [
     text: "Excellent Services",
     author: "Muhammad Inaetullah Ayoob",
   },
+];
+
+/**
+ * Customer video reviews, shown below the Google reviews. Put each .mp4 in public/reviews/
+ * (a .jpg poster frame is optional). The section stays hidden while this list is empty.
+ */
+const video = (file: string, name: string, caption?: string) => ({
+  src: `/reviews/${file}.mp4`,
+  poster: `/reviews/${file}.jpg`,
+  name,
+  caption,
+});
+
+export const videoReviews: { src: string; poster?: string; name: string; caption?: string }[] = [
+  video("tayyab-khan", "Tayyab Khan", "Room with a Masjid an-Nabawi view"),
+  video("masood-alam", "Masood Alam", "In Madinah"),
+  video("syed-faisal-ali", "Syed Faisal Ali"),
+  video("airport-1", "T&T client", "Feedback at the airport"),
+  video("airport-2", "T&T client", "Feedback at the airport"),
+  video("green-sofa", "T&T client"),
+  ...[1, 2, 3, 4, 5].map((n) => video(`video-${n}`, "T&T client", "Feedback from the hotel room")),
 ];
 
 export const FAQ_GROUPS = ["Umrah Packages", "Umrah Visa", "Flight Tickets", "Hotels, Transport and Ziyarat", "Booking, Payment and Cancellation", "Travel Tips and About Us"] as const;

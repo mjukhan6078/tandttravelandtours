@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
+import Image from "next/image";
+import { ChevronLeft, ChevronRight, Quote, Star, X } from "lucide-react";
 import {
   GOOGLE_RATING,
   GOOGLE_REVIEW_COUNT,
@@ -16,13 +17,21 @@ import { cn } from "@/lib/utils";
 export default function HomeTestimonials() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [viewing, setViewing] = useState<string | null>(null);
   const count = testimonials.length;
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || viewing) return;
     const t = setInterval(() => setIndex((i) => (i + 1) % count), 5000);
     return () => clearInterval(t);
-  }, [paused, count]);
+  }, [paused, viewing, count]);
+
+  useEffect(() => {
+    if (!viewing) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setViewing(null);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [viewing]);
 
   const go = (dir: 1 | -1) => setIndex((i) => (i + dir + count) % count);
   const current = testimonials[index];
@@ -72,7 +81,7 @@ export default function HomeTestimonials() {
                 <Star key={i} className="size-4 fill-current" />
               ))}
             </div>
-            <div className="relative min-h-[15rem] sm:min-h-[12rem] md:min-h-[10rem]">
+            <div className="relative min-h-[20rem] sm:min-h-[17rem] md:min-h-[15rem]">
               <AnimatePresence mode="wait">
                 <motion.blockquote
                   key={index}
@@ -85,6 +94,21 @@ export default function HomeTestimonials() {
                   <p className="text-lg font-medium leading-relaxed text-navy md:text-xl">
                     “{current.text}”
                   </p>
+                  {current.photos && (
+                    <div className="mt-5 flex flex-wrap justify-center gap-2">
+                      {current.photos.map((src, i) => (
+                        <button
+                          key={src}
+                          type="button"
+                          onClick={() => setViewing(src)}
+                          aria-label={`View photo ${i + 1} from ${current.author}`}
+                          className="relative size-16 overflow-hidden rounded-xl ring-1 ring-border transition hover:scale-105 hover:ring-primary"
+                        >
+                          <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   <footer className="mt-5 flex items-center justify-center gap-3">
                     <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-primary to-brand-cyan text-sm font-bold text-white">
                       {current.author.charAt(0)}
@@ -134,6 +158,28 @@ export default function HomeTestimonials() {
           </div>
         </div>
       </div>
+      {viewing && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Review photo"
+          onClick={() => setViewing(null)}
+          className="fixed inset-0 z-[100] grid place-items-center bg-black/90 p-4 animate-in fade-in"
+        >
+          <button
+            type="button"
+            onClick={() => setViewing(null)}
+            aria-label="Close photo"
+            autoFocus
+            className="absolute right-4 top-4 grid size-11 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+          >
+            <X className="size-6" />
+          </button>
+          <div className="relative h-[85vh] w-full max-w-5xl">
+            <Image src={viewing} alt="Photo posted with the Google review" fill sizes="100vw" className="object-contain" />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

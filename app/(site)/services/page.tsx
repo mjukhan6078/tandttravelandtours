@@ -18,7 +18,7 @@ export default function ServicesPage() {
         eyebrow="What we offer"
         subtitle="Book one service, or let us arrange your whole pilgrimage or holiday."
       />
-      <ServiceCards withHeading={false} />
+      <ServiceCards />
       <PackageFlyers />
       <ProcessSteps />
     </>
