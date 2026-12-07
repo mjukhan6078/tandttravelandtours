@@ -65,6 +65,9 @@ export type VisaCountry = {
 export type VisaType = {
   id: "umrah" | "international" | "schengen";
   name: string;
+  /** Hero background for this visa (falls back to the Makkah photo). */
+  image?: string;
+  photoCredit?: Hotel["photoCredit"];
   tagline: string;
   eligibility: string;
   facts: { label: string; value: string }[];
@@ -634,6 +637,13 @@ export const visaTypes: VisaType[] = [
   {
     id: "schengen",
     name: "Schengen visa",
+    image: "/visa/schengen.jpg",
+    photoCredit: {
+      author: "Diliff",
+      license: "CC BY-SA 2.5",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/2.5",
+      source: "https://commons.wikimedia.org/wiki/File:Colosseum_in_Rome-April_2007-1-_copie_2B.jpg",
+    },
     tagline: "Visit visas for Europe's Schengen countries",
     eligibility:
       "Pakistani passport holders visiting Schengen countries in Europe for tourism, family visits or business.",

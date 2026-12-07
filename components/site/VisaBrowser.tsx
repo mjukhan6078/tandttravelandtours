@@ -81,7 +81,9 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
 
   return (
     <>
-    <PageHero {...hero} bright image={picked?.image ?? hero.image} credit={picked?.image ? picked.photoCredit : hero.credit} />
+    <PageHero {...hero} bright image={picked?.image ?? base.image ?? hero.image}
+      credit={picked?.image ? picked.photoCredit : base.image ? base.photoCredit : hero.credit}
+    />
     <section className="bg-white pb-20 pt-8 md:pb-28">
       <div className="container-site">
         {/* Visa type switch */}
@@ -291,7 +293,12 @@ function Overview({
         </div>
       </div>
 
-      <dl className="grid grid-cols-2 border-t border-white/10 md:grid-cols-4">
+      <dl
+        className={cn(
+          "grid grid-cols-2 border-t border-white/10",
+          visa.facts.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"
+        )}
+      >
         {visa.facts.map((f, i) => {
           const Icon = FACT_ICON[f.label] ?? Info;
           return (
