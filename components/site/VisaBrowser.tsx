@@ -7,6 +7,7 @@ import {
   CalendarCheck,
   Check,
   Clock,
+  Euro,
   FileCheck2,
   Globe2,
   Hourglass,
@@ -16,15 +17,18 @@ import {
   PartyPopper,
   Repeat,
   Stamp,
+  Wallet,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
   TRAVELLERS,
+  VISA_DECISION_NOTE,
   VISA_IS_PLACEHOLDER,
   visaSteps,
   visaTypes,
   type Traveller,
+  type VisaOption,
   type VisaType,
 } from "@/lib/site/visa";
 import { useInquire } from "./InquireContext";
@@ -34,7 +38,7 @@ import PageHero from "./PageHero";
 /** "an Umrah visa" / "an International visa". */
 const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
 
-const VISA_ICON = { umrah: Stamp, international: Globe2 } as const;
+const VISA_ICON = { umrah: Stamp, international: Globe2, schengen: Euro } as const;
 
 const FACT_ICON: Record<string, typeof Clock> = {
   Processing: Clock,
@@ -44,6 +48,9 @@ const FACT_ICON: Record<string, typeof Clock> = {
   "Visa type": Globe2,
   "Stay & entry": Hourglass,
   "We help with": FileCheck2,
+  "Service fee": Wallet,
+  "Embassy fee": Euro,
+  Appointment: CalendarCheck,
 };
 
 export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeof PageHero> }) {
@@ -63,7 +70,6 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
         feeNote: picked.feeNote ?? base.feeNote,
       }
     : base;
-  const prices = picked?.prices;
   const isOther = !!base.countries && !picked;
 
   // The request names the visa, plus the country for an international one.
@@ -79,7 +85,7 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
     <section className="bg-white pb-20 pt-8 md:pb-28">
       <div className="container-site">
         {/* Visa type switch */}
-        <div role="tablist" aria-label="Choose visa type" className="grid gap-4 sm:grid-cols-2">
+        <div role="tablist" aria-label="Choose visa type" className="grid gap-4 md:grid-cols-3">
           {visaTypes.map((v) => {
             const active = v.id === visaId;
             const Icon = VISA_ICON[v.id];
@@ -170,17 +176,26 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
               title={picked ? `${picked.flag} ${picked.name} visa` : visa.name}
               visaLabel={visaLabel}
               askCountry={isOther}
-              prices={prices}
               country={country}
               onCountry={setCountry}
             />
-            <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
-              <Checklist visa={visa} visaLabel={visaLabel} />
-              <div className="space-y-8">
-                <Steps />
-                <Notes notes={visa.notes} />
+            {picked?.options ? (
+              <>
+                <VisaOptions options={picked.options} countryName={picked.name} />
+                <div className="mt-10 grid gap-8 lg:grid-cols-2">
+                  <Steps />
+                  <Notes notes={visa.notes} />
+                </div>
+              </>
+            ) : (
+              <div className="mt-10 grid gap-8 lg:grid-cols-[1.35fr_1fr]">
+                <Checklist visa={visa} visaLabel={visaLabel} />
+                <div className="space-y-8">
+                  <Steps />
+                  <Notes notes={visa.notes} />
+                </div>
               </div>
-            </div>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>
@@ -194,11 +209,9 @@ function Overview({
   title,
   visaLabel,
   askCountry,
-  prices,
   country,
   onCountry,
 }: {
-  prices?: { label: string; pkr: number }[];
   visa: VisaType;
   title: string;
   visaLabel: string;
@@ -243,26 +256,19 @@ function Overview({
               </>
             ) : (
               <>
-                <p className="text-xs font-medium text-white/60">{visa.feeSar ? "Visa fee" : "Visa fee from"}</p>
+                <p className="text-xs font-medium text-white/60">
+                  {visa.feeLabel ?? (visa.feeSar ? "Visa fee" : "Visa fee from")}
+                </p>
                 {visa.feeSar && (
                   <p className="mt-1 text-3xl font-extrabold">SAR {visa.feeSar.toLocaleString("en-PK")}</p>
                 )}
                 <p className={visa.feeSar ? "text-lg font-bold" : "mt-1 text-3xl font-extrabold"}>
                   PKR {visa.fee.toLocaleString("en-PK")}
+                  {visa.feePlus && ` + ${visa.feePlus}`}
                 </p>
               </>
             )}
             <p className="mt-1 text-sm text-white/70">{visa.feeNote}</p>
-            {prices && (
-              <dl className="mt-4 space-y-1.5 border-t border-white/10 pt-4 text-sm">
-                {prices.map((p) => (
-                  <div key={p.label} className="flex justify-between gap-4">
-                    <dt className="text-white/70">{p.label}</dt>
-                    <dd className="shrink-0 font-bold">PKR {p.pkr.toLocaleString("en-PK")}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
           </div>
           <div className="flex flex-wrap gap-3">
             <button
@@ -309,6 +315,107 @@ function Overview({
           );
         })}
       </dl>
+    </div>
+  );
+}
+
+/** One card per visa product, grouped by tab, with its own requirements and price. */
+function VisaOptions({ options, countryName }: { options: VisaOption[]; countryName: string }) {
+  const { openWith } = useInquire();
+  const groups = [...new Set(options.map((o) => o.group))];
+  const [group, setGroup] = useState(groups[0]);
+  const shown = options.filter((o) => o.group === group);
+
+  return (
+    <div className="mt-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 className="text-2xl font-extrabold text-navy">{countryName} visa options</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Choose the visa that suits your trip.</p>
+        </div>
+        {groups.length > 1 && (
+          <div className="flex gap-1 rounded-full bg-surface p-1" role="group" aria-label="Visa group">
+            {groups.map((g) => (
+              <button
+                key={g}
+                type="button"
+                aria-pressed={group === g}
+                onClick={() => setGroup(g)}
+                className={cn(
+                  "rounded-full px-5 py-2 text-sm font-semibold transition",
+                  group === g ? "bg-primary text-white shadow-sm" : "text-navy/70 hover:text-navy"
+                )}
+              >
+                {g}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {shown.map((o) => {
+          const message = `Assalam o Alaikum, I'd like to apply for the ${countryName} ${o.name}.`;
+          return (
+            <div key={o.id} className="flex flex-col rounded-[2rem] border border-border bg-white p-6 shadow-sm">
+              <div className="flex items-center gap-4">
+                <span className="grid size-16 shrink-0 place-items-center rounded-full bg-cta/15 text-center leading-none text-navy">
+                  <span>
+                    <span className="block text-2xl font-extrabold">{o.length}</span>
+                    <span className="text-[11px] font-semibold">{o.unit}</span>
+                  </span>
+                </span>
+                <div>
+                  <h3 className="font-extrabold text-navy">{o.name}</h3>
+                  <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
+                    <Clock className="size-3.5 text-primary" />
+                    Processing: {o.processing}
+                  </p>
+                </div>
+              </div>
+
+              <p className="mt-5 text-xs font-bold uppercase tracking-wider text-primary">Requirements</p>
+              <ul className="mt-2 flex-1 space-y-2">
+                {o.requirements.map((r) => (
+                  <li key={r} className="flex gap-2 text-sm text-foreground/80">
+                    <Check className="mt-0.5 size-4 shrink-0 text-cta" strokeWidth={3} />
+                    {r}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-5 rounded-2xl bg-surface p-4">
+                <p className="text-xs font-medium text-muted-foreground">Starting from</p>
+                <p className="text-2xl font-extrabold text-navy">PKR {o.pkr.toLocaleString("en-PK")}</p>
+                {o.childPkr && (
+                  <p className="text-xs text-muted-foreground">
+                    Child visa: PKR {o.childPkr.toLocaleString("en-PK")} extra
+                  </p>
+                )}
+              </div>
+
+              <div className="mt-4 flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => openWith({ interest: "Visa", message })}
+                  className="flex-1 rounded-full bg-cta px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+                >
+                  Apply now
+                </button>
+                <a
+                  href={waLink(message)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Ask about the ${o.name} on WhatsApp`}
+                  className="grid size-12 place-items-center rounded-full border border-border text-[#25D366] transition hover:border-[#25D366] hover:bg-[#25D366]/10"
+                >
+                  <WhatsAppIcon className="size-5" />
+                </a>
+              </div>
+            </div>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -493,7 +600,7 @@ function Notes({ notes }: { notes: string[] }) {
         Good to know
       </h2>
       <ul className="mt-4 space-y-3">
-        {notes.map((n) => (
+        {[VISA_DECISION_NOTE, ...notes].map((n) => (
           <li key={n} className="flex gap-2 text-sm text-foreground/80">
             <Check className="mt-0.5 size-4 shrink-0 text-cta" strokeWidth={3} />
             {n}

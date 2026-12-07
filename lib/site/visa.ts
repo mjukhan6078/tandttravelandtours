@@ -28,6 +28,22 @@ export type VisaDocument = {
   optional?: boolean;
 };
 
+/** A visa product within a destination, shown as its own card (like the UAE's 30-day and transit visas). */
+export type VisaOption = {
+  id: string;
+  group: string;
+  /** Big number on the card, with its unit: "30" + "Days". */
+  length: string;
+  unit: "Days" | "Hours";
+  name: string;
+  processing: string;
+  requirements: string[];
+  /** PKR per adult. */
+  pkr: number;
+  /** Extra PKR per child, when charged. */
+  childPkr?: number;
+};
+
 /** One destination under the international visa, with its own facts and checklist. */
 export type VisaCountry = {
   id: string;
@@ -39,19 +55,23 @@ export type VisaCountry = {
   /** Starting fee in PKR per adult; unset means price on request. */
   fee?: number;
   feeNote?: string;
-  /** Every option with its price in PKR, when there is more than one. */
-  prices?: { label: string; pkr: number }[];
+  /** Separate visa products, shown as cards instead of the document checklist. */
+  options?: VisaOption[];
   facts: { label: string; value: string }[];
   documents: VisaDocument[];
   notes: string[];
 };
 
 export type VisaType = {
-  id: "umrah" | "international";
+  id: "umrah" | "international" | "schengen";
   name: string;
   tagline: string;
   eligibility: string;
   facts: { label: string; value: string }[];
+  /** Heading over the fee, when it isn't the visa fee itself (e.g. our service fee). */
+  feeLabel?: string;
+  /** Paid on top of the PKR fee, shown after it: "PKR 10,000 + EUR 90". */
+  feePlus?: string;
   /** PKR per person; unset means the fee depends on the country (price on request). */
   fee?: number;
   /** SAR per person, when the fee is set in riyals (fee is then feeSar × SAR_TO_PKR). */
@@ -141,6 +161,73 @@ const visitFacts = (processing: string, stay: string, validity?: string) => [
   { label: "Entry", value: "Single entry" },
 ];
 
+const UAE_BASE = [
+  "Passport scan of the first, second and third pages, valid for more than 6 months",
+  "Smart CNIC for every traveller (adult, child or infant)",
+  "One passport-size photo with a white background",
+  "Your mother's and father's names",
+  "Contact details",
+];
+
+const UAE_OPTIONS: VisaOption[] = [
+  {
+    id: "emirates-30",
+    group: "General visa",
+    length: "30",
+    unit: "Days",
+    name: "Emirates 30-day e-visa",
+    processing: "5 working days",
+    requirements: [
+      ...UAE_BASE,
+      "6-month bank statement with bank certificate, keeping a balance of PKR 3 million",
+      "Confirmed Emirates return ticket, flying within 30 days",
+      "Hotel booking matching the flights",
+    ],
+    pkr: 37000,
+    childPkr: 17000,
+  },
+  {
+    id: "normal-30",
+    group: "General visa",
+    length: "30",
+    unit: "Days",
+    name: "Normal 30-day e-visa",
+    processing: "5 working days",
+    requirements: [...UAE_BASE, "6-month bank statement with bank certificate", "Confirmed ticket and hotel booking"],
+    pkr: 26400,
+    childPkr: 9000,
+  },
+  {
+    id: "normal-60",
+    group: "General visa",
+    length: "60",
+    unit: "Days",
+    name: "Normal 60-day e-visa",
+    processing: "5 working days",
+    requirements: [...UAE_BASE, "6-month bank statement with bank certificate", "Confirmed ticket and hotel booking"],
+    pkr: 42500,
+    childPkr: 14500,
+  },
+  ...(["48", "96"] as const).map(
+    (h): VisaOption => ({
+      id: `transit-${h}`,
+      group: "Transit visa",
+      length: h,
+      unit: "Hours",
+      name: `${h}-hour transit visa`,
+      processing: "5 working days",
+      requirements: [
+        ...UAE_BASE,
+        `Confirmed Emirates return ticket, flying within ${h} hours`,
+        "Hotel reservation",
+        "Valid visa for your onward destination",
+        "6-month bank statement with bank certificate, keeping a balance of USD 10,000",
+      ],
+      pkr: h === "48" ? 10500 : 28300,
+    })
+  ),
+];
+
 const EMBASSY_NOTE = "The embassy can ask for more documents or information at any stage.";
 
 const VISA_COUNTRIES: VisaCountry[] = [
@@ -148,14 +235,7 @@ const VISA_COUNTRIES: VisaCountry[] = [
     id: "uae",
     fee: 26400,
     feeNote: "per adult for a 30-day e-visa.",
-    prices: [
-      { label: "30-day e-visa, adult", pkr: 26400 },
-      { label: "30-day e-visa, child (extra)", pkr: 9000 },
-      { label: "60-day e-visa, adult", pkr: 42500 },
-      { label: "60-day e-visa, child (extra)", pkr: 14500 },
-      { label: "48-hour transit visa", pkr: 10500 },
-      { label: "96-hour transit visa", pkr: 28300 },
-    ],
+    options: UAE_OPTIONS,
     image: "/visa/uae.jpg",
     photoCredit: {
       author: "imran shahabuddin",
@@ -197,7 +277,7 @@ const VISA_COUNTRIES: VisaCountry[] = [
       },
     ],
     notes: [
-      "48- and 96-hour transit visas are also available for stopovers in Dubai.",
+      "Transit visas are single entry and can't be extended or changed to a longer visa.",
       "Children under 18 travelling without both parents need a consent letter (NOC) from the parents.",
       "Women under 25 travelling alone need a guardian's consent letter (NOC) and the guardian's CNIC copy.",
       "Overstaying is fined by the UAE for every extra day, so leave or extend before the visa ends.",
@@ -478,7 +558,7 @@ export const visaTypes: VisaType[] = [
     notes: [
       "An Umrah visa can't be used to perform Hajj, and you can't stay in Saudi Arabia during the Hajj period on it.",
       "The visa is valid for a year and allows multiple entries, with up to 90 days in the country.",
-      "Visiting the Rawdah in Madinah needs a separate permit on the Nusuk app. We can help you book it.",
+      "Visiting the Rawdah in Madinah needs a separate permit on the Nusuk app.",
     ],
   },
   {
@@ -549,10 +629,91 @@ export const visaTypes: VisaType[] = [
     notes: [
       "Every country has its own list. We send you the exact documents once you tell us where you're going.",
       "Apply well before your travel date. Some embassies take several weeks.",
-      "The embassy makes the final decision on every visa.",
+    ],
+  },
+  {
+    id: "schengen",
+    name: "Schengen visa",
+    tagline: "Visit visas for Europe's Schengen countries",
+    eligibility:
+      "Pakistani passport holders visiting Schengen countries in Europe for tourism, family visits or business.",
+    facts: [
+      { label: "Service fee", value: "PKR 10,000 per applicant" },
+      { label: "Embassy fee", value: "EUR 90, paid at the VAC" },
+      { label: "Appointment", value: "Charged as per availability" },
+      { label: "Stay", value: "Up to 90 days in any 180" },
+    ],
+    feeLabel: "Service fee + embassy fee",
+    fee: 10000,
+    feePlus: "EUR 90",
+    feeNote:
+      "per applicant. The EUR 90 embassy fee is paid at the visa application centre (VAC). Appointment charges depend on availability.",
+    documents: [
+      {
+        id: "passport",
+        title: "Passport copies",
+        detail: "First four pages and every used page of all your valid and previous passports.",
+        for: ALL,
+      },
+      {
+        id: "cnic",
+        title: "CNIC or B-Form copy",
+        detail: "Clear copy of the front and back.",
+        for: ALL,
+      },
+      {
+        id: "frc",
+        title: "Family Registration Certificate (FRC)",
+        detail: "From NADRA.",
+        for: ALL,
+      },
+      {
+        id: "bank",
+        title: "Bank statement",
+        detail: "Last 6 months, stamped by the bank, with a bank certificate.",
+        for: ["adult"],
+      },
+      {
+        id: "job",
+        title: "Job or business proof",
+        detail:
+          "Private job: job letter, last 3 months' salary slips and visiting card. Self-employed: letterhead, tax documents, NTN certificate and visiting card. Government officer: job letter if possible, and an NOC from your department.",
+        for: ["adult"],
+      },
+      {
+        id: "trip",
+        title: "Travel dates & purpose of travel",
+        detail: "When you plan to travel and why, plus your email address and contact number.",
+        for: ["adult"],
+      },
+      {
+        id: "investments",
+        title: "Investment documents",
+        detail: "Property papers or other investments, if you have any.",
+        for: ["adult"],
+        optional: true,
+      },
+      {
+        id: "invitation",
+        title: "Invitation letter",
+        detail: "If someone in Europe is inviting you.",
+        for: ALL,
+        optional: true,
+      },
+    ],
+    notes: [
+      "Full payment is needed to start the visa process.",
+      "Once the process starts, the service fee can't be refunded.",
+      "We aren't responsible for delays or refusals by the embassy.",
+      "The embassy can ask for more documents than the ones listed.",
+      "Affidavit fees aren't included. The embassy visa fee doesn't include bank charges or taxes.",
     ],
   },
 ];
+
+/** Shown first in every visa's "Good to know". */
+export const VISA_DECISION_NOTE =
+  "Visa approval or rejection is completely subject to immigration or embassy approval.";
 
 export const visaSteps: { title: string; text: string }[] = [
   {

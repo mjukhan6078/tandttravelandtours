@@ -4,7 +4,7 @@ import { ROOM_TYPES, hotels, formatDistance } from "@/lib/site/hotels";
 import { BOOKING, BREAKFAST_PER_PERSON_NIGHT, FLIGHTS, ROUTE_PRESETS, breakfastIncluded, formatPKR } from "@/lib/site/pricing";
 import { transportRoutes, transportVehicles } from "@/lib/site/transport";
 import { PACKAGE_INCLUDES, PACKAGE_SEASON, PACKAGE_SHARING, SHOW_SEASON_NOTICE, umrahPackages } from "@/lib/site/umrah-packages";
-import { visaTypes, type VisaDocument } from "@/lib/site/visa";
+import { VISA_DECISION_NOTE, visaTypes, type VisaDocument } from "@/lib/site/visa";
 import { ziaraatTours } from "@/lib/site/ziaraat";
 
 /**
@@ -116,16 +116,16 @@ const docLine = (docs: VisaDocument[]) =>
     .join("; ");
 
 function visaSection() {
-  return visaTypes
+  return `${VISA_DECISION_NOTE} Never promise that a visa will be approved.\n\n` + visaTypes
     .map((v) => {
       const facts = factLine(v.facts);
       const docs = docLine(v.documents);
       const countries = (v.countries ?? [])
-        .map((c) => `### ${c.name}\n${factLine(c.facts)}. Fee: ${c.fee ? `from ${pkr(c.fee)} ${c.feeNote ?? ""}` : "price on request."}${c.prices ? ` Prices: ${c.prices.map((p) => `${p.label} ${pkr(p.pkr)}`).join("; ")}.` : ""}\nDocuments: ${docLine(c.documents)}\n${c.notes.map((n) => `- ${n}`).join("\n")}`)
+        .map((c) => `### ${c.name}\n${factLine(c.facts)}. Fee: ${c.fee ? `from ${pkr(c.fee)} ${c.feeNote ?? ""}` : "price on request."}${c.options ? `\nOptions: ${c.options.map((o) => `${o.name} (${o.group}, processing ${o.processing}): ${pkr(o.pkr)} per adult${o.childPkr ? `, child ${pkr(o.childPkr)} extra` : ""}. Needs: ${o.requirements.join("; ")}`).join("\n")}` : ""}\nDocuments: ${docLine(c.documents)}\n${c.notes.map((n) => `- ${n}`).join("\n")}`)
         .join("\n");
       return `## ${v.name}
 ${v.tagline}. Eligibility: ${v.eligibility}
-${facts}. Fee: ${v.fee === undefined ? "price on request" : v.feeSar ? `SAR ${v.feeSar} (${pkr(v.fee)})` : pkr(v.fee)}, ${v.feeNote}.
+${facts}. ${v.feeLabel ?? "Fee"}: ${v.fee === undefined ? "price on request" : v.feeSar ? `SAR ${v.feeSar} (${pkr(v.fee)})` : pkr(v.fee)}${v.feePlus ? ` + ${v.feePlus}` : ""}, ${v.feeNote}.
 Documents: ${docs}
 ${v.notes.map((n) => `- ${n}`).join("\n")}${countries ? `\nDestinations with their own requirements (other countries: general list above):\n${countries}` : ""}`;
     })
