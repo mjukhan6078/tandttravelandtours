@@ -121,7 +121,7 @@ function visaSection() {
       const facts = factLine(v.facts);
       const docs = docLine(v.documents);
       const countries = (v.countries ?? [])
-        .map((c) => `### ${c.name}\n${factLine(c.facts)}. Fee: ${c.fee ? `from ${pkr(c.fee)} ${c.feeNote ?? ""}` : "price on request."}\nDocuments: ${docLine(c.documents)}\n${c.notes.map((n) => `- ${n}`).join("\n")}`)
+        .map((c) => `### ${c.name}\n${factLine(c.facts)}. Fee: ${c.fee ? `from ${pkr(c.fee)} ${c.feeNote ?? ""}` : "price on request."}${c.prices ? ` Prices: ${c.prices.map((p) => `${p.label} ${pkr(p.pkr)}`).join("; ")}.` : ""}\nDocuments: ${docLine(c.documents)}\n${c.notes.map((n) => `- ${n}`).join("\n")}`)
         .join("\n");
       return `## ${v.name}
 ${v.tagline}. Eligibility: ${v.eligibility}

@@ -63,6 +63,7 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
         feeNote: picked.feeNote ?? base.feeNote,
       }
     : base;
+  const prices = picked?.prices;
   const isOther = !!base.countries && !picked;
 
   // The request names the visa, plus the country for an international one.
@@ -169,6 +170,7 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
               title={picked ? `${picked.flag} ${picked.name} visa` : visa.name}
               visaLabel={visaLabel}
               askCountry={isOther}
+              prices={prices}
               country={country}
               onCountry={setCountry}
             />
@@ -192,9 +194,11 @@ function Overview({
   title,
   visaLabel,
   askCountry,
+  prices,
   country,
   onCountry,
 }: {
+  prices?: { label: string; pkr: number }[];
   visa: VisaType;
   title: string;
   visaLabel: string;
@@ -249,6 +253,16 @@ function Overview({
               </>
             )}
             <p className="mt-1 text-sm text-white/70">{visa.feeNote}</p>
+            {prices && (
+              <dl className="mt-4 space-y-1.5 border-t border-white/10 pt-4 text-sm">
+                {prices.map((p) => (
+                  <div key={p.label} className="flex justify-between gap-4">
+                    <dt className="text-white/70">{p.label}</dt>
+                    <dd className="shrink-0 font-bold">PKR {p.pkr.toLocaleString("en-PK")}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
           <div className="flex flex-wrap gap-3">
             <button

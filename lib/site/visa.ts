@@ -39,6 +39,8 @@ export type VisaCountry = {
   /** Starting fee in PKR per adult; unset means price on request. */
   fee?: number;
   feeNote?: string;
+  /** Every option with its price in PKR, when there is more than one. */
+  prices?: { label: string; pkr: number }[];
   facts: { label: string; value: string }[];
   documents: VisaDocument[];
   notes: string[];
@@ -145,7 +147,15 @@ const VISA_COUNTRIES: VisaCountry[] = [
   {
     id: "uae",
     fee: 26400,
-    feeNote: "per adult for a 30-day e-visa. 60-day e-visa from PKR 42,500. Children cost extra. 48-hour transit visa PKR 10,500.",
+    feeNote: "per adult for a 30-day e-visa.",
+    prices: [
+      { label: "30-day e-visa, adult", pkr: 26400 },
+      { label: "30-day e-visa, child (extra)", pkr: 9000 },
+      { label: "60-day e-visa, adult", pkr: 42500 },
+      { label: "60-day e-visa, child (extra)", pkr: 14500 },
+      { label: "48-hour transit visa", pkr: 10500 },
+      { label: "96-hour transit visa", pkr: 28300 },
+    ],
     image: "/visa/uae.jpg",
     photoCredit: {
       author: "imran shahabuddin",
