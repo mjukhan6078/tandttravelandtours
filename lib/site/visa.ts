@@ -36,6 +36,9 @@ export type VisaCountry = {
   /** Hero background for this destination (falls back to the Makkah photo). */
   image?: string;
   photoCredit?: Hotel["photoCredit"];
+  /** Starting fee in PKR per adult; unset means price on request. */
+  fee?: number;
+  feeNote?: string;
   facts: { label: string; value: string }[];
   documents: VisaDocument[];
   notes: string[];
@@ -141,6 +144,8 @@ const EMBASSY_NOTE = "The embassy can ask for more documents or information at a
 const VISA_COUNTRIES: VisaCountry[] = [
   {
     id: "uae",
+    fee: 26400,
+    feeNote: "per adult for a 30-day e-visa. 60-day e-visa from PKR 42,500. Children cost extra. 48-hour transit visa PKR 10,500.",
     image: "/visa/uae.jpg",
     photoCredit: {
       author: "imran shahabuddin",
@@ -190,6 +195,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "uae-5-year",
+    fee: 22000,
+    feeNote: "per person, consultancy with travel insurance included.",
     image: "/visa/uae-5-year.jpg",
     photoCredit: {
       author: "Francisco Anzola",
@@ -232,6 +239,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "azerbaijan",
+    fee: 11300,
+    feeNote: "per person for a 30-day e-visa.",
     image: "/visa/azerbaijan.jpg",
     photoCredit: {
       author: "Presidential Press and Information Office",
@@ -262,6 +271,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "malaysia",
+    fee: 18000,
+    feeNote: "per person.",
     image: "/visa/malaysia.jpg",
     photoCredit: {
       author: "James Kerwin from Tbilisi",
@@ -277,6 +288,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "thailand",
+    fee: 15000,
+    feeNote: "per person when applying from Karachi (PKR 17,000 from Islamabad).",
     image: "/visa/thailand.jpg",
     photoCredit: {
       author: "Mastertongapollo",
@@ -307,6 +320,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "singapore",
+    fee: 16000,
+    feeNote: "per person.",
     image: "/visa/singapore.jpg",
     photoCredit: {
       author: "Supanut Arunoprayote",
@@ -330,6 +345,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "indonesia",
+    fee: 35000,
+    feeNote: "per person.",
     image: "/visa/indonesia.jpg",
     photoCredit: {
       author: "LukeTriton",
@@ -354,6 +371,8 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "sri-lanka",
+    fee: 9500,
+    feeNote: "per person.",
     image: "/visa/sri-lanka.jpg",
     photoCredit: {
       author: "Wrobell",

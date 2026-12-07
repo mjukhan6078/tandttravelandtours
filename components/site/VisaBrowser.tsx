@@ -54,7 +54,14 @@ export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeo
   const picked = base.countries?.find((c) => c.id === countryId);
   // A picked destination brings its own facts, checklist and notes.
   const visa: VisaType = picked
-    ? { ...base, facts: picked.facts, documents: picked.documents, notes: picked.notes }
+    ? {
+        ...base,
+        facts: picked.facts,
+        documents: picked.documents,
+        notes: picked.notes,
+        fee: picked.fee,
+        feeNote: picked.feeNote ?? base.feeNote,
+      }
     : base;
   const isOther = !!base.countries && !picked;
 
@@ -232,7 +239,7 @@ function Overview({
               </>
             ) : (
               <>
-                <p className="text-xs font-medium text-white/60">Visa fee</p>
+                <p className="text-xs font-medium text-white/60">{visa.feeSar ? "Visa fee" : "Visa fee from"}</p>
                 {visa.feeSar && (
                   <p className="mt-1 text-3xl font-extrabold">SAR {visa.feeSar.toLocaleString("en-PK")}</p>
                 )}
