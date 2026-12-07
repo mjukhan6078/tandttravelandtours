@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight, ChevronRight, Hourglass } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { waLink } from "@/lib/site/contact";
+import { cn } from "@/lib/utils";
+import type { Hotel } from "@/lib/site/hotels";
 import { WhatsAppIcon } from "./icons";
 
 type PageHeroProps = {
@@ -11,13 +13,32 @@ type PageHeroProps = {
   eyebrow?: string;
   /** Optional parent page shown between Home and the title in the breadcrumb. */
   parent?: { label: string; href: string };
+  /** Background photo; openly licensed photos also pass their credit. */
+  image?: string;
+  credit?: Hotel["photoCredit"];
+  /** Show more of the photo (used where the photo itself carries meaning, e.g. the visa destination). */
+  bright?: boolean;
 };
 
-export default function PageHero({ title, subtitle, eyebrow, parent }: PageHeroProps) {
+export default function PageHero({ title, subtitle, eyebrow, parent, image = "/makka.jpg", credit, bright }: PageHeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-navy">
-      <Image src="/makka.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover opacity-25" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/90 to-primary/70" aria-hidden />
+      <Image
+        key={image}
+        src={image}
+        alt=""
+        fill
+        preload
+        sizes="100vw"
+        className={cn("-z-20 object-cover animate-in fade-in duration-700", bright ? "opacity-60" : "opacity-25")}
+      />
+      <div
+        className={cn(
+          "absolute inset-0 -z-10 bg-gradient-to-r",
+          bright ? "from-navy via-navy/70 to-navy/10" : "from-navy via-navy/90 to-primary/70"
+        )}
+        aria-hidden
+      />
       <div className="container-site py-16 md:py-24">
         <AnimatedSection>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-white/60">
@@ -40,6 +61,18 @@ export default function PageHero({ title, subtitle, eyebrow, parent }: PageHeroP
           {subtitle && <p className="mt-4 max-w-2xl text-base text-white/70 md:text-lg">{subtitle}</p>}
         </AnimatedSection>
       </div>
+      {credit && (
+        <p className="absolute bottom-8 right-4 text-[10px] text-white/50">
+          Photo:{" "}
+          <a href={credit.source} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            {credit.author}
+          </a>
+          ,{" "}
+          <a href={credit.licenseUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+            {credit.license}
+          </a>
+        </p>
+      )}
       <div className="h-6 rounded-t-[2rem] bg-white" aria-hidden />
     </section>
   );

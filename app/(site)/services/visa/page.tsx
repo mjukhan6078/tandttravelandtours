@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import PageHero from "@/components/site/PageHero";
 import VisaBrowser from "@/components/site/VisaBrowser";
 
 export const metadata: Metadata = {
@@ -10,14 +9,14 @@ export const metadata: Metadata = {
 
 export default function VisaPage() {
   return (
-    <>
-      <PageHero
-        title="Visa Assistance"
-        eyebrow="Umrah & international"
-        parent={{ label: "Services", href: "/services" }}
-        subtitle="Umrah visas in 24 hours, and visas for other countries. Check your documents and we handle the application."
-      />
-      <VisaBrowser />
-    </>
+    <VisaBrowser
+      hero={{
+        title: "Visa Assistance",
+        eyebrow: "Umrah & international",
+        parent: { label: "Services", href: "/services" },
+        subtitle:
+          "Umrah visas in 24 hours, and visas for other countries. Check your documents and we handle the application.",
+      }}
+    />
   );
 }

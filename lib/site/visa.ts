@@ -4,6 +4,7 @@
  * Pakistani passport holders.
  */
 
+import type { Hotel } from "./hotels";
 import { SAR_TO_PKR } from "./transport";
 
 export const VISA_IS_PLACEHOLDER = false;
@@ -23,6 +24,8 @@ export type VisaDocument = {
   for: Traveller[];
   /** T&T arranges this as part of a package. */
   weArrange?: boolean;
+  /** Helps the application but isn't required. */
+  optional?: boolean;
 };
 
 /** One destination under the international visa, with its own facts and checklist. */
@@ -30,6 +33,9 @@ export type VisaCountry = {
   id: string;
   name: string;
   flag: string;
+  /** Hero background for this destination (falls back to the Makkah photo). */
+  image?: string;
+  photoCredit?: Hotel["photoCredit"];
   facts: { label: string; value: string }[];
   documents: VisaDocument[];
   notes: string[];
@@ -135,6 +141,13 @@ const EMBASSY_NOTE = "The embassy can ask for more documents or information at a
 const VISA_COUNTRIES: VisaCountry[] = [
   {
     id: "uae",
+    image: "/visa/uae.jpg",
+    photoCredit: {
+      author: "imran shahabuddin",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+      source: "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_(worlds_tallest_building)_and_the_Dubai_skyline_(25781049892).jpg",
+    },
     name: "UAE (Dubai)",
     flag: "🇦🇪",
     facts: visitFacts("3–5 working days", "30 or 60 days"),
@@ -177,6 +190,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "uae-5-year",
+    image: "/visa/uae-5-year.jpg",
+    photoCredit: {
+      author: "Francisco Anzola",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://commons.wikimedia.org/wiki/File:Burj_Khalifa_2021.jpg",
+    },
     name: "UAE 5-year visa",
     flag: "🇦🇪",
     facts: [
@@ -212,6 +232,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "azerbaijan",
+    image: "/visa/azerbaijan.jpg",
+    photoCredit: {
+      author: "Presidential Press and Information Office",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Baku_city_at_night.jpg",
+    },
     name: "Azerbaijan (Baku)",
     flag: "🇦🇿",
     facts: visitFacts("About 7 working days", "30 days"),
@@ -235,6 +262,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "malaysia",
+    image: "/visa/malaysia.jpg",
+    photoCredit: {
+      author: "James Kerwin from Tbilisi",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0",
+      source: "https://commons.wikimedia.org/wiki/File:The_Twins_SE_Asia_2019_(49171985716).jpg",
+    },
     name: "Malaysia",
     flag: "🇲🇾",
     facts: visitFacts("4–5 working days", "30 days", "3 months"),
@@ -243,6 +277,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "thailand",
+    image: "/visa/thailand.jpg",
+    photoCredit: {
+      author: "Mastertongapollo",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%88%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B9%8C%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%A3%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B2%E0%B8%87%E0%B8%84%E0%B9%8C%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%AD%E0%B8%A3%E0%B8%B8%E0%B8%932.jpg",
+    },
     name: "Thailand",
     flag: "🇹🇭",
     facts: visitFacts("10–12 working days", "30 days", "3 months"),
@@ -266,6 +307,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "singapore",
+    image: "/visa/singapore.jpg",
+    photoCredit: {
+      author: "Supanut Arunoprayote",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Marina_Bay_Sands_(I).jpg",
+    },
     name: "Singapore",
     flag: "🇸🇬",
     facts: visitFacts("10–12 working days", "Up to 30 days"),
@@ -282,6 +330,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "indonesia",
+    image: "/visa/indonesia.jpg",
+    photoCredit: {
+      author: "LukeTriton",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      source: "https://commons.wikimedia.org/wiki/File:Pura_Ulun_Danu_Bratan,_2022.jpg",
+    },
     name: "Indonesia",
     flag: "🇮🇩",
     facts: visitFacts("8–10 working days", "30 days", "3 months"),
@@ -299,6 +354,13 @@ const VISA_COUNTRIES: VisaCountry[] = [
   },
   {
     id: "sri-lanka",
+    image: "/visa/sri-lanka.jpg",
+    photoCredit: {
+      author: "Wrobell",
+      license: "CC BY-SA 3.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      source: "https://commons.wikimedia.org/wiki/File:Sigiriya_(141688197).jpeg",
+    },
     name: "Sri Lanka",
     flag: "🇱🇰",
     facts: visitFacts("4–5 working days", "30 days", "3 months"),
@@ -334,6 +396,7 @@ export const visaTypes: VisaType[] = [
         title: "CNIC copy",
         detail: "Clear copy of the front and back.",
         for: ["adult"],
+        optional: true,
       },
       {
         id: "bform",
@@ -352,18 +415,21 @@ export const visaTypes: VisaType[] = [
         title: "Passport-size photo",
         detail: "Recent photo with a white background.",
         for: ALL,
+        optional: true,
       },
       {
         id: "polio",
         title: "Polio vaccination certificate",
         detail: "NIMS polio certificate, checked at departure from Pakistan.",
         for: ALL,
+        optional: true,
       },
       {
         id: "meningitis",
         title: "Meningitis (ACYW) vaccination certificate",
         detail: "Taken at least 10 days before travel.",
         for: ["adult", "child"],
+        optional: true,
       },
       {
         id: "booking",

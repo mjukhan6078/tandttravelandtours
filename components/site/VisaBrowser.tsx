@@ -29,6 +29,7 @@ import {
 } from "@/lib/site/visa";
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
+import PageHero from "./PageHero";
 
 /** "an Umrah visa" / "an International visa". */
 const withArticle = (name: string) => `${/^[aeiou]/i.test(name) ? "an" : "a"} ${name}`;
@@ -45,7 +46,7 @@ const FACT_ICON: Record<string, typeof Clock> = {
   "We help with": FileCheck2,
 };
 
-export default function VisaBrowser() {
+export default function VisaBrowser({ hero }: { hero: React.ComponentProps<typeof PageHero> }) {
   const [visaId, setVisaId] = useState<VisaType["id"]>(visaTypes[0].id);
   const [countryId, setCountryId] = useState("uae");
   const [country, setCountry] = useState("");
@@ -65,6 +66,8 @@ export default function VisaBrowser() {
       : withArticle(visa.name);
 
   return (
+    <>
+    <PageHero {...hero} bright image={picked?.image ?? hero.image} credit={picked?.image ? picked.photoCredit : hero.credit} />
     <section className="bg-white pb-20 pt-8 md:pb-28">
       <div className="container-site">
         {/* Visa type switch */}
@@ -173,6 +176,7 @@ export default function VisaBrowser() {
         </AnimatePresence>
       </div>
     </section>
+    </>
   );
 }
 
@@ -294,8 +298,10 @@ function Checklist({ visa, visaLabel }: { visa: VisaType; visaLabel: string }) {
 
   const docs = visa.documents.filter((d) => d.for.includes(traveller));
   const isReady = (id: string, weArrange?: boolean) => weArrange || !!ticked[`${visa.id}:${id}`];
-  const ready = docs.filter((d) => isReady(d.id, d.weArrange)).length;
-  const missing = docs.filter((d) => !isReady(d.id, d.weArrange));
+  // Progress and "ready to apply" count mandatory documents only.
+  const required = docs.filter((d) => !d.optional);
+  const ready = required.filter((d) => isReady(d.id, d.weArrange)).length;
+  const missing = required.filter((d) => !isReady(d.id, d.weArrange));
   const done = missing.length === 0;
   const travellerLabel = TRAVELLERS.find((t) => t.id === traveller)!.label.toLowerCase();
 
@@ -341,13 +347,13 @@ function Checklist({ visa, visaLabel }: { visa: VisaType; visaLabel: string }) {
       <div className="mt-5">
         <div className="flex items-center justify-between text-sm font-semibold text-navy">
           <span>
-            {ready} of {docs.length} ready
+            {ready} of {required.length} required ready
           </span>
-          <span className="text-muted-foreground">{Math.round((ready / docs.length) * 100)}%</span>
+          <span className="text-muted-foreground">{Math.round((ready / required.length) * 100)}%</span>
         </div>
         <div className="mt-2 h-2 overflow-hidden rounded-full bg-surface">
           <motion.div
-            animate={{ width: `${(ready / docs.length) * 100}%` }}
+            animate={{ width: `${(ready / required.length) * 100}%` }}
             transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
             className={cn(
               "h-full rounded-full",
@@ -388,6 +394,11 @@ function Checklist({ visa, visaLabel }: { visa: VisaType; visaLabel: string }) {
                     {d.weArrange && (
                       <span className="rounded-full bg-cta/15 px-2 py-0.5 text-[11px] font-bold text-cta">
                         We arrange this
+                      </span>
+                    )}
+                    {d.optional && (
+                      <span className="rounded-full bg-surface px-2 py-0.5 text-[11px] font-bold text-muted-foreground ring-1 ring-border">
+                        Optional
                       </span>
                     )}
                   </span>

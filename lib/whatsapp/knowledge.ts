@@ -112,7 +112,7 @@ const factLine = (facts: { label: string; value: string }[]) =>
   facts.map((f) => `${f.label}: ${f.value}`).join("; ");
 const docLine = (docs: VisaDocument[]) =>
   docs
-    .map((d) => `${d.title}${d.weArrange ? " (T&T arranges)" : ""}: ${d.detail} [for ${d.for.join(", ")}]`)
+    .map((d) => `${d.title}${d.weArrange ? " (T&T arranges)" : ""}${d.optional ? " (optional)" : ""}: ${d.detail} [for ${d.for.join(", ")}]`)
     .join("; ");
 
 function visaSection() {
