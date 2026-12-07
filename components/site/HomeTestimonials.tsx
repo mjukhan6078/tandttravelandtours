@@ -3,7 +3,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, Quote, Star } from "lucide-react";
-import { testimonials } from "@/lib/site/content";
+import {
+  GOOGLE_RATING,
+  GOOGLE_REVIEW_COUNT,
+  GOOGLE_REVIEWS_URL,
+  GOOGLE_WRITE_REVIEW_URL,
+  testimonials,
+} from "@/lib/site/content";
 import SectionHeading from "./SectionHeading";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +30,35 @@ export default function HomeTestimonials() {
   return (
     <section className="bg-surface py-16 md:py-24">
       <div className="container-site">
-        <SectionHeading align="center" eyebrow="Testimonials" title="What our pilgrims say" />
+        <SectionHeading align="center" eyebrow="Google reviews" title="What our pilgrims say" />
+
+        <div className="mx-auto -mt-4 mb-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm">
+          <span className="flex items-center gap-2">
+            <span className="text-2xl font-extrabold text-navy">{GOOGLE_RATING}</span>
+            <span className="flex gap-0.5 text-cta" aria-label={`${GOOGLE_RATING} out of 5 stars`}>
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-4 fill-current" />
+              ))}
+            </span>
+            <span className="text-muted-foreground">{GOOGLE_REVIEW_COUNT} reviews on Google</span>
+          </span>
+          <a
+            href={GOOGLE_REVIEWS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-primary underline-offset-4 hover:underline"
+          >
+            See all reviews
+          </a>
+          <a
+            href={GOOGLE_WRITE_REVIEW_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full bg-primary px-4 py-2 font-semibold text-white transition hover:bg-navy"
+          >
+            Write a review
+          </a>
+        </div>
 
         <div
           className="relative mx-auto max-w-3xl"
@@ -38,7 +72,7 @@ export default function HomeTestimonials() {
                 <Star key={i} className="size-4 fill-current" />
               ))}
             </div>
-            <div className="relative min-h-[9rem] md:min-h-[7rem]">
+            <div className="relative min-h-[15rem] sm:min-h-[12rem] md:min-h-[10rem]">
               <AnimatePresence mode="wait">
                 <motion.blockquote
                   key={index}
@@ -55,9 +89,10 @@ export default function HomeTestimonials() {
                     <span className="grid size-10 place-items-center rounded-full bg-gradient-to-br from-primary to-brand-cyan text-sm font-bold text-white">
                       {current.author.charAt(0)}
                     </span>
-                    <cite className="text-sm font-semibold not-italic text-foreground">
-                      {current.author}
-                    </cite>
+                    <span className="text-left">
+                      <cite className="block text-sm font-semibold not-italic text-foreground">{current.author}</cite>
+                      <span className="block text-xs text-muted-foreground">Google review</span>
+                    </span>
                   </footer>
                 </motion.blockquote>
               </AnimatePresence>

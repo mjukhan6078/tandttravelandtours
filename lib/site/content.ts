@@ -196,22 +196,33 @@ export const packageFlyers = [
   { src: "/packages/up5.jpg", alt: "T&T Umrah packages flyer: 15 and 20 day shuttle service" },
 ];
 
+/** T&T's Google Business listing (place ID ChIJ85lRzClBsz4RIQ8ZOIQoTJg). Update the rating and count when new reviews come in. */
+export const GOOGLE_RATING = 4.9;
+export const GOOGLE_REVIEW_COUNT = 8;
+export const GOOGLE_REVIEWS_URL = "https://www.google.com/maps/place/?q=place_id:ChIJ85lRzClBsz4RIQ8ZOIQoTJg";
+export const GOOGLE_WRITE_REVIEW_URL = "https://search.google.com/local/writereview?placeid=ChIJ85lRzClBsz4RIQ8ZOIQoTJg";
+
+/** Copied word for word from the Google reviews (all 5 stars). Three more reviews are star ratings without text. */
 export const testimonials = [
   {
-    text: "The team took care of everything. I would recommend them to anyone planning Umrah.",
-    author: "Satisfied Pilgrim",
+    text: "I had an amazing Umrah experience with TNT Travel & Tours. Excellent hotels, smooth arrangements, and outstanding customer service. They provide VIP services at very economical rates, making the entire journey comfortable and worry-free. Highly recommended to everyone planning their Umrah.",
+    author: "Uzma Fatima",
   },
   {
-    text: "Professional service from booking to return. Hotels and transfers were well arranged.",
-    author: "Family Group",
+    text: "Alhamdulillah, we had a wonderful Umrah. By Allah's grace, we performed all the rituals beautifully, and we were blessed with very comfortable transport throughout the journey.",
+    author: "Zeeshan Khan",
   },
   {
-    text: "They kept us informed and answered every question during our trip. JazakAllah khair.",
-    author: "Umrah Traveler",
+    text: "Wonderful experience, best guidance, facilities, support and advice provided which increases the pleasure of whole journey as well as gives the best value for money. Highly recommend as wide range of hotels, airlines and transport options are available which can accommodate every budget ceiling.",
+    author: "shabdullah2002",
   },
   {
-    text: "Our visa and tickets came through without any trouble.",
-    author: "Returning Customer",
+    text: "Travel to umrah through T&T travel recently. It was really nice and affordable on urgent basis and remained cooperative throughout the travel. Jazak Allah Khair 🤲🏻😇",
+    author: "All Rounder",
+  },
+  {
+    text: "Excellent Services",
+    author: "Muhammad Inaetullah Ayoob",
   },
 ];
 
