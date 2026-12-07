@@ -240,6 +240,7 @@ const video = (file: string, name: string, caption?: string) => ({
 });
 
 export const videoReviews: { src: string; poster?: string; name: string; caption?: string }[] = [
+  video("makkah-reel", "T&T client", "Umrah in Makkah"),
   video("tayyab-khan", "Tayyab Khan", "Room with a Masjid an-Nabawi view"),
   video("masood-alam", "Masood Alam", "In Madinah"),
   video("syed-faisal-ali", "Syed Faisal Ali"),
