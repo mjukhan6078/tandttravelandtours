@@ -6,6 +6,7 @@ import { ArrowRight, Clock, FileCheck2, Headset, Mail, MapPin, Phone, ShieldChec
 import { footerLinks, footerServices } from "@/lib/site/nav";
 import {
   ADDRESS,
+  MAKKAH_ADDRESS,
   EMAIL,
   PHONE_TEL,
   SITE_NAME,
@@ -115,7 +116,17 @@ export default function SiteFooter() {
           <ul className="space-y-4 text-sm">
             <li className="flex gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-cta" />
-              <span>{ADDRESS}</span>
+              <span>
+                <span className="block text-xs font-semibold text-white">Karachi</span>
+                {ADDRESS}
+              </span>
+            </li>
+            <li className="flex gap-3">
+              <MapPin className="mt-0.5 size-4 shrink-0 text-cta" />
+              <span>
+                <span className="block text-xs font-semibold text-white">Makkah</span>
+                {MAKKAH_ADDRESS}
+              </span>
             </li>
             <li className="flex gap-3">
               <Phone className="mt-0.5 size-4 shrink-0 text-cta" />

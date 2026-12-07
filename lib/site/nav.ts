@@ -33,7 +33,6 @@ export const mainNav: NavItem[] = [
 export const footerLinks: NavChild[] = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us" },
-  { label: "Our CEO", href: "/our-ceo" },
   { label: "Services", href: "/services" },
   { label: "FAQ", href: "/faq" },
   { label: "Get a Quote", href: "/get-a-quote" },

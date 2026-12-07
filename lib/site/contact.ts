@@ -7,16 +7,22 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 
 export const EMAIL = "info@tandttravelandtours.com";
 export const ADDRESS =
-  "Office# S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad, F.B Area Block 4 Shahrah-e-Pakistan Karachi, Pakistan";
+  "Office# S-18, 2nd Floor, Sohni Shopping Mall, Main Karimabad Liaqatabad Flyover, Federal B Area Block 4, Gulberg Town, Karachi 15700, Pakistan";
 
 export const PHONE_TEL = `tel:+${WHATSAPP_NUMBER}`;
 export const WHATSAPP2_DISPLAY = "+92 315 1015950";
 export const WHATSAPP2_URL = "https://wa.me/923151015950";
 export const WHATSAPP2_NAME = "Muhammad Anas Khan";
 export const WHATSAPP2_TEL = "tel:+923151015950";
-export const MAP_EMBED_URL = `https://www.google.com/maps?q=${encodeURIComponent(
-  "Sohni Shopping Mall, Karimabad, Karachi"
-)}&output=embed`;
+/** The office's pin on Google Maps (Sohni Shopping Mall by the Liaqatabad Flyover). */
+const OFFICE_LAT_LNG = "24.9191164,67.0535148";
+export const MAP_EMBED_URL = `https://www.google.com/maps?q=${OFFICE_LAT_LNG}&z=17&output=embed`;
+export const MAP_URL = `https://www.google.com/maps/search/?api=1&query=${OFFICE_LAT_LNG}`;
+
+/** Makkah office, from its Saudi National Address proof (short address MFWA7995). */
+export const MAKKAH_ADDRESS =
+  "Building 7995, Al Hajj Street, Wadi Jalil District, Makkah 24238, Saudi Arabia (National Address: MFWA7995)";
+export const MAKKAH_MAP_URL = "https://www.google.com/maps/search/?api=1&query=21.4567519,39.846819";
 
 /** WhatsApp chat link with a prefilled message. */
 export function waLink(text?: string) {

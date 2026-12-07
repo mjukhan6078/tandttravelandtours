@@ -1,4 +1,4 @@
-import { ADDRESS, EMAIL, SITE_NAME, WHATSAPP_DISPLAY } from "@/lib/site/contact";
+import { ADDRESS, EMAIL, MAKKAH_ADDRESS, SITE_NAME, WHATSAPP_DISPLAY } from "@/lib/site/contact";
 import { faqs, services, whyUs } from "@/lib/site/content";
 import { ROOM_TYPES, hotels, formatDistance } from "@/lib/site/hotels";
 import { BOOKING, BREAKFAST_PER_PERSON_NIGHT, FLIGHTS, ROUTE_PRESETS, breakfastIncluded, formatPKR } from "@/lib/site/pricing";
@@ -51,7 +51,8 @@ function contactSection() {
   return `## Contact
 - WhatsApp / phone: ${WHATSAPP_DISPLAY}
 - Email: ${EMAIL}
-- Office: ${ADDRESS}
+- Karachi office: ${ADDRESS}
+- Makkah office: ${MAKKAH_ADDRESS}
 - Website: ${SITE_URL} (Umrah package builder: ${SITE_URL}/umrah-planner)`;
 }
 

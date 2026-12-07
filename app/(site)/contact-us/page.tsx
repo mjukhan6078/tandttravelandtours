@@ -3,7 +3,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import ContactCards from "@/components/site/ContactCards";
 import InquiryForm from "@/components/site/InquiryForm";
 import PageHero from "@/components/site/PageHero";
-import { ADDRESS, MAP_EMBED_URL } from "@/lib/site/contact";
+import { ADDRESS, MAKKAH_ADDRESS, MAKKAH_MAP_URL, MAP_EMBED_URL } from "@/lib/site/contact";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -43,9 +43,22 @@ export default function ContactPage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
-            <div className="p-6">
-              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Our office</p>
-              <p className="mt-1 font-semibold text-navy">{ADDRESS}</p>
+            <div className="space-y-4 p-6">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Karachi office</p>
+                <p className="mt-1 font-semibold text-navy">{ADDRESS}</p>
+              </div>
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">Makkah office</p>
+                <a
+                  href={MAKKAH_MAP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-1 block font-semibold text-navy transition hover:text-primary"
+                >
+                  {MAKKAH_ADDRESS}
+                </a>
+              </div>
             </div>
           </div>
         </AnimatedSection>
