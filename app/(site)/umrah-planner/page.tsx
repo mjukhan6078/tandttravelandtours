@@ -41,7 +41,7 @@ export default function UmrahPlannerPage() {
         <div className="container-site grid gap-8 md:grid-cols-3">
           {promises.map(({ icon: Icon, title, text }, i) => (
             <AnimatedSection key={title} delay={i * 0.08} className="flex gap-4">
-              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-navy text-cta">
+              <span className="grid size-12 shrink-0 place-items-center rounded-full bg-navy text-gold">
                 <Icon className="size-5" />
               </span>
               <div>

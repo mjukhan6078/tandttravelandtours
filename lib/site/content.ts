@@ -55,16 +55,6 @@ export const featureBullets = [
   "Airport transfers and city transport",
 ];
 
-export const heroWords = ["Umrah", "Hajj", "Visa", "Holiday"];
-
-export const heroQuickLinks: { label: string; href: string; icon: IconKey }[] = [
-  { label: "Flight", href: "/services/flights", icon: "plane" },
-  { label: "Hotel", href: "/services/hotels", icon: "hotel" },
-  { label: "Visa", href: "/services/visa", icon: "visa" },
-  { label: "Transport", href: "/services/transport", icon: "bus" },
-  { label: "Ziaraat", href: "/services/ziaraat", icon: "landmark" },
-];
-
 export const journeys: { title: string; href: string; blurb: string; icon: IconKey }[] = [
   { title: "Umrah packages", href: "/services/umrah", blurb: "Economy to premium", icon: "kaaba" },
   { title: "Hajj", href: "/get-a-quote", blurb: "Packages & guidance", icon: "moon" },

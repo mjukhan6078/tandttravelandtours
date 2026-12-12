@@ -1,22 +1,22 @@
-import FaqSection from "@/components/site/FaqSection";
-import HomeAbout, { ProcessSteps } from "@/components/site/HomeAbout";
 import HomeHero from "@/components/site/HomeHero";
+import { HomeStays, HomeTransport, HomeZiaraat } from "@/components/site/HomeShowcase";
 import HomeTestimonials from "@/components/site/HomeTestimonials";
+import HomeUmrahPackages from "@/components/site/HomeUmrahPackages";
+import HomeWhatsApp from "@/components/site/HomeWhatsApp";
 import VideoReviews from "@/components/site/VideoReviews";
-import JourneyGrid from "@/components/site/JourneyGrid";
-import PackageFlyers from "@/components/site/PackageFlyers";
 
+/** Section order follows the reference site: search hero, stays, experiences, cars, Umrah packages, then the app promo. */
 export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <JourneyGrid />
-      <PackageFlyers />
-      <HomeAbout />
-      <ProcessSteps />
+      <HomeStays />
+      <HomeZiaraat />
+      <HomeTransport />
+      <HomeUmrahPackages />
       <HomeTestimonials />
       <VideoReviews />
-      <FaqSection limit={4} showViewAll />
+      <HomeWhatsApp />
     </>
   );
 }

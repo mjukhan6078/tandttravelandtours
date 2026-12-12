@@ -22,7 +22,8 @@ type PageHeroProps = {
 
 export default function PageHero({ title, subtitle, eyebrow, parent, image = "/makka.jpg", credit, bright }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-navy">
+    <section className="px-2 pt-2 md:px-3 md:pt-3">
+      <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-navy md:rounded-[2.25rem]">
       <Image
         key={image}
         src={image}
@@ -30,16 +31,16 @@ export default function PageHero({ title, subtitle, eyebrow, parent, image = "/m
         fill
         preload
         sizes="100vw"
-        className={cn("-z-20 object-cover animate-in fade-in duration-700", bright ? "opacity-60" : "opacity-25")}
+        className={cn("-z-20 object-cover animate-in fade-in duration-700", bright ? "opacity-70" : "opacity-40")}
       />
       <div
         className={cn(
           "absolute inset-0 -z-10 bg-gradient-to-r",
-          bright ? "from-navy via-navy/70 to-navy/10" : "from-navy via-navy/90 to-primary/70"
+          bright ? "from-navy via-navy/70 to-navy/10" : "from-navy via-navy/85 to-navy/50"
         )}
         aria-hidden
       />
-      <div className="container-site py-16 md:py-24">
+      <div className="container-site py-14 md:py-20">
         <AnimatedSection>
           <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs font-medium text-white/60">
             <Link href="/" className="transition hover:text-white">
@@ -54,15 +55,15 @@ export default function PageHero({ title, subtitle, eyebrow, parent, image = "/m
                 <ChevronRight className="size-3.5" />
               </>
             )}
-            <span className="text-cta">{title}</span>
+            <span className="text-white">{title}</span>
           </nav>
-          {eyebrow && <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-cta">{eyebrow}</p>}
-          <h1 className="mt-3 text-4xl font-extrabold text-white md:text-5xl">{title}</h1>
+          {eyebrow && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>}
+          <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-white md:text-[3.25rem]">{title}</h1>
           {subtitle && <p className="mt-4 max-w-2xl text-base text-white/70 md:text-lg">{subtitle}</p>}
         </AnimatedSection>
       </div>
       {credit && (
-        <p className="absolute bottom-8 right-4 text-[10px] text-white/50">
+        <p className="absolute bottom-3 right-5 text-[10px] text-white/50">
           Photo:{" "}
           <a href={credit.source} target="_blank" rel="noopener noreferrer" className="hover:text-white">
             {credit.author}
@@ -73,7 +74,7 @@ export default function PageHero({ title, subtitle, eyebrow, parent, image = "/m
           </a>
         </p>
       )}
-      <div className="h-6 rounded-t-[2rem] bg-white" aria-hidden />
+      </div>
     </section>
   );
 }

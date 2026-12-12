@@ -44,7 +44,7 @@ export default function HomeTestimonials() {
         <div className="mx-auto -mt-4 mb-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-sm">
           <span className="flex items-center gap-2">
             <span className="text-2xl font-extrabold text-navy">{GOOGLE_RATING}</span>
-            <span className="flex gap-0.5 text-cta" aria-label={`${GOOGLE_RATING} out of 5 stars`}>
+            <span className="flex gap-0.5 text-gold" aria-label={`${GOOGLE_RATING} out of 5 stars`}>
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="size-4 fill-current" />
               ))}
@@ -76,7 +76,7 @@ export default function HomeTestimonials() {
         >
           <div className="relative overflow-hidden rounded-[2rem] border border-border bg-white px-6 py-12 text-center shadow-xl shadow-navy/5 md:px-14">
             <Quote className="absolute left-6 top-6 size-14 text-secondary" aria-hidden />
-            <div className="flex justify-center gap-1 text-cta" aria-label="5 out of 5 stars">
+            <div className="flex justify-center gap-1 text-gold" aria-label="5 out of 5 stars">
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="size-4 fill-current" />
               ))}

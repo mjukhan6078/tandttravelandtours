@@ -19,14 +19,14 @@ export default function FormPage({
   return (
     <section className="container-site grid gap-8 pb-24 pt-6 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
       <AnimatedSection>
-        <div className="sticky top-28 overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-primary p-8 text-white md:p-10">
+        <div className="sticky top-28 overflow-hidden rounded-[2rem] bg-navy p-8 text-white md:p-10">
           <span className="eyebrow">Why T&T</span>
           <h2 className="mt-3 text-2xl font-extrabold">{heading}</h2>
           <p className="mt-2 text-sm text-white/70">{intro}</p>
           <ul className="mt-6 space-y-3">
             {featureBullets.map((b) => (
               <li key={b} className="flex items-start gap-3 text-sm text-white/90">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-cta text-white">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold text-navy">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {b}

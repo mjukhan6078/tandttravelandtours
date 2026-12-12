@@ -23,7 +23,7 @@ export default function SectionHeading({
   return (
     <AnimatedSection
       className={cn(
-        "mb-10 flex flex-col gap-4 md:mb-12",
+        "mb-8 flex flex-col gap-4 md:mb-10",
         align === "center" ? "items-center text-center" : "md:flex-row md:items-end md:justify-between"
       )}
     >
@@ -31,14 +31,14 @@ export default function SectionHeading({
         <span className="eyebrow">{eyebrow}</span>
         <h2
           className={cn(
-            "mt-3 max-w-2xl text-3xl font-extrabold md:text-4xl",
+            "mt-2.5 max-w-2xl text-[1.75rem] font-bold leading-tight tracking-[-0.035em] md:text-[2.125rem]",
             invert ? "text-white" : "text-navy"
           )}
         >
           {title}
         </h2>
         {description && (
-          <p className={cn("mt-3 max-w-xl text-base", invert ? "text-white/70" : "text-muted-foreground")}>
+          <p className={cn("mt-2 max-w-xl text-[15px]", invert ? "text-white/70" : "text-muted-foreground")}>
             {description}
           </p>
         )}

@@ -69,7 +69,7 @@ export function SendButtons({ loading }: { loading: boolean }) {
         type="submit"
         data-channel="email"
         disabled={loading}
-        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cta px-5 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover disabled:opacity-70"
+        className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-cta px-5 text-sm font-bold text-white transition hover:bg-cta-hover disabled:opacity-70"
       >
         {loading ? "Sending…" : "Send query"}
       </button>

@@ -124,9 +124,9 @@ export default function UmrahPackages() {
         </motion.div>
 
         {/* Build your own */}
-        <div className="mt-14 flex flex-col items-start gap-5 overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-primary p-8 text-white md:flex-row md:items-center md:justify-between md:p-10">
+        <div className="mt-14 flex flex-col items-start gap-5 overflow-hidden rounded-[2rem] bg-navy p-8 text-white md:flex-row md:items-center md:justify-between md:p-10">
           <div className="flex items-start gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-cta">
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold text-navy">
               <Sparkles className="size-7" />
             </span>
             <div>
@@ -139,7 +139,7 @@ export default function UmrahPackages() {
           </div>
           <Link
             href="/umrah-planner"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-cta px-7 py-3.5 text-sm font-bold shadow-xl shadow-cta/30 transition hover:bg-cta-hover"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-bold text-navy transition hover:bg-white/85"
           >
             Open Umrah builder
             <ArrowRight className="size-4 transition group-hover:translate-x-1" />

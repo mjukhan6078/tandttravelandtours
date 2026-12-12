@@ -5,13 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, ChevronDown, Menu, Phone, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, Phone, Sparkles, X } from "lucide-react";
 import { mainNav } from "@/lib/site/nav";
 import { PHONE_TEL, SITE_NAME, WHATSAPP_DISPLAY } from "@/lib/site/contact";
 import { cn } from "@/lib/utils";
+import { useInquire } from "./InquireContext";
 
 export default function SiteHeader() {
   const pathname = usePathname();
+  const { setOpen } = useInquire();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [subOpen, setSubOpen] = useState<string | null>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -67,15 +69,15 @@ export default function SiteHeader() {
           />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+        <nav className="hidden items-center gap-0.5 rounded-full border border-border bg-secondary p-1 lg:flex" aria-label="Main">
           {mainNav.map((item) =>
             item.children ? (
               <div key={item.href} className="group relative">
                 <Link
                   href={item.href}
                   className={cn(
-                    "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-secondary hover:text-primary",
-                    isActive(item.href) && "text-primary"
+                    "inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-[13px] font-medium text-foreground/75 transition hover:bg-white hover:text-navy",
+                    isActive(item.href) && "bg-white text-navy shadow-sm"
                   )}
                 >
                   {item.label}
@@ -90,14 +92,14 @@ export default function SiteHeader() {
                           className="group/item flex items-center justify-between gap-3 rounded-xl px-4 py-3 transition hover:bg-secondary"
                         >
                           <span>
-                            <span className="block text-sm font-semibold text-foreground group-hover/item:text-primary">
+                            <span className="block text-sm font-semibold text-navy">
                               {child.label}
                             </span>
                             {child.desc && (
                               <span className="block text-xs text-muted-foreground">{child.desc}</span>
                             )}
                           </span>
-                          <ArrowUpRight className="size-4 text-muted-foreground opacity-0 transition group-hover/item:translate-x-0.5 group-hover/item:text-primary group-hover/item:opacity-100" />
+                          <ArrowUpRight className="size-4 text-muted-foreground opacity-0 transition group-hover/item:translate-x-0.5 group-hover/item:text-navy group-hover/item:opacity-100" />
                         </Link>
                       </li>
                     ))}
@@ -109,17 +111,11 @@ export default function SiteHeader() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "relative rounded-full px-3.5 py-2 text-sm font-semibold text-foreground/80 transition hover:bg-secondary hover:text-primary",
-                  isActive(item.href) && "text-primary"
+                  "rounded-full px-3.5 py-1.5 text-[13px] font-medium text-foreground/75 transition hover:bg-white hover:text-navy",
+                  isActive(item.href) && "bg-white text-navy shadow-sm"
                 )}
               >
                 {item.label}
-                {isActive(item.href) && (
-                  <motion.span
-                    layoutId="nav-dot"
-                    className="absolute bottom-0.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-cta"
-                  />
-                )}
               </Link>
             )
           )}
@@ -128,18 +124,19 @@ export default function SiteHeader() {
         <div className="flex items-center gap-2">
           <a
             href={PHONE_TEL}
-            className="hidden items-center gap-2.5 rounded-full py-1 pl-1 pr-3 transition hover:bg-secondary xl:flex"
+            className="hidden items-center gap-2 rounded-full border border-border bg-secondary px-3.5 py-2 text-[13px] font-medium text-foreground/80 transition hover:bg-white hover:text-navy xl:flex"
           >
-            <span className="grid size-9 place-items-center rounded-full bg-cta/10 text-cta">
-              <Phone className="size-4" />
-            </span>
-            <span className="leading-tight">
-              <span className="block text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-                Talk to our team
-              </span>
-              <span className="block text-sm font-bold text-foreground">{WHATSAPP_DISPLAY}</span>
-            </span>
+            <Phone className="size-3.5" />
+            {WHATSAPP_DISPLAY}
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="hidden items-center gap-2 rounded-full bg-navy px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-navy-2 sm:inline-flex"
+          >
+            <Sparkles className="size-3.5" />
+            Plan my trip
+          </button>
           <button
             type="button"
             className="grid size-10 place-items-center rounded-full border border-border text-foreground transition hover:bg-secondary lg:hidden"
@@ -218,6 +215,16 @@ export default function SiteHeader() {
               ))}
             </ul>
             <div className="container-site grid gap-3 pb-8">
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-navy px-5 py-3 font-semibold text-white"
+              >
+                <Sparkles className="size-4" /> Plan my trip
+              </button>
               <a
                 href={PHONE_TEL}
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-border px-5 py-3 font-semibold text-foreground"

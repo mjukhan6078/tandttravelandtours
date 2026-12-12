@@ -225,11 +225,11 @@ function Overview({
   const message = `Assalam o Alaikum, I'd like to apply for ${visaLabel}.`;
 
   return (
-    <div className="mt-6 overflow-hidden rounded-[2rem] bg-gradient-to-br from-navy to-primary text-white">
+    <div className="mt-6 overflow-hidden rounded-[2rem] bg-navy text-white">
       <div className="grid lg:grid-cols-[1.5fr_1fr]">
         <div className="p-6 md:p-8">
           <h2 className="text-2xl font-extrabold md:text-3xl">{title}</h2>
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-cta">Who it&apos;s for</p>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-gold">Who it&apos;s for</p>
           <p className="mt-2 max-w-xl text-white/85">{visa.eligibility}</p>
 
           {askCountry && (
@@ -276,7 +276,7 @@ function Overview({
             <button
               type="button"
               onClick={() => openWith({ interest: "Visa", message })}
-              className="rounded-full bg-cta px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+              className="rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:bg-white/85"
             >
               Apply now
             </button>
@@ -311,7 +311,7 @@ function Overview({
                 i === 2 && "md:border-l"
               )}
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-cta">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-gold">
                 <Icon className="size-5" />
               </span>
               <div>
@@ -405,7 +405,7 @@ function VisaOptions({ options, countryName }: { options: VisaOption[]; countryN
                 <button
                   type="button"
                   onClick={() => openWith({ interest: "Visa", message })}
-                  className="flex-1 rounded-full bg-cta px-5 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+                  className="flex-1 rounded-full bg-cta px-5 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
                 >
                   Apply now
                 </button>

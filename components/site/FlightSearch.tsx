@@ -309,7 +309,7 @@ export default function FlightSearch() {
               <button
                 type="button"
                 onClick={() => submit("form")}
-                className="group inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+                className="group inline-flex items-center gap-2 rounded-full bg-cta px-7 py-3 text-sm font-bold text-white transition hover:bg-cta-hover"
               >
                 <Plane className="size-4" />
                 Request fares

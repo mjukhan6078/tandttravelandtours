@@ -44,11 +44,11 @@ export default function InquirePanel() {
             transition={{ type: "spring", damping: 30, stiffness: 300 }}
             className="fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
           >
-            <div className="relative overflow-hidden bg-gradient-to-br from-navy to-primary px-6 pb-6 pt-5 text-white">
+            <div className="relative overflow-hidden bg-navy px-6 pb-6 pt-5 text-white">
               <div className="absolute -right-10 -top-10 size-40 rounded-full bg-brand-cyan/20 blur-2xl" aria-hidden />
               <div className="relative flex items-start justify-between">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-cta">Plan my trip</p>
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Plan my trip</p>
                   <h2 className="mt-1 text-xl font-bold">Tell us about your journey</h2>
                   <p className="mt-1 text-sm text-white/70">Send it on WhatsApp and our agent replies there.</p>
                 </div>

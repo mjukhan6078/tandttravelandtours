@@ -18,14 +18,14 @@ const CITY_LANDMARK: Record<CityId, string> = {
 /** Selected-hotel profile shown in the builder, with a button to open the picker. */
 export function HotelSummary({ hotel, onChange }: { hotel: Hotel; onChange: () => void }) {
   return (
-    <div className="mt-4 flex flex-col gap-4 rounded-2xl bg-gradient-to-br from-navy to-primary p-4 text-white sm:flex-row sm:items-center">
+    <div className="mt-4 flex flex-col gap-4 rounded-2xl bg-navy p-4 text-white sm:flex-row sm:items-center">
       <HotelPhoto hotel={hotel} compact className="size-16 shrink-0 rounded-xl ring-2 ring-white/20" sizes="64px" />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
           <p className="font-bold leading-snug">{hotel.name}</p>
           <span className="flex" aria-label={`${hotel.stars} star hotel`}>
             {Array.from({ length: hotel.stars }).map((_, i) => (
-              <Star key={i} className="size-3.5 fill-cta text-cta" />
+              <Star key={i} className="size-3.5 fill-gold text-gold" />
             ))}
           </span>
         </div>
@@ -44,7 +44,7 @@ export function HotelSummary({ hotel, onChange }: { hotel: Hotel; onChange: () =
       <button
         type="button"
         onClick={onChange}
-        className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-cta hover:text-white"
+        className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold"
       >
         Change hotel
       </button>
@@ -192,11 +192,11 @@ function HotelProfile({ hotel: h, selected, onSelect }: { hotel: Hotel; selected
     <article
       className={cn(
         "flex flex-col overflow-hidden rounded-3xl border-2 bg-white transition",
-        selected ? "border-cta shadow-lg shadow-cta/15" : "border-transparent hover:border-primary/30",
+        selected ? "border-cta" : "border-transparent hover:border-primary/30",
       )}
     >
       <HotelPhoto hotel={h} className="h-40" sizes="(max-width: 768px) 100vw, 420px" />
-      <div className="relative bg-gradient-to-br from-navy to-primary p-4 text-white">
+      <div className="relative bg-navy p-4 text-white">
         <h3 className="font-bold leading-snug">{h.name}</h3>
         <p className="mt-0.5 flex items-center gap-1 text-xs text-white/70">
           <MapPin className="size-3.5" />

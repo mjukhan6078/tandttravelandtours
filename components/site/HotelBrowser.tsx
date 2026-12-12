@@ -89,7 +89,7 @@ export default function HotelBrowser() {
                 <span
                   className={cn(
                     "grid size-14 shrink-0 place-items-center rounded-2xl transition",
-                    active ? "bg-cta text-white" : "bg-white text-primary"
+                    active ? "bg-white text-navy" : "bg-white text-primary"
                   )}
                 >
                   <Landmark className="size-7" />
@@ -213,7 +213,7 @@ function HotelCard({ hotel: h, landmark, index }: { hotel: Hotel; landmark: stri
       <HotelPhoto hotel={h} className="h-44" sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px" />
 
       {/* Header */}
-      <div className="relative bg-gradient-to-br from-navy to-primary p-5 text-white">
+      <div className="relative bg-navy p-5 text-white">
         <h3 className="text-lg font-bold leading-snug">{h.name}</h3>
         <p className="mt-1 flex items-center gap-1.5 text-sm text-white/70">
           <MapPin className="size-3.5" />

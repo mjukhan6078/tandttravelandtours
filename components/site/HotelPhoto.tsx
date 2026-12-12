@@ -78,7 +78,7 @@ export default function HotelPhoto({
           aria-label={`${hotel.stars} star hotel`}
         >
           {Array.from({ length: hotel.stars }).map((_, i) => (
-            <Star key={i} className="size-3.5 fill-cta text-cta" />
+            <Star key={i} className="size-3.5 fill-gold text-gold" />
           ))}
         </span>
       )}

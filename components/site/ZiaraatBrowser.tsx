@@ -55,7 +55,7 @@ export default function ZiaraatBrowser() {
                 <span
                   className={cn(
                     "grid size-14 shrink-0 place-items-center rounded-2xl transition",
-                    active ? "bg-cta text-white" : "bg-white text-primary"
+                    active ? "bg-white text-navy" : "bg-white text-primary"
                   )}
                 >
                   <Landmark className="size-7" />
@@ -191,8 +191,8 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
   }.`;
 
   return (
-    <aside className="rounded-[2rem] bg-gradient-to-br from-navy to-primary p-6 text-white md:p-8 lg:sticky lg:top-28">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-cta">Book this tour</p>
+    <aside className="rounded-[2rem] bg-navy p-6 text-white md:p-8 lg:sticky lg:top-28">
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Book this tour</p>
       <h3 className="mt-2 text-2xl font-extrabold">{tour.name}</h3>
       <p className="mt-1 flex items-center gap-1.5 text-sm text-white/70">
         <Clock className="size-4" />
@@ -202,7 +202,7 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
       <ul className="mt-5 space-y-2">
         {tour.includes.map((i) => (
           <li key={i} className="flex items-center gap-2 text-sm text-white/85">
-            <Check className="size-4 text-cta" strokeWidth={3} />
+            <Check className="size-4 text-gold" strokeWidth={3} />
             {i}
           </li>
         ))}
@@ -282,7 +282,7 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
         <button
           type="button"
           onClick={() => openWith({ interest: "Ziaraat", message })}
-          className="flex-1 rounded-full bg-cta px-6 py-3 text-sm font-bold text-white shadow-lg shadow-cta/30 transition hover:bg-cta-hover"
+          className="flex-1 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:bg-white/85"
         >
           Book now
         </button>
