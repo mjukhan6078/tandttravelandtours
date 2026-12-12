@@ -35,7 +35,7 @@ export default function HomeWhatsApp() {
                 href={waLink("Assalam o Alaikum, I'd like to plan an Umrah.")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-navy px-5 py-3 text-sm font-semibold text-white transition hover:bg-navy-2"
+                className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white transition hover:bg-cta-hover"
               >
                 <WhatsAppIcon className="size-4" /> Chat on {WHATSAPP_DISPLAY}
               </a>

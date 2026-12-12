@@ -132,7 +132,7 @@ export default function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="hidden items-center gap-2 rounded-full bg-navy px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-navy-2 sm:inline-flex"
+            className="hidden items-center gap-2 rounded-full bg-primary px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-cta-hover sm:inline-flex"
           >
             <Sparkles className="size-3.5" />
             Plan my trip

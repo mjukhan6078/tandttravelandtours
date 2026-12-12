@@ -7,9 +7,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-inter);
+  --font-heading: var(--font-montserrat);
   --color-navy: var(--navy);
   --color-navy-2: var(--navy-2);
   --color-cta: var(--cta);
@@ -59,53 +59,53 @@
 }
 
 /*
-  Monochrome travel-app palette (after zyereen.com): near-black ink for actions and
-  dark bands, cool greys for surfaces, amber only for stars and highlights on dark.
-  The logo keeps its own blue and orange.
+  T&T brand palette, taken from the logo and the package flyers: royal blue for
+  actions, deep navy for dark bands, cyan as the second brand colour, sky-tinted
+  surfaces, and gold only for stars and highlights on navy.
 */
 :root {
   --brand-blue: #1846a3;
   --brand-cyan: #1fa5c9;
-  --navy: #0b1220;
-  --navy-2: #1a2333;
-  --cta: #0b1220;
-  --cta-hover: #283246;
+  --navy: #0f2557;
+  --navy-2: #1a3673;
+  --cta: #1846a3;
+  --cta-hover: #12387f;
   --gold: #fbbf24;
-  --surface: #f5f6f8;
+  --surface: #f2f7fc;
 
   --background: #ffffff;
-  --foreground: #1f2937;
+  --foreground: #1b2a45;
   --card: #ffffff;
-  --card-foreground: #1f2937;
+  --card-foreground: #1b2a45;
   --popover: #ffffff;
-  --popover-foreground: #1f2937;
-  --primary: #0b1220;
+  --popover-foreground: #1b2a45;
+  --primary: #1846a3;
   --primary-foreground: #ffffff;
-  --secondary: #f2f4f7;
-  --secondary-foreground: #0b1220;
-  --muted: #f5f6f8;
-  --muted-foreground: #667085;
-  --accent: #f2f4f7;
-  --accent-foreground: #0b1220;
+  --secondary: #e9f1fb;
+  --secondary-foreground: #0f2557;
+  --muted: #f2f7fc;
+  --muted-foreground: #5a6b88;
+  --accent: #e3f4fa;
+  --accent-foreground: #0f2557;
   --destructive: #d92d20;
-  --border: #eaecf0;
-  --input: #d0d5dd;
-  --ring: #1846a3;
-  --chart-1: #0b1220;
+  --border: #dde7f3;
+  --input: #c6d5e8;
+  --ring: #1fa5c9;
+  --chart-1: #1846a3;
   --chart-2: #1fa5c9;
   --chart-3: #fbbf24;
-  --chart-4: #667085;
-  --chart-5: #1846a3;
+  --chart-4: #5a6b88;
+  --chart-5: #0f2557;
   --radius: 0.875rem;
-  --sidebar: #f5f6f8;
-  --sidebar-foreground: #1f2937;
-  --sidebar-primary: #0b1220;
+  --sidebar: #f2f7fc;
+  --sidebar-foreground: #1b2a45;
+  --sidebar-primary: #1846a3;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #f2f4f7;
-  --sidebar-accent-foreground: #0b1220;
-  --sidebar-border: #eaecf0;
-  --sidebar-ring: #1846a3;
-  --primary-hover: #283246;
+  --sidebar-accent: #e9f1fb;
+  --sidebar-accent-foreground: #0f2557;
+  --sidebar-border: #dde7f3;
+  --sidebar-ring: #1fa5c9;
+  --primary-hover: #12387f;
 }
 
 @layer base {
@@ -126,7 +126,7 @@
   h6 {
     font-family: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -148,13 +148,13 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--muted-foreground);
+  color: var(--brand-blue);
   &::before {
     content: "";
     width: 1.25rem;
     height: 1.5px;
     border-radius: 9999px;
-    background: currentColor;
+    background: var(--brand-cyan);
   }
 }
 

@@ -132,7 +132,7 @@ function SubmitButton({ className }: { className?: string }) {
   return (
     <button
       type="submit"
-      className={cn("inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-navy px-6 text-sm font-semibold text-white transition hover:bg-navy-2", className)}
+      className={cn("inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-primary px-6 text-sm font-semibold text-white transition hover:bg-cta-hover", className)}
     >
       <Search className="size-4" />
       Search
@@ -200,7 +200,7 @@ function FlightsForm({ send, today }: { send: Send; today: string }) {
               onClick={() => setTrip(t.id)}
               className={cn(
                 "rounded-full px-3.5 py-1.5 text-[13px] font-semibold transition",
-                trip === t.id ? "bg-navy text-white" : "text-navy hover:bg-white"
+                trip === t.id ? "bg-primary text-white" : "text-navy hover:bg-white"
               )}
             >
               {t.label}
@@ -235,7 +235,7 @@ function FlightsForm({ send, today }: { send: Send; today: string }) {
               setTo(from);
             }}
             aria-label="Swap from and to"
-            className="absolute left-1/2 top-1/2 z-10 hidden size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-navy text-white ring-4 ring-white transition hover:bg-navy-2 sm:grid"
+            className="absolute left-1/2 top-1/2 z-10 hidden size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-primary text-white ring-4 ring-white transition hover:bg-cta-hover sm:grid"
           >
             <ArrowLeftRight className="size-4" />
           </button>
