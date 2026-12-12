@@ -177,13 +177,14 @@ export const processSteps = [
   { title: "Travel", text: "We arrange your transfers and ziaraat, and stay in touch on WhatsApp." },
 ];
 
-/** Package flyers in public/packages. */
+/** Package flyers in public/packages, one per Ramadan 2027 package (see lib/site/umrah-packages.ts). */
 export const packageFlyers = [
-  { src: "/packages/up1.jpg", alt: "T&T Umrah package flyer: 13 days, Makkah Tower hotel" },
-  { src: "/packages/up2.jpg", alt: "T&T 20 days Umrah package flyer: direct airline" },
-  { src: "/packages/up3.jpg", alt: "T&T 20 days Umrah package flyer: quint to double sharing" },
-  { src: "/packages/up4.jpg", alt: "T&T Umrah packages flyer: 15 and 20 day options" },
-  { src: "/packages/up5.jpg", alt: "T&T Umrah packages flyer: 15 and 20 day shuttle service" },
+  { src: "/packages/ramadan-2027-airarabia-3.jpg", alt: "T&T Ramadan Umrah 2027 Air Arabia Package 3 flyer: 18 days, PKR 340,000 quad" },
+  { src: "/packages/ramadan-2027-flyadeal-3.jpg", alt: "T&T Ramadan Umrah 2027 flyadeal Package 3 flyer: 20 days, PKR 350,000 quad" },
+  { src: "/packages/ramadan-2027-airarabia-2.jpg", alt: "T&T Ramadan Umrah 2027 Air Arabia Package 2 flyer: 18 days, PKR 375,000 quad" },
+  { src: "/packages/ramadan-2027-flyadeal-2.jpg", alt: "T&T Ramadan Umrah 2027 flyadeal Package 2 flyer: 20 days, PKR 385,000 quad" },
+  { src: "/packages/ramadan-2027-airarabia-1.jpg", alt: "T&T Ramadan Umrah 2027 Air Arabia Package 1 flyer: 18 days, PKR 395,000 quad" },
+  { src: "/packages/ramadan-2027-flyadeal-1.jpg", alt: "T&T Ramadan Umrah 2027 flyadeal Package 1 flyer: 20 days, PKR 407,000 quad" },
 ];
 
 /** T&T's Google Business listing (place ID ChIJ85lRzClBsz4RIQ8ZOIQoTJg). Update the rating and count when new reviews come in. */

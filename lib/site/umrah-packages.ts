@@ -2,13 +2,16 @@
  * Umrah packages shown on /services/umrah, taken from T&T's package flyers in
  * public/packages/.
  *
- * These are the Muharram 1447H (July 2025) offers. When a new season's flyers
- * come in, update the packages and PACKAGE_SEASON below. Leave
- * SHOW_SEASON_NOTICE on while the listed prices are from a past season.
+ * These are the Ramadan 2027 (1448H) group packages. When a new season's flyers
+ * come in, replace the packages and update PACKAGE_SEASON and PACKAGE_NOTICE.
+ * Turn SHOW_SEASON_NOTICE on once the season has passed: the WhatsApp bot then
+ * tells customers the prices may have changed.
  */
 
-export const PACKAGE_SEASON = "Muharram 1447H";
-export const SHOW_SEASON_NOTICE = true;
+export const PACKAGE_SEASON = "Ramadan 2027 (1448H)";
+export const SHOW_SEASON_NOTICE = false;
+/** Shown above the package list on the Umrah page and the home page. */
+export const PACKAGE_NOTICE = "Prices are for our Ramadan 2027 (1448H) group packages. Message us on WhatsApp to book.";
 
 export type PackageSharing = "quint" | "quad" | "triple" | "double";
 
@@ -23,18 +26,27 @@ export type PackageTier = "Economy" | "Standard" | "Comfort" | "Premium";
 
 export type PackageHotel = {
   name: string;
+  nights: number;
   /** Approximate distance to the Haram, as given on the flyer. */
   distance?: string;
   shuttle?: boolean;
+  /** Location note from the flyer, e.g. "Hijrah Road". */
+  note?: string;
 };
 
 export type UmrahPackage = {
   id: string;
-  tier: PackageTier;
+  name: string;
+  /** Not set until T&T confirms it. */
+  tier?: PackageTier;
   days: number;
+  dates: string;
   airline: string;
-  flights?: string[];
-  departure?: string;
+  /** Short highlight from the flyer, e.g. "Double Eid (KSA & Pakistan)". */
+  badge?: string;
+  flights: string[];
+  baggage: string;
+  returnNote: string;
   makkah: PackageHotel;
   madinah: PackageHotel;
   /** PKR per person. A missing sharing type isn't offered. */
@@ -42,82 +54,108 @@ export type UmrahPackage = {
   flyer: string;
 };
 
-export const PACKAGE_INCLUDES = ["Return flights", "Umrah visa", "Hotels", "Transport", "Ziaraat"];
+export const PACKAGE_INCLUDES = [
+  "Air ticket",
+  "Umrah visa & insurance",
+  "Hotels",
+  "Full transport",
+  "Ziyarat (Makkah, Madinah, Taif & Badr Shareef)",
+  "Guide",
+  "Gift items",
+];
 
-const AIRSIAL_FLIGHTS = ["PF714 KHI → JED · 10 Jul · 02:10", "PF715 JED → KHI · 29 Jul · 18:30"];
+const FLYADEAL = {
+  days: 20,
+  dates: "20 Feb – 12 Mar 2027",
+  airline: "flyadeal direct",
+  flights: ["F3 830 KHI → JED · 20 Feb · 08:10 – 11:00", "F3 829 JED → KHI · 12 Mar · 01:05 – 07:00"],
+  baggage: "25/7 kg",
+  returnNote: "Return straight from the Madinah hotel to Jeddah airport",
+} as const;
 
+const AIR_ARABIA = {
+  days: 18,
+  dates: "20 Feb – 9 Mar 2027",
+  airline: "Air Arabia (via Sharjah)",
+  badge: "Double Eid (KSA & Pakistan)",
+  flights: [
+    "G9 543 KHI → SHJ · 20 Feb · 10:20 – 11:30",
+    "G9 147 SHJ → JED · 20 Feb · 14:10 – 16:15",
+    "G9 176 MED → SHJ · 9 Mar · 17:05 – 20:30",
+    "G9 548 SHJ → KHI · 9 Mar · 23:05 – 02:05 (arrives 10 Mar)",
+  ],
+  baggage: "30/7 kg · no meal",
+  returnNote: "Return from the Madinah hotel to Madinah airport",
+} as const;
+
+const MAKARIM = { name: "Makarim Al Hijra", nights: 7, distance: "800 m", note: "Hijrah Road" };
+const SNOOD = { name: "Snood Mawaten", nights: 7, distance: "2,000 m", shuttle: true };
+const ANDALUS = { name: "Al Andalus Dar Al Salam", note: "Front facing Masjid Abu Bakr Siddiq (RA)" };
+const SHAZA = { name: "Shaza Munawara", distance: "800 m", note: "Opposite Top Ten" };
+
+// Lowest quad price first. Every package is quad sharing only.
 export const umrahPackages: UmrahPackage[] = [
   {
-    id: "economy-15",
-    tier: "Economy",
-    days: 15,
-    airline: "Direct airline",
-    makkah: { name: "Economy hotel", distance: "1,200 m", shuttle: true },
-    madinah: { name: "Economy hotel", distance: "1,000 m", shuttle: true },
-    prices: { quint: 179000, quad: 184000, triple: 190000, double: 204000 },
-    flyer: "/packages/up5.jpg",
+    id: "ramadan-2027-airarabia-3",
+    name: "Air Arabia Package 3",
+    ...AIR_ARABIA,
+    flights: [...AIR_ARABIA.flights],
+    makkah: SNOOD,
+    madinah: { ...SHAZA, nights: 10 },
+    prices: { quad: 340000 },
+    flyer: "/packages/ramadan-2027-airarabia-3.jpg",
   },
   {
-    id: "economy-20",
-    tier: "Economy",
-    days: 20,
-    airline: "Direct airline",
-    makkah: { name: "Economy hotel", distance: "1,200 m", shuttle: true },
-    madinah: { name: "Economy hotel", distance: "1,000 m", shuttle: true },
-    prices: { quint: 185000, quad: 190000, triple: 199500, double: 218000 },
-    flyer: "/packages/up5.jpg",
+    id: "ramadan-2027-flyadeal-3",
+    name: "flyadeal Package 3",
+    ...FLYADEAL,
+    flights: [...FLYADEAL.flights],
+    makkah: SNOOD,
+    madinah: { ...SHAZA, nights: 12 },
+    prices: { quad: 350000 },
+    flyer: "/packages/ramadan-2027-flyadeal-3.jpg",
   },
   {
-    id: "standard-15",
-    tier: "Standard",
-    days: 15,
-    airline: "Saudia",
-    makkah: { name: "Masar Al Aez 2", distance: "700 m" },
-    madinah: { name: "Elaf Quba / Fahad Quba / Abbas Silver", distance: "500 m" },
-    prices: { quint: 205000, quad: 215000, triple: 230000, double: 250000 },
-    flyer: "/packages/up4.jpg",
+    id: "ramadan-2027-airarabia-2",
+    name: "Air Arabia Package 2",
+    ...AIR_ARABIA,
+    flights: [...AIR_ARABIA.flights],
+    makkah: SNOOD,
+    madinah: { ...ANDALUS, nights: 10 },
+    prices: { quad: 375000 },
+    flyer: "/packages/ramadan-2027-airarabia-2.jpg",
   },
   {
-    id: "standard-20",
-    tier: "Standard",
-    days: 20,
-    airline: "Saudia",
-    makkah: { name: "Masar Al Aez 2", distance: "700 m" },
-    madinah: { name: "Elaf Quba / Fahad Quba / Abbas Silver", distance: "500 m" },
-    prices: { quint: 220000, quad: 230000, triple: 250000, double: 285000 },
-    flyer: "/packages/up4.jpg",
+    id: "ramadan-2027-flyadeal-2",
+    name: "flyadeal Package 2",
+    ...FLYADEAL,
+    flights: [...FLYADEAL.flights],
+    makkah: SNOOD,
+    madinah: { ...ANDALUS, nights: 12 },
+    prices: { quad: 385000 },
+    flyer: "/packages/ramadan-2027-flyadeal-2.jpg",
   },
   {
-    id: "comfort-swiss-20",
-    tier: "Comfort",
-    days: 20,
-    airline: "AirSial direct",
-    flights: AIRSIAL_FLIGHTS,
-    makkah: { name: "Swiss Al Khalil", distance: "500 m" },
-    madinah: { name: "Haya Al Waha / Paradise", distance: "250 m" },
-    prices: { quint: 245000, quad: 265000, triple: 295000, double: 360000 },
-    flyer: "/packages/up3.jpg",
+    id: "ramadan-2027-airarabia-1",
+    name: "Air Arabia Package 1",
+    ...AIR_ARABIA,
+    flights: [...AIR_ARABIA.flights],
+    makkah: MAKARIM,
+    madinah: { ...ANDALUS, nights: 10 },
+    prices: { quad: 395000 },
+    flyer: "/packages/ramadan-2027-airarabia-1.jpg",
   },
   {
-    id: "comfort-voco-20",
-    tier: "Comfort",
-    days: 20,
-    airline: "AirSial direct",
-    flights: AIRSIAL_FLIGHTS,
-    makkah: { name: "Voco Makkah", distance: "1,200 m", shuttle: true },
-    madinah: { name: "Al Ansar Golden Tulip", distance: "150 m" },
-    prices: { quad: 275000, triple: 315000, double: 385000 },
-    flyer: "/packages/up2.jpg",
-  },
-  {
-    id: "premium-13",
-    tier: "Premium",
-    days: 13,
-    airline: "Direct airline",
-    departure: "1st week of July",
-    makkah: { name: "Makkah Tower" },
-    madinah: { name: "Anwar Al Madinah Mövenpick" },
-    prices: { quad: 399500, triple: 477500, double: 630500 },
-    flyer: "/packages/up1.jpg",
+    id: "ramadan-2027-flyadeal-1",
+    name: "flyadeal Package 1",
+    ...FLYADEAL,
+    flights: [...FLYADEAL.flights],
+    makkah: MAKARIM,
+    madinah: { ...ANDALUS, nights: 12 },
+    prices: { quad: 407000 },
+    flyer: "/packages/ramadan-2027-flyadeal-1.jpg",
   },
 ];
+
+/** Lowest offered price for a package, in PKR per person. */
+export const fromPrice = (p: UmrahPackage) => Math.min(...Object.values(p.prices).filter((n): n is number => !!n));

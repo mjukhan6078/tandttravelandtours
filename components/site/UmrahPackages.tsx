@@ -10,9 +10,9 @@ import {
   Bus,
   CalendarDays,
   Check,
-  FileImage,
   Info,
   Landmark,
+  Maximize2,
   Plane,
   Sparkles,
   X,
@@ -21,9 +21,8 @@ import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
   PACKAGE_INCLUDES,
-  PACKAGE_SEASON,
+  PACKAGE_NOTICE,
   PACKAGE_SHARING,
-  SHOW_SEASON_NOTICE,
   umrahPackages,
   type PackageHotel,
   type PackageSharing,
@@ -99,13 +98,10 @@ export default function UmrahPackages() {
           </div>
         </div>
 
-        {SHOW_SEASON_NOTICE && (
-          <p className="mt-5 flex items-start gap-2 rounded-2xl border border-cta/30 bg-cta/10 px-4 py-3 text-sm text-navy">
-            <Info className="mt-0.5 size-4 shrink-0 text-cta" />
-            Prices are from our {PACKAGE_SEASON} packages. Dates and rates change every season, so
-            message us for the latest offer.
-          </p>
-        )}
+        <p className="mt-5 flex items-start gap-2 rounded-2xl border border-border bg-surface px-4 py-3 text-sm text-navy">
+          <Info className="mt-0.5 size-4 shrink-0" />
+          {PACKAGE_NOTICE}
+        </p>
 
         <p className="mt-6 text-sm text-muted-foreground">
           {list.length} packages · prices per person in{" "}
@@ -169,18 +165,21 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
 }
 
 function HotelRow({ city, hotel }: { city: string; hotel: PackageHotel }) {
+  const details = [hotel.distance, hotel.shuttle && "shuttle service", hotel.note].filter(Boolean).join(" · ");
   return (
     <div className="flex items-start gap-3">
       <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-surface text-primary">
         {city === "Makkah" ? <Landmark className="size-4" /> : <Building2 className="size-4" />}
       </span>
       <div className="min-w-0">
-        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{city}</p>
+        <p className="text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          {city} · {hotel.nights} nights
+        </p>
         <p className="font-semibold leading-snug text-navy">{hotel.name}</p>
-        {(hotel.distance || hotel.shuttle) && (
+        {details && (
           <p className="mt-0.5 flex items-center gap-1 text-xs text-muted-foreground">
-            {hotel.shuttle && <Bus className="size-3.5 text-cta" />}
-            {[hotel.distance, hotel.shuttle && "shuttle service"].filter(Boolean).join(" · ")}
+            {hotel.shuttle && <Bus className="size-3.5 shrink-0" />}
+            {details}
           </p>
         )}
       </div>
@@ -200,8 +199,7 @@ function PackageCard({
   const { openWith } = useInquire();
   const price = p.prices[sharing];
   const sharingLabel = PACKAGE_SHARING.find((s) => s.id === sharing)!.label;
-  const hotels = p.makkah.shuttle && p.madinah.shuttle ? "shuttle hotels" : `${p.makkah.name} / ${p.madinah.name}`;
-  const message = `Assalam o Alaikum, I'm interested in the ${p.days}-day ${p.tier} Umrah package (${hotels}), ${sharingLabel.toLowerCase()} sharing. Please share the latest dates and price.`;
+  const message = `Assalam o Alaikum, I'm interested in the Ramadan Umrah ${p.name} (${p.days} days, ${p.dates}, ${p.makkah.name} / ${p.madinah.name}), ${sharingLabel.toLowerCase()} sharing. Please confirm availability.`;
 
   return (
     <motion.article
@@ -214,6 +212,26 @@ function PackageCard({
         p.tier === "Premium" ? "border-cta/50" : "border-border"
       )}
     >
+      {/* Flyer */}
+      <button
+        type="button"
+        onClick={onFlyer}
+        aria-label={`View the ${p.name} flyer full size`}
+        className="group/flyer relative block aspect-[4/5] w-full overflow-hidden border-b border-border bg-surface"
+      >
+        <Image
+          src={p.flyer}
+          alt={`T&T Ramadan Umrah 2027 ${p.name} flyer`}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 400px"
+          className="object-cover transition duration-500 group-hover/flyer:scale-[1.03]"
+        />
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-navy/80 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur">
+          <Maximize2 className="size-3.5" />
+          View full size
+        </span>
+      </button>
+
       {/* Header */}
       <div className="flex items-center justify-between gap-3 border-b border-border p-5">
         <div className="flex items-center gap-3">
@@ -224,21 +242,18 @@ function PackageCard({
             </span>
           </span>
           <div>
-            <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", tierStyle[p.tier])}>{p.tier}</span>
-            <p className="mt-1.5 flex items-center gap-1.5 text-sm font-semibold text-navy">
-              <Plane className="size-4 text-primary" />
+            <h3 className="flex flex-wrap items-center gap-2 font-bold text-navy">
+              {p.name}
+              {p.tier && (
+                <span className={cn("rounded-full px-2.5 py-0.5 text-xs font-bold", tierStyle[p.tier])}>{p.tier}</span>
+              )}
+            </h3>
+            <p className="mt-1 flex items-center gap-1.5 text-sm font-medium text-muted-foreground">
+              <Plane className="size-4 shrink-0" />
               {p.airline}
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          onClick={onFlyer}
-          className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-navy transition hover:border-primary hover:text-primary"
-        >
-          <FileImage className="size-3.5" />
-          Flyer
-        </button>
       </div>
 
       {/* Body */}
@@ -248,22 +263,24 @@ function PackageCard({
           <HotelRow city="Madinah" hotel={p.madinah} />
         </div>
 
-        {(p.flights || p.departure) && (
-          <div className="mt-4 rounded-2xl bg-surface p-3 text-xs text-navy">
-            {p.departure && (
-              <p className="flex items-center gap-1.5 font-semibold">
-                <CalendarDays className="size-3.5 text-primary" />
-                Departure: {p.departure}
-              </p>
-            )}
-            {p.flights?.map((f) => (
-              <p key={f} className="flex items-center gap-1.5 font-medium">
-                <Plane className="size-3.5 text-primary" />
-                {f}
-              </p>
-            ))}
-          </div>
-        )}
+        <div className="mt-4 space-y-1 rounded-2xl bg-surface p-3 text-xs text-navy">
+          <p className="flex flex-wrap items-center gap-x-2 gap-y-1 font-semibold">
+            <span className="inline-flex items-center gap-1.5">
+              <CalendarDays className="size-3.5" />
+              {p.dates}
+            </span>
+            {p.badge && <span className="rounded-full bg-navy px-2 py-0.5 text-[10px] font-bold text-white">{p.badge}</span>}
+          </p>
+          {p.flights.map((f) => (
+            <p key={f} className="flex items-center gap-1.5 font-medium">
+              <Plane className="size-3.5 shrink-0 text-muted-foreground" />
+              {f}
+            </p>
+          ))}
+          <p className="pt-1 text-muted-foreground">
+            Baggage {p.baggage}. {p.returnNote}.
+          </p>
+        </div>
 
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {PACKAGE_INCLUDES.map((i) => (
@@ -370,7 +387,7 @@ function FlyerModal({ pkg, onClose }: { pkg: UmrahPackage | null; onClose: () =>
           >
             <Image
               src={pkg.flyer}
-              alt={`${pkg.days}-day ${pkg.tier} Umrah package flyer`}
+              alt={`T&T Ramadan Umrah 2027 ${pkg.name} flyer`}
               fill
               sizes="90vw"
               className="object-contain"

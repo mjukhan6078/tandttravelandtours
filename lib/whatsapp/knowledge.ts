@@ -66,19 +66,19 @@ function packagesSection() {
   const sharing = PACKAGE_SHARING.map((s) => `${s.label} = ${s.perRoom} per room`).join(", ");
   const rows = umrahPackages
     .map((p) => {
-      const hotel = (h: typeof p.makkah) =>
-        `${h.name}${h.distance ? ` (${h.distance}${h.shuttle ? ", shuttle" : ""})` : ""}`;
+      const hotel = (h: typeof p.makkah) => {
+        const where = [h.distance, h.shuttle && "shuttle", h.note].filter(Boolean).join(", ");
+        return `${h.name}, ${h.nights} nights${where ? ` (${where})` : ""}`;
+      };
       const prices = PACKAGE_SHARING.filter((s) => p.prices[s.id])
         .map((s) => `${s.label} ${pkr(p.prices[s.id]!)}`)
         .join(", ");
-      const extra = [p.departure && `departs ${p.departure}`, p.flights?.length && `flights ${p.flights.join(" / ")}`]
-        .filter(Boolean)
-        .join("; ");
-      return `- ${p.tier}, ${p.days} days, ${p.airline}. Makkah: ${hotel(p.makkah)}. Madinah: ${hotel(p.madinah)}. Per person: ${prices}.${extra ? ` ${extra}.` : ""}`;
+      const extra = [p.badge, `flights ${p.flights.join(" / ")}`, `baggage ${p.baggage}`, p.returnNote].filter(Boolean).join("; ");
+      return `- ${p.name}${p.tier ? ` (${p.tier})` : ""}, ${p.days} days, ${p.dates}, ${p.airline}. Makkah: ${hotel(p.makkah)}. Madinah: ${hotel(p.madinah)}. Per person: ${prices}. ${extra}.`;
     })
     .join("\n");
   return `## Ready-made Umrah packages (${PACKAGE_SEASON} season)
-Each includes: ${PACKAGE_INCLUDES.join(", ")}. Room sharing: ${sharing}.
+Each includes: ${PACKAGE_INCLUDES.join(", ")}. Room sharing: ${sharing}. A package is offered only in the sharing types that have a price listed.
 ${rows}`;
 }
 
