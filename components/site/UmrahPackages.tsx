@@ -32,7 +32,7 @@ import {
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
 
-const durations = [...new Set(umrahPackages.map((p) => p.days))].sort((a, b) => a - b);
+const getDurations = () => [...new Set(umrahPackages.map((p) => p.days))].sort((a, b) => a - b);
 
 const tierStyle: Record<PackageTier, string> = {
   Economy: "bg-secondary text-primary",
@@ -67,7 +67,7 @@ export default function UmrahPackages() {
               <Chip active={days === "all"} onClick={() => setDays("all")}>
                 All
               </Chip>
-              {durations.map((d) => (
+              {getDurations().map((d) => (
                 <Chip key={d} active={days === d} onClick={() => setDays(d)}>
                   {d} days
                 </Chip>

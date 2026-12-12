@@ -150,7 +150,10 @@ export default function SiteFooter() {
       <div className="relative border-t border-white/10">
         <div className="container-site flex flex-col items-center justify-between gap-2 py-5 text-xs sm:flex-row">
           <p>
-            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.
+            &copy; {new Date().getFullYear()} {SITE_NAME}. All rights reserved.{" "}
+            <a href="/portal" className="text-white/50 underline-offset-4 hover:text-white hover:underline">
+              Staff sign-in
+            </a>
           </p>
           <p className="text-white/50">Umrah · Hajj · Visa · Tickets · Hotels · Transport</p>
         </div>

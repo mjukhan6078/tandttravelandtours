@@ -6,7 +6,7 @@ import { umrahPackages } from "@/lib/site/umrah-packages";
 import { WhatsAppIcon } from "./icons";
 
 // The example reply quotes the cheapest real package, so it never drifts from the price list.
-const cheapest = umrahPackages
+const getCheapest = () => umrahPackages
   .map((p) => ({ p, price: Math.min(...Object.values(p.prices).filter((n): n is number => !!n)) }))
   .sort((a, b) => a.price - b.price)[0];
 
@@ -17,6 +17,7 @@ const steps = [
 ];
 
 export default function HomeWhatsApp() {
+  const cheapest = getCheapest();
   return (
     <section className="py-12 md:py-16">
       <div className="container-site">

@@ -37,9 +37,9 @@ const TABS = [
 type TabId = (typeof TABS)[number]["id"];
 
 const COUNTS = Array.from({ length: 20 }, (_, i) => i + 1);
-const PAKISTAN_AIRPORTS = airports.filter((a) => a.region === "Pakistan");
+const pakistanAirports = () => airports.filter((a) => a.region === "Pakistan");
 // Pick-up and drop-off points only: tours ("Makkah ziaraat", "Taif and back") and visa variants are left out.
-const PLACES = [...new Set(transportRoutes.flatMap((r) => [r.from, r.to]))].filter((p) => !/ziaraat|and back|\(/i.test(p)).sort();
+const getPlaces = () => [...new Set(transportRoutes.flatMap((r) => [r.from, r.to]))].filter((p) => !/ziaraat|and back|\(/i.test(p)).sort();
 const UMRAH_LENGTHS = ["Any length", "7 to 10 days", "14 to 15 days", "20 to 21 days", "28 days or more"];
 
 function todayISO() {
@@ -368,8 +368,8 @@ function ToursForm({ send, today }: { send: Send; today: string }) {
 }
 
 function CarsForm({ send, today }: { send: Send; today: string }) {
-  const [from, setFrom] = useState(PLACES.find((p) => p.startsWith("Jeddah")) ?? PLACES[0]);
-  const [to, setTo] = useState(PLACES.find((p) => p.startsWith("Makkah")) ?? PLACES[1]);
+  const [from, setFrom] = useState(getPlaces().find((p) => p.startsWith("Jeddah")) ?? getPlaces()[0]);
+  const [to, setTo] = useState(getPlaces().find((p) => p.startsWith("Makkah")) ?? getPlaces()[1]);
   const [date, setDate] = useState("");
   const [time, setTime] = useState("");
   const [people, setPeople] = useState("2");
@@ -389,12 +389,12 @@ function CarsForm({ send, today }: { send: Send; today: string }) {
     >
       <Field icon={MapPin} label="Pick-up" id="hs-car-from">
         <select id="hs-car-from" value={from} onChange={(e) => setFrom(e.target.value)} className={controlClass}>
-          <PlaceOptions places={PLACES} />
+          <PlaceOptions places={getPlaces()} />
         </select>
       </Field>
       <Field icon={MapPin} label="Drop-off" id="hs-car-to">
         <select id="hs-car-to" value={to} onChange={(e) => setTo(e.target.value)} className={controlClass}>
-          <PlaceOptions places={PLACES} />
+          <PlaceOptions places={getPlaces()} />
         </select>
       </Field>
       <Field icon={CalendarDays} label="Pick-up date" id="hs-car-date">
@@ -431,7 +431,7 @@ function UmrahForm({ send, today }: { send: Send; today: string }) {
       <div className="grid gap-2 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_0.8fr_auto]">
         <Field icon={PlaneTakeoff} label="Flying from" id="hs-umrah-from">
           <select id="hs-umrah-from" value={from} onChange={(e) => setFrom(e.target.value)} className={controlClass}>
-            {PAKISTAN_AIRPORTS.map((a) => (
+            {pakistanAirports().map((a) => (
               <option key={a.code} value={a.code}>
                 {a.city} ({a.code})
               </option>

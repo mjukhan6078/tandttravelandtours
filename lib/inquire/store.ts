@@ -35,6 +35,9 @@ async function readAll(): Promise<InquiryRecord[]> {
   return [];
 }
 
+/** Every saved query, oldest first (the agent portal lists them). */
+export const listInquiries = () => readAll();
+
 async function write(input: Omit<InquiryRecord, "id" | "createdAt">): Promise<InquiryRecord> {
   await fs.mkdir(DATA_DIR, { recursive: true });
   const list = await readAll();

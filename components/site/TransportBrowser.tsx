@@ -24,8 +24,8 @@ import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
 
 const pkr = (n: number) => `PKR ${Math.round(n).toLocaleString("en-PK")}`;
-const largest = Math.max(...transportVehicles.map((v) => v.seats));
-const mostBags = Math.max(...transportVehicles.map((v) => v.bags));
+const getLargest = () => Math.max(...transportVehicles.map((v) => v.seats));
+const getMostBags = () => Math.max(...transportVehicles.map((v) => v.bags));
 const MAX_LUGGAGE = 60;
 const routeById = (id: string) => transportRoutes.find((r) => r.id === id)!;
 
@@ -136,10 +136,10 @@ export default function TransportBrowser() {
           </p>
         )}
 
-        {(passengers > largest || luggage > mostBags) && (
+        {(passengers > getLargest() || luggage > getMostBags()) && (
           <p className="mt-4 flex items-start gap-2 rounded-2xl border border-primary/20 bg-secondary px-4 py-3 text-sm text-navy">
             <Users className="mt-0.5 size-4 shrink-0 text-primary" />
-            {`That's more than one vehicle can take (up to ${largest} passengers and ${mostBags} bags). Send us your group size and luggage and we'll arrange the right mix.`}
+            {`That's more than one vehicle can take (up to ${getLargest()} passengers and ${getMostBags()} bags). Send us your group size and luggage and we'll arrange the right mix.`}
           </p>
         )}
 

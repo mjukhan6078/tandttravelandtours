@@ -124,7 +124,7 @@ function CardFooter({ price, unit, href, action }: { price: string; unit: string
 }
 
 // Hotels with a photo first, then nearest to the Haram.
-const stays = [...hotels].sort((a, b) => Number(!!b.image) - Number(!!a.image) || a.distanceM - b.distanceM);
+const getStays = () => [...hotels].sort((a, b) => Number(!!b.image) - Number(!!a.image) || a.distanceM - b.distanceM);
 
 export function HomeStays() {
   return (
@@ -139,7 +139,7 @@ export function HomeStays() {
         />
       }
       chips={HOTEL_CITIES.map((c) => ({ id: c.id, label: c.name }))}
-      items={stays}
+      items={getStays()}
       groupOf={(h) => h.city}
       keyOf={(h) => h.id}
       card={(h) => (

@@ -6,10 +6,10 @@ import { PACKAGE_INCLUDES, PACKAGE_NOTICE, fromPrice, umrahPackages, type Packag
 import ShowcaseHeader from "./ShowcaseHeader";
 
 // Lowest price first, so the big card shows the "from" price.
-const [featured, ...others] = [...umrahPackages].sort((a, b) => fromPrice(a) - fromPrice(b));
 const stay = (city: string, h: PackageHotel) => `${city}: ${h.name}, ${h.nights} nights${h.distance ? ` (${h.distance})` : ""}`;
 
 export default function HomeUmrahPackages() {
+  const [featured, ...others] = [...umrahPackages].sort((a, b) => fromPrice(a) - fromPrice(b));
   return (
     <section className="py-12 md:py-16">
       <div className="container-site">

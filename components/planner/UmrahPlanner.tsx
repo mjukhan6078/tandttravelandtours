@@ -35,7 +35,7 @@ import {
   NATIONALITIES,
   PRICING_IS_PLACEHOLDER,
   ROUTE_PRESETS,
-  VISA_FEE,
+  visaFee,
   ZIARAAT_ROUTE,
   ZIARAAT_SHARED_SAR,
   bedsIn,
@@ -1085,8 +1085,8 @@ function Extras({ state, update }: { state: PlannerState; update: Update }) {
         title="Umrah visa processing"
         text={
           state.nationality === "Pakistan"
-            ? `${formatPKR(VISA_FEE)} (SAR ${VISA_FEE / SAR_TO_PKR}) per person · ${travellers} travellers`
-            : `${formatPKR(VISA_FEE)} (SAR ${VISA_FEE / SAR_TO_PKR}) per person · rules for ${state.nationality} passports confirmed by our team`
+            ? `${formatPKR(visaFee())} (SAR ${visaFee() / SAR_TO_PKR}) per person · ${travellers} travellers`
+            : `${formatPKR(visaFee())} (SAR ${visaFee() / SAR_TO_PKR}) per person · rules for ${state.nationality} passports confirmed by our team`
         }
       />
       <ExtraCard

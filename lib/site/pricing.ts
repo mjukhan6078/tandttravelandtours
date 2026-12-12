@@ -159,7 +159,7 @@ export function transfersFor(stops: Stop[]): Transfer[] {
   return out;
 }
 
-const routeRate = (routeId: string, v: VehicleId) => transportRoutes.find((r) => r.id === routeId)!.rates[v];
+const routeRate = (routeId: string, v: VehicleId) => transportRoutes.find((r) => r.id === routeId)?.rates[v] ?? 0;
 
 /** SAR per person for a shared Makkah or Madinah ziaraat tour. */
 export const ZIARAAT_SHARED_SAR = 15;
@@ -174,7 +174,7 @@ export const ZIARAAT_ROUTE: Record<CityId, string> = {
 export const NATIONALITIES = ["Pakistan", "United Kingdom", "United States", "Canada", "UAE", "Other"];
 
 /** Umrah visa fee per person, from the visa page. */
-export const VISA_FEE = visaTypes.find((v) => v.id === "umrah")!.fee!;
+export const visaFee = () => visaTypes.find((v) => v.id === "umrah")?.fee ?? 0;
 
 export const FLIGHTS = {
   label: "Return flights from Karachi (estimate)",
@@ -288,7 +288,7 @@ export function calculateQuote(state: PlannerState) {
     lines.push({
       label: "Umrah visa",
       detail: `${everyone} traveller${everyone > 1 ? "s" : ""}`,
-      amount: VISA_FEE * everyone,
+      amount: visaFee() * everyone,
     });
   }
 

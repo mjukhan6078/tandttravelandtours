@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build && node scripts/copy-standalone-assets.mjs",
     "start": "node .next/standalone/server.js",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:portal": "JITI_ALIAS='{\"@\":\".\"}' jiti scripts/check-portal-schema.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

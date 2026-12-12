@@ -1,4 +1,5 @@
 import { after, NextResponse } from "next/server";
+import { syncCatalog } from "@/lib/portal/catalog-store";
 import { handleIncoming } from "@/lib/whatsapp/agent";
 import { parseIncoming, verifySignature } from "@/lib/whatsapp/cloud-api";
 import { isWhatsAppConfigured, whatsappConfig } from "@/lib/whatsapp/config";
@@ -40,7 +41,11 @@ export async function POST(request: Request) {
   // Answer Meta straight away (it retries slow webhooks) and write replies afterwards.
   const messages = parseIncoming(body);
   if (messages.length) {
-    after(() => Promise.all(messages.map(handleIncoming)));
+    // The bot quotes from lib/site data, so pick up the portal's latest edits first.
+    after(async () => {
+      await syncCatalog();
+      await Promise.all(messages.map(handleIncoming));
+    });
   }
   return NextResponse.json({ ok: true });
 }

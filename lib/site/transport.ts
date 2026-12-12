@@ -8,7 +8,12 @@
 export const TRANSPORT_IS_PLACEHOLDER = false;
 
 /** PKR per Saudi riyal used for every transport price. */
-export const SAR_TO_PKR = 76;
+// `let`: the agent portal can change it (setSarRate), and importers read the new value.
+export let SAR_TO_PKR = 76;
+
+export function setSarRate(rate: number) {
+  SAR_TO_PKR = rate;
+}
 
 export type VehicleId = "sedan" | "h1" | "gmc" | "hiace" | "coaster";
 
@@ -56,7 +61,7 @@ export type TransportRoute = {
 /** SAR in the price list's column order: Camry, Staria, Grand Cabin, Coaster, GMC. */
 type SarRow = [number, number, number, number, number];
 
-type RouteSpec = Omit<TransportRoute, "sar" | "rates"> & {
+type RouteRow = Omit<TransportRoute, "sar" | "rates"> & {
   sar: SarRow;
   /** The return direction (from ↔ to), unless the route is one-way or a tour. */
   back?: { note: string; sar: SarRow };
@@ -66,7 +71,7 @@ const toRates = ([sedan, h1, hiace, coaster, gmc]: SarRow) => ({ sedan, h1, hiac
 const toPkr = (sar: Record<VehicleId, number>) =>
   Object.fromEntries(Object.entries(sar).map(([k, v]) => [k, v * SAR_TO_PKR])) as Record<VehicleId, number>;
 
-const ROUTE_SPECS: RouteSpec[] = [
+const ROUTE_SPECS: RouteRow[] = [
   {
     id: "jed-makkah",
     group: "airport",
@@ -198,13 +203,21 @@ const ROUTE_SPECS: RouteSpec[] = [
   },
 ];
 
-/** Every bookable direction: airport, between-city and station routes also run back (`<id>~back`). */
-export const transportRoutes: TransportRoute[] = ROUTE_SPECS.flatMap(({ back, sar, ...r }) => {
-  const forward = { ...r, sar: toRates(sar), rates: toPkr(toRates(sar)) };
-  if (!back) return [forward];
-  const ret = toRates(back.sar);
-  return [forward, { ...r, id: `${r.id}~back`, from: r.to, to: r.from, note: back.note, sar: ret, rates: toPkr(ret) }];
-});
+/** A route as the agent portal edits it: SAR per vehicle, plus the return direction when it runs both ways. */
+export type RouteSpec = Omit<TransportRoute, "sar" | "rates"> & {
+  sar: Record<VehicleId, number>;
+  back?: { note: string; sar: Record<VehicleId, number> };
+};
+
+/** The routes written above, in the shape the portal saves. */
+export const routeSpecs: RouteSpec[] = ROUTE_SPECS.map(({ back, sar, ...r }) => ({
+  ...r,
+  sar: toRates(sar),
+  ...(back ? { back: { note: back.note, sar: toRates(back.sar) } } : {}),
+}));
+
+/** Every bookable direction: routes with a return also run back (`<id>~back`). Filled by setRoutes(). */
+export const transportRoutes: TransportRoute[] = [];
 
 export const MAX_PASSENGERS = 60;
 
@@ -220,16 +233,7 @@ export type TransferOption = {
   note: string;
 };
 
-export const transferOptions: TransferOption[] = transportRoutes.map((r) => ({
-  id: r.id,
-  routeId: r.id,
-  group: r.group,
-  from: r.from,
-  to: r.to,
-  distanceKm: r.distanceKm,
-  duration: r.duration,
-  note: r.note,
-}));
+export const transferOptions: TransferOption[] = [];
 
 export const transferById = (id: string) => transferOptions.find((t) => t.id === id)!;
 
@@ -251,7 +255,7 @@ export function suggestNextTransfer(last: TransferOption): TransferOption {
 }
 
 /** Every starting point in the transfer picker, in a stable order. */
-export const transferStarts: string[] = [...new Set(transferOptions.map((t) => t.from))];
+export const transferStarts: string[] = [];
 
 /** Destinations reachable from `from`. */
 export const transferDestinations = (from: string) => transferOptions.filter((t) => t.from === from);
@@ -261,3 +265,21 @@ export function findTransfer(from: string, to: string): TransferOption {
   const options = transferDestinations(from);
   return options.find((t) => t.to === to) ?? options[0];
 }
+
+/** Replaces the route list in place, so every importer sees it (see lib/site/catalog.ts). */
+export function setRoutes(specs: RouteSpec[]) {
+  const routes = specs.flatMap(({ back, ...r }): TransportRoute[] => {
+    const forward = { ...r, rates: toPkr(r.sar) };
+    if (!back) return [forward];
+    return [forward, { ...r, id: `${r.id}~back`, from: r.to, to: r.from, note: back.note, sar: back.sar, rates: toPkr(back.sar) }];
+  });
+  transportRoutes.splice(0, transportRoutes.length, ...routes);
+  transferOptions.splice(
+    0,
+    transferOptions.length,
+    ...routes.map((r) => ({ id: r.id, routeId: r.id, group: r.group, from: r.from, to: r.to, distanceKm: r.distanceKm, duration: r.duration, note: r.note }))
+  );
+  transferStarts.splice(0, transferStarts.length, ...new Set(routes.map((r) => r.from)));
+}
+
+setRoutes(routeSpecs);
