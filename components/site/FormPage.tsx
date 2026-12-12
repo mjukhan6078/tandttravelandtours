@@ -26,7 +26,7 @@ export default function FormPage({
           <ul className="mt-6 space-y-3">
             {featureBullets.map((b) => (
               <li key={b} className="flex items-start gap-3 text-sm text-white/90">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold text-navy">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal text-navy">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {b}

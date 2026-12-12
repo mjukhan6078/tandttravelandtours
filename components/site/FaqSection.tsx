@@ -33,7 +33,7 @@ export default function FaqSection({ limit, showViewAll = false }: FaqSectionPro
             Answers about packages, booking and payments.
           </p>
           <div className="mt-8 rounded-3xl bg-navy p-7 text-white">
-            <MessageCircleQuestion className="size-9 text-gold" />
+            <MessageCircleQuestion className="size-9 text-teal" />
             <h3 className="mt-4 text-lg font-bold">Still have a question?</h3>
             <p className="mt-1 text-sm text-white/70">
               Message our team on WhatsApp.

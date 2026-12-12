@@ -67,7 +67,7 @@ export default function SiteFooter() {
       <div className="container-site relative grid gap-6 border-b border-white/10 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {trust.map(({ icon: Icon, title, text }) => (
           <div key={title} className="flex items-start gap-3">
-            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/5 text-gold ring-1 ring-white/10">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/5 text-teal ring-1 ring-white/10">
               <Icon className="size-5" />
             </span>
             <div>
@@ -95,7 +95,7 @@ export default function SiteFooter() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-gold transition hover:gap-3"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-teal transition hover:gap-3"
           >
             Send an inquiry <ArrowRight className="size-4" />
           </button>
@@ -110,35 +110,35 @@ export default function SiteFooter() {
           </h3>
           <ul className="space-y-4 text-sm">
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-teal" />
               <span>
                 <span className="block text-xs font-semibold text-white">Karachi</span>
                 {ADDRESS}
               </span>
             </li>
             <li className="flex gap-3">
-              <MapPin className="mt-0.5 size-4 shrink-0 text-gold" />
+              <MapPin className="mt-0.5 size-4 shrink-0 text-teal" />
               <span>
                 <span className="block text-xs font-semibold text-white">Makkah</span>
                 {MAKKAH_ADDRESS}
               </span>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-gold" />
+              <Phone className="mt-0.5 size-4 shrink-0 text-teal" />
               <a href={PHONE_TEL} className="transition hover:text-white">
                 {WHATSAPP_DISPLAY}
                 <span className="block text-xs text-white/50">{WHATSAPP_NAME}</span>
               </a>
             </li>
             <li className="flex gap-3">
-              <Phone className="mt-0.5 size-4 shrink-0 text-gold" />
+              <Phone className="mt-0.5 size-4 shrink-0 text-teal" />
               <a href={WHATSAPP2_TEL} className="transition hover:text-white">
                 {WHATSAPP2_DISPLAY}
                 <span className="block text-xs text-white/50">{WHATSAPP2_NAME}</span>
               </a>
             </li>
             <li className="flex gap-3">
-              <Mail className="mt-0.5 size-4 shrink-0 text-gold" />
+              <Mail className="mt-0.5 size-4 shrink-0 text-teal" />
               <a href={`mailto:${EMAIL}`} className="break-all transition hover:text-white">
                 {EMAIL}
               </a>

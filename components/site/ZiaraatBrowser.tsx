@@ -192,7 +192,7 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
 
   return (
     <aside className="rounded-[2rem] bg-navy p-6 text-white md:p-8 lg:sticky lg:top-28">
-      <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Book this tour</p>
+      <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Book this tour</p>
       <h3 className="mt-2 text-2xl font-extrabold">{tour.name}</h3>
       <p className="mt-1 flex items-center gap-1.5 text-sm text-white/70">
         <Clock className="size-4" />
@@ -202,7 +202,7 @@ function BookingCard({ tour }: { tour: ZiaraatTour }) {
       <ul className="mt-5 space-y-2">
         {tour.includes.map((i) => (
           <li key={i} className="flex items-center gap-2 text-sm text-white/85">
-            <Check className="size-4 text-gold" strokeWidth={3} />
+            <Check className="size-4 text-teal" strokeWidth={3} />
             {i}
           </li>
         ))}

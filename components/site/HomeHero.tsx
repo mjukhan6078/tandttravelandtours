@@ -41,7 +41,7 @@ export default function HomeHero() {
                 key={label}
                 className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-2 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur-md"
               >
-                <Icon className="size-3.5 text-gold" />
+                <Icon className="size-3.5 text-teal" />
                 {label}
               </li>
             ))}

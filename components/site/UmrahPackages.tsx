@@ -122,7 +122,7 @@ export default function UmrahPackages() {
         {/* Build your own */}
         <div className="mt-14 flex flex-col items-start gap-5 overflow-hidden rounded-[2rem] bg-navy p-8 text-white md:flex-row md:items-center md:justify-between md:p-10">
           <div className="flex items-start gap-4">
-            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gold text-navy">
+            <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-teal text-navy">
               <Sparkles className="size-7" />
             </span>
             <div>

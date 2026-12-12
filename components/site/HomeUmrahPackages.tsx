@@ -32,7 +32,7 @@ export default function HomeUmrahPackages() {
                 </span>
               ))}
             </div>
-            <p className="text-sm font-medium text-gold">Ramadan Umrah 2027 · Last Ashra &amp; Eid in Madinah</p>
+            <p className="text-sm font-medium text-teal">Ramadan Umrah 2027 · Last Ashra &amp; Eid in Madinah</p>
             <h3 className="mt-1 text-3xl font-semibold tracking-[-0.035em] md:text-4xl">{featured.name}</h3>
             <p className="mt-2 text-sm text-white/75">
               {featured.dates}. {stay("Makkah", featured.makkah)}. {stay("Madinah", featured.madinah)}.

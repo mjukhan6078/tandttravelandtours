@@ -22,7 +22,7 @@ export default function HomeAbout() {
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
             {featureBullets.map((b) => (
               <li key={b} className="flex items-start gap-2 text-sm text-white/85">
-                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold/20 text-gold">
+                <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-teal/20 text-teal">
                   <Check className="size-3" strokeWidth={3} />
                 </span>
                 {b}
@@ -31,7 +31,7 @@ export default function HomeAbout() {
           </ul>
           <Link
             href="/about-us"
-            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:bg-gold"
+            className="group mt-8 inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-navy transition hover:bg-teal"
           >
             More about us <ArrowRight className="size-4 transition group-hover:translate-x-1" />
           </Link>
@@ -47,9 +47,9 @@ export default function HomeAbout() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, margin: "-60px" }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
-                className="group flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition hover:border-gold/40 hover:bg-white/[0.08]"
+                className="group flex gap-4 rounded-2xl border border-white/10 bg-white/[0.04] p-5 backdrop-blur transition hover:border-teal/40 hover:bg-white/[0.08]"
               >
-                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-gold transition group-hover:bg-gold group-hover:text-navy">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white/10 text-teal transition group-hover:bg-teal group-hover:text-navy">
                   <Icon className="size-5" />
                 </span>
                 <div>

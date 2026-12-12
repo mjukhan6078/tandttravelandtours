@@ -57,7 +57,7 @@ export default function PageHero({ title, subtitle, eyebrow, parent, image = "/m
             )}
             <span className="text-white">{title}</span>
           </nav>
-          {eyebrow && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-gold">{eyebrow}</p>}
+          {eyebrow && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-teal">{eyebrow}</p>}
           <h1 className="mt-3 text-4xl font-semibold tracking-[-0.04em] text-white md:text-[3.25rem]">{title}</h1>
           {subtitle && <p className="mt-4 max-w-2xl text-base text-white/70 md:text-lg">{subtitle}</p>}
         </AnimatedSection>

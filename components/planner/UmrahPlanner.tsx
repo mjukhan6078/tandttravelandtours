@@ -289,7 +289,7 @@ export default function UmrahPlanner() {
           className="flex w-full items-center justify-between gap-3 bg-navy px-4 py-3 text-left text-white"
         >
           <span className="flex items-center gap-3">
-            <Ticket className="size-5 text-gold" />
+            <Ticket className="size-5 text-teal" />
             <span>
               <span className="block text-[10px] font-semibold uppercase tracking-wider text-white/60">
                 Your Umrah pass
@@ -297,7 +297,7 @@ export default function UmrahPlanner() {
               <AnimatedPKR value={quote.total} className="text-lg font-extrabold" />
             </span>
           </span>
-          <span className="flex items-center gap-1 text-xs font-semibold text-gold">
+          <span className="flex items-center gap-1 text-xs font-semibold text-teal">
             {passOpen ? "Close" : "View pass"}
             <ChevronUp className={cn("size-4 transition", passOpen && "rotate-180")} />
           </span>
@@ -361,7 +361,7 @@ function JourneyMap({
 
       <div className="relative flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-gold">Your journey</p>
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-teal">Your journey</p>
           <p className="mt-1 text-2xl font-extrabold">
             {totalNights} nights · {state.stops.length} stop{state.stops.length > 1 ? "s" : ""}
           </p>
@@ -424,8 +424,8 @@ function JourneyMap({
       {/* stops */}
       <div className="relative mt-8 flex flex-col items-stretch gap-0 md:flex-row md:items-center">
         <EndpointStop icon={<PlaneTakeoff className="size-5" />} label="Depart Karachi" sub={`to ${AIRPORT[first].code}`}>
-          <label className="mt-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/15 focus-within:ring-gold">
-            <CalendarDays className="size-4 shrink-0 text-gold" />
+          <label className="mt-2 flex items-center gap-2 rounded-xl bg-white/10 px-3 py-2 ring-1 ring-white/15 focus-within:ring-teal">
+            <CalendarDays className="size-4 shrink-0 text-teal" />
             <input
               type="date"
               value={state.startDate}
@@ -514,7 +514,7 @@ function EndpointStop({ icon, label, sub, children }: { icon: ReactNode; label: 
   return (
     <div className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10 md:w-44 md:shrink-0">
       <div className="flex items-center gap-2">
-        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-gold text-navy">{icon}</span>
+        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-teal text-navy">{icon}</span>
         <span>
           <span className="block text-sm font-bold">{label}</span>
           <span className="block text-[11px] text-white/60">{sub}</span>

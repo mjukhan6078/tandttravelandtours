@@ -229,7 +229,7 @@ function Overview({
       <div className="grid lg:grid-cols-[1.5fr_1fr]">
         <div className="p-6 md:p-8">
           <h2 className="text-2xl font-extrabold md:text-3xl">{title}</h2>
-          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-gold">Who it&apos;s for</p>
+          <p className="mt-5 text-xs font-bold uppercase tracking-[0.18em] text-teal">Who it&apos;s for</p>
           <p className="mt-2 max-w-xl text-white/85">{visa.eligibility}</p>
 
           {askCountry && (
@@ -311,7 +311,7 @@ function Overview({
                 i === 2 && "md:border-l"
               )}
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-gold">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-teal">
                 <Icon className="size-5" />
               </span>
               <div>

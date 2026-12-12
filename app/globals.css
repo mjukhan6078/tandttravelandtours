@@ -14,7 +14,8 @@
   --color-navy-2: var(--navy-2);
   --color-cta: var(--cta);
   --color-cta-hover: var(--cta-hover);
-  --color-gold: var(--gold);
+  --color-teal: var(--teal);
+  --color-star: var(--star);
   --color-brand-cyan: var(--brand-cyan);
   --color-surface: var(--surface);
   --animate-float-slow: float-slow 6s ease-in-out infinite;
@@ -59,53 +60,55 @@
 }
 
 /*
-  T&T brand palette, taken from the logo and the package flyers: royal blue for
-  actions, deep navy for dark bands, cyan as the second brand colour, sky-tinted
-  surfaces, and gold only for stars and highlights on navy.
+  T&T logo palette: logo blue (#1d4796, the "T&T" letters) for actions and dark
+  bands, logo teal (#1f9fbe, "TRAVEL & TOURS") for rules, icons and focus, a light
+  teal for highlights on blue panels, and teal-tinted light surfaces. Gold is
+  kept only for star ratings.
 */
 :root {
-  --brand-blue: #1846a3;
-  --brand-cyan: #1fa5c9;
-  --navy: #0f2557;
-  --navy-2: #1a3673;
-  --cta: #1846a3;
-  --cta-hover: #12387f;
-  --gold: #fbbf24;
-  --surface: #f2f7fc;
+  --brand-blue: #1d4796;
+  --brand-cyan: #1f9fbe;
+  --navy: #163a80;
+  --navy-2: #1d4796;
+  --cta: #1d4796;
+  --cta-hover: #163a80;
+  --teal: #7fd6ea;
+  --star: #f5b301;
+  --surface: #eef7fb;
 
   --background: #ffffff;
-  --foreground: #1b2a45;
+  --foreground: #1c2d4a;
   --card: #ffffff;
-  --card-foreground: #1b2a45;
+  --card-foreground: #1c2d4a;
   --popover: #ffffff;
-  --popover-foreground: #1b2a45;
-  --primary: #1846a3;
+  --popover-foreground: #1c2d4a;
+  --primary: #1d4796;
   --primary-foreground: #ffffff;
-  --secondary: #e9f1fb;
-  --secondary-foreground: #0f2557;
-  --muted: #f2f7fc;
-  --muted-foreground: #5a6b88;
-  --accent: #e3f4fa;
-  --accent-foreground: #0f2557;
+  --secondary: #e5f2f8;
+  --secondary-foreground: #163a80;
+  --muted: #eef7fb;
+  --muted-foreground: #536b85;
+  --accent: #dff1f7;
+  --accent-foreground: #163a80;
   --destructive: #d92d20;
-  --border: #dde7f3;
-  --input: #c6d5e8;
-  --ring: #1fa5c9;
-  --chart-1: #1846a3;
-  --chart-2: #1fa5c9;
-  --chart-3: #fbbf24;
-  --chart-4: #5a6b88;
-  --chart-5: #0f2557;
+  --border: #d4e6ef;
+  --input: #bcd5e3;
+  --ring: #1f9fbe;
+  --chart-1: #1d4796;
+  --chart-2: #1f9fbe;
+  --chart-3: #7fd6ea;
+  --chart-4: #536b85;
+  --chart-5: #163a80;
   --radius: 0.875rem;
-  --sidebar: #f2f7fc;
-  --sidebar-foreground: #1b2a45;
-  --sidebar-primary: #1846a3;
+  --sidebar: #eef7fb;
+  --sidebar-foreground: #1c2d4a;
+  --sidebar-primary: #1d4796;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #e9f1fb;
-  --sidebar-accent-foreground: #0f2557;
-  --sidebar-border: #dde7f3;
-  --sidebar-ring: #1fa5c9;
-  --primary-hover: #12387f;
+  --sidebar-accent: #e5f2f8;
+  --sidebar-accent-foreground: #163a80;
+  --sidebar-border: #d4e6ef;
+  --sidebar-ring: #1f9fbe;
+  --primary-hover: #163a80;
 }
 
 @layer base {

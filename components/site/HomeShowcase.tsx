@@ -192,7 +192,7 @@ export function HomeZiaraat() {
                   {s.name}
                 </li>
               ))}
-              {t.stops.length > 3 && <li className="text-gold">+{t.stops.length - 3} more stops</li>}
+              {t.stops.length > 3 && <li className="text-teal">+{t.stops.length - 3} more stops</li>}
             </ul>
           </div>
           <div className="px-1.5 pb-3 pt-3">

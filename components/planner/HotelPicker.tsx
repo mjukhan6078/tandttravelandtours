@@ -25,7 +25,7 @@ export function HotelSummary({ hotel, onChange }: { hotel: Hotel; onChange: () =
           <p className="font-bold leading-snug">{hotel.name}</p>
           <span className="flex" aria-label={`${hotel.stars} star hotel`}>
             {Array.from({ length: hotel.stars }).map((_, i) => (
-              <Star key={i} className="size-3.5 fill-gold text-gold" />
+              <Star key={i} className="size-3.5 fill-star text-star" />
             ))}
           </span>
         </div>
@@ -44,7 +44,7 @@ export function HotelSummary({ hotel, onChange }: { hotel: Hotel; onChange: () =
       <button
         type="button"
         onClick={onChange}
-        className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-gold"
+        className="shrink-0 rounded-full bg-white px-5 py-2.5 text-sm font-bold text-navy transition hover:bg-teal"
       >
         Change hotel
       </button>

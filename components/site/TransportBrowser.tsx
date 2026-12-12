@@ -95,9 +95,9 @@ export default function TransportBrowser() {
             type="button"
             onClick={addLeg}
             disabled={legs.length >= MAX_LEGS}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/25 py-3.5 text-sm font-bold text-white transition hover:border-gold hover:bg-white/5 disabled:opacity-40"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-white/25 py-3.5 text-sm font-bold text-white transition hover:border-teal hover:bg-white/5 disabled:opacity-40"
           >
-            <span className="grid size-7 place-items-center rounded-full bg-gold text-navy">
+            <span className="grid size-7 place-items-center rounded-full bg-teal text-navy">
               <Plus className="size-4" />
             </span>
             {legs.length >= MAX_LEGS ? `Up to ${MAX_LEGS} transfers` : "Add another transfer"}
@@ -213,7 +213,7 @@ function LegStrip({
         {/* Phones: vertical connector */}
         <div className="flex items-center gap-3 pl-1 sm:hidden" aria-hidden>
           <span className="h-6 border-l-2 border-dashed border-white/30" />
-          <span className="grid size-8 place-items-center rounded-full bg-gold text-navy">
+          <span className="grid size-8 place-items-center rounded-full bg-teal text-navy">
             <Car className="size-4" />
           </span>
         </div>
@@ -224,7 +224,7 @@ function LegStrip({
             initial={{ left: "0%" }}
             animate={{ left: "100%" }}
             transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1] }}
-            className="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-gold text-navy"
+            className="absolute top-1/2 grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-teal text-navy"
           >
             <Car className="size-4" />
           </motion.span>
@@ -276,10 +276,10 @@ function Place({
 }) {
   return (
     <div className={cn("shrink-0 sm:max-w-[42%]", alignEnd && "sm:text-right")}>
-      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold">{label}</p>
+      <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-teal">{label}</p>
       <div
         className={cn(
-          "relative mt-1 inline-flex items-center gap-1.5 rounded-lg text-base font-bold transition focus-within:ring-2 focus-within:ring-gold hover:text-gold md:text-xl",
+          "relative mt-1 inline-flex items-center gap-1.5 rounded-lg text-base font-bold transition focus-within:ring-2 focus-within:ring-teal hover:text-teal md:text-xl",
         )}
       >
         <MapPin className="size-4 shrink-0" aria-hidden />
