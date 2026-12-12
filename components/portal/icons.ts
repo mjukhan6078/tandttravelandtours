@@ -1,4 +1,4 @@
-import { Building2, CarFront, FileCheck, Landmark, Package, Plane, PlaneTakeoff, Route, type LucideIcon } from "lucide-react";
+import { Building2, CarFront, FileCheck, Landmark, MessageSquareQuote, Package, Plane, PlaneTakeoff, Route, type LucideIcon } from "lucide-react";
 import type { CatalogKey } from "@/lib/site/catalog";
 
 /** Kept out of the client-only shell so server pages can use it too. */
@@ -11,4 +11,5 @@ export const COLLECTION_ICONS: Record<CatalogKey, LucideIcon> = {
   visa: FileCheck,
   airports: PlaneTakeoff,
   airlines: Plane,
+  reviews: MessageSquareQuote,
 };

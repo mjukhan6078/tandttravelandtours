@@ -22,7 +22,7 @@ import { btn, card, help, input, label as labelClass, portalPost } from "./ui";
 
 type Lookups = { routes: Option[] };
 
-const WIDE = new Set(["group", "items", "list", "numbers", "image", "checks"]);
+const WIDE = new Set(["group", "items", "list", "numbers", "image", "images", "checks"]);
 const isWide = (f: Field) =>
   WIDE.has(f.kind) || (f.kind === "text" && !!f.long);
 
@@ -129,6 +129,65 @@ function ImageInput({
           </p>
         )}
       </div>
+    </div>
+  );
+}
+
+function ImagesInput({ id, value, onChange }: { id: string; value: unknown; onChange: (v: unknown) => void }) {
+  const file = useRef<HTMLInputElement>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const paths = (Array.isArray(value) ? value : []) as string[];
+
+  async function upload(picked: FileList | null) {
+    if (!picked?.length) return;
+    setBusy(true);
+    setError("");
+    const added: string[] = [];
+    for (const one of Array.from(picked)) {
+      const body = new FormData();
+      body.append("file", one);
+      const res = await portalPost<{ path?: string }>("upload", body);
+      if (res.error || !res.path) {
+        setError(res.error || "An upload didn't finish. Try again.");
+        break;
+      }
+      added.push(res.path);
+    }
+    setBusy(false);
+    if (added.length) onChange([...paths, ...added]);
+    if (file.current) file.current.value = "";
+  }
+
+  return (
+    <div>
+      <ul className="flex flex-wrap gap-3">
+        {paths.map((src, i) => (
+          <li key={src} className="relative">
+            {/* eslint-disable-next-line @next/next/no-img-element -- a plain preview of the uploaded file */}
+            <img src={src} alt="" className="size-24 rounded-lg border border-border object-cover" />
+            <button
+              type="button"
+              onClick={() => onChange(paths.filter((_, n) => n !== i))}
+              aria-label={`Remove photo ${i + 1}`}
+              className="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full border border-border bg-white text-muted-foreground hover:text-destructive"
+            >
+              <Trash2 className="size-3.5" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      <input ref={file} id={id} type="file" multiple accept="image/jpeg,image/png,image/webp" className="sr-only" onChange={(e) => upload(e.target.files)} />
+      <button type="button" disabled={busy} onClick={() => file.current?.click()} className={`${btn.outline} ${paths.length ? "mt-3" : ""}`}>
+        <Plus className="size-4" aria-hidden />
+        {busy ? "Uploading…" : "Add photos"}
+      </button>
+      <p className={help}>JPG, PNG or WebP, up to 6 MB each.</p>
+      {error && (
+        <p role="alert" className="mt-1.5 text-xs text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
@@ -398,6 +457,16 @@ function FieldInput({
           </label>
           <ImageInput id={id} value={value} onChange={onChange} />
           {hint}
+        </>
+      );
+    case "images":
+      return (
+        <>
+          <label htmlFor={id} className={labelClass}>
+            {f.label}
+          </label>
+          <ImagesInput id={id} value={value} onChange={onChange} />
+          {f.help && <p className={help}>{f.help}</p>}
         </>
       );
     case "numbers": {

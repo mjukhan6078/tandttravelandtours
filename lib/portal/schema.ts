@@ -18,6 +18,8 @@ export type Field =
   | (Base & { kind: "list" })
   | (Base & { kind: "checks"; options: Option[] })
   | (Base & { kind: "image" })
+  /** Several uploaded images, saved as a list of paths. */
+  | (Base & { kind: "images" })
   /** A number per fixed key (room type, vehicle). Optional ones may be left blank. */
   | (Base & { kind: "numbers"; keys: { id: string; label: string }[] })
   | (Base & { kind: "group"; fields: Field[]; optional?: boolean })
@@ -540,6 +542,21 @@ export const COLLECTIONS: Collection[] = [
     subtitle: () => "",
     fields: [req("name", "Airline name")],
   },
+  {
+    key: "reviews",
+    label: "Reviews",
+    singular: "review",
+    blurb: "Customer reviews shown in the home page carousel, with optional photos.",
+    page: "/",
+    idKey: "id",
+    titleKey: "author",
+    subtitle: (r) => String(r.text ?? "").slice(0, 90),
+    fields: [
+      req("author", "Customer name"),
+      req("text", "Review", { long: true, help: "The customer's own words, as they wrote them." }),
+      { kind: "images", key: "photos", label: "Photos", help: "Optional. Up to 8 photos the customer shared." },
+    ],
+  },
 ];
 
 export const collectionFor = (key: string) =>
@@ -613,6 +630,12 @@ function cleanField(f: Field, raw: unknown, where: string): unknown {
       if (!IMAGE.test(v) || v.includes("..") || v.length > 200)
         throw new InputError(`${name} must be an uploaded image.`);
       return v;
+    }
+    case "images": {
+      const paths = (Array.isArray(raw) ? raw : []).map((p) => String(p ?? "").trim()).filter(Boolean);
+      if (paths.length > 8) throw new InputError(`${name}: 8 photos at most.`);
+      if (paths.some((p) => !IMAGE.test(p) || p.includes("..") || p.length > 200)) throw new InputError(`${name} must be uploaded images.`);
+      return paths.length ? paths : undefined;
     }
     case "numbers": {
       const src = (raw && typeof raw === "object" ? raw : {}) as Item;

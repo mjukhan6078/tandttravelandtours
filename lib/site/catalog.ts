@@ -7,6 +7,7 @@
  * Because the arrays change after import, nothing may derive a module-level
  * constant from them: compute inside the component or function instead.
  */
+import { testimonials } from "./content";
 import { airlines, airports, type Airport } from "./flights";
 import { hotels, type Hotel } from "./hotels";
 import {
@@ -31,6 +32,8 @@ export type CatalogData = {
   visa: VisaType[];
   airports: Airport[];
   airlines: { name: string }[];
+  /** Customer reviews in the home page carousel. */
+  reviews: { id: string; text: string; author: string; photos?: string[] }[];
 };
 export type CatalogKey = keyof CatalogData;
 /** What the portal has saved: only the collections an agent has edited, and the exchange rate if changed. */
@@ -51,6 +54,7 @@ const DEFAULTS: CatalogData = clone({
   visa: visaTypes,
   airports,
   airlines: airlines.map((name) => ({ name })),
+  reviews: testimonials.map((t, i) => ({ id: `review-${i + 1}`, ...t })),
 });
 
 export const defaultCatalog = (): CatalogData => clone(DEFAULTS);
@@ -85,5 +89,6 @@ export function applyCatalog(saved: Catalog, version: string) {
     airlines,
     c.airlines.map((a) => a.name),
   );
+  fill(testimonials, c.reviews);
   applied = version;
 }
