@@ -24,15 +24,22 @@ export type TransportVehicle = {
   seats: number;
   bags: number;
   perks: string[];
+  /** Photo under public/vehicles/ (or uploaded in the agent portal). Cards show an icon without one. */
+  image?: string;
+  /** Required for openly licensed photos (CC BY / BY-SA): shown on the card. */
+  photoCredit?: { author: string; license: string; licenseUrl: string; source: string };
 };
+
+/** Photos are from Wikimedia Commons; each keeps its author and licence. */
+const credit = (author: string, license: string, licenseUrl: string, source: string) => ({ author, license, licenseUrl, source });
 
 /** Smallest first: the builder picks the first vehicle that seats the group. */
 export const transportVehicles: TransportVehicle[] = [
-  { id: "sedan", name: "Camry", model: "Toyota Camry or similar", seats: 3, bags: 3, perks: ["Private car", "Air-conditioned"] },
-  { id: "h1", name: "Staria", model: "Hyundai Staria", seats: 7, bags: 10, perks: ["Family van", "Room for luggage"] },
-  { id: "gmc", name: "GMC", model: "GMC Yukon or similar", seats: 7, bags: 7, perks: ["Premium SUV", "Leather seats"] },
-  { id: "hiace", name: "Grand Cabin", model: "Toyota Hiace Grand Cabin", seats: 10, bags: 15, perks: ["Small groups", "Air-conditioned"] },
-  { id: "coaster", name: "Coaster", model: "Toyota Coaster", seats: 15, bags: 25, perks: ["Mini-bus", "Group luggage hold"] },
+  { id: "sedan", name: "Camry", model: "Toyota Camry or similar", seats: 3, bags: 3, perks: ["Private car", "Air-conditioned"], image: "/vehicles/sedan.jpg", photoCredit: credit("EurovisionNim", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:2018_Toyota_Camry_(ASV70R)_Ascent_sedan_(2018-11-02)_01.jpg") },
+  { id: "h1", name: "Staria", model: "Hyundai Staria", seats: 7, bags: 10, perks: ["Family van", "Room for luggage"], image: "/vehicles/h1.jpg", photoCredit: credit("Damian B Oh", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Hyundai_Staria_Tourer_US4_Creamy_White_(1)_(cropped).jpg") },
+  { id: "gmc", name: "GMC", model: "GMC Yukon or similar", seats: 7, bags: 7, perks: ["Premium SUV", "Leather seats"], image: "/vehicles/gmc.jpg", photoCredit: credit("Mr.choppers", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:2021_GMC_Yukon_Denali_in_Hunter_Metallic,_front_left.jpg") },
+  { id: "hiace", name: "Grand Cabin", model: "Toyota Hiace Grand Cabin", seats: 10, bags: 15, perks: ["Small groups", "Air-conditioned"], image: "/vehicles/hiace.jpg", photoCredit: credit("User3204", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:2020_Toyota_HiAce_(front).jpg") },
+  { id: "coaster", name: "Coaster", model: "Toyota Coaster", seats: 15, bags: 25, perks: ["Mini-bus", "Group luggage hold"], image: "/vehicles/coaster.jpg", photoCredit: credit("Ypy31", "CC0", "https://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Toyota_Coaster_EX_XZB70.jpg") },
 ];
 
 export type RouteGroup = "airport" | "intercity" | "ziaraat";

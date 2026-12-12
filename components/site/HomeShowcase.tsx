@@ -20,6 +20,7 @@ import { transportRoutes, transportVehicles } from "@/lib/site/transport";
 import { ZIARAAT_CITIES, ziaraatTours } from "@/lib/site/ziaraat";
 import { cn } from "@/lib/utils";
 import HotelPhoto from "./HotelPhoto";
+import VehiclePhoto from "./VehiclePhoto";
 import ShowcaseHeader from "./ShowcaseHeader";
 
 type Chip = { id: string; label: string };
@@ -242,9 +243,7 @@ export function HomeTransport() {
       keyOf={(v) => v.id}
       card={(v) => (
         <article className={cardClass}>
-          <div className="grid aspect-[4/3] place-items-center rounded-2xl bg-secondary text-navy/25">
-            <Car className="size-20" strokeWidth={1.25} />
-          </div>
+          <VehiclePhoto vehicle={v} className="aspect-[4/3] rounded-2xl" sizes="280px" />
           <div className="px-1.5 pb-3 pt-3">
             <h3 className="font-semibold text-navy">{v.name}</h3>
             <p className="mt-0.5 text-xs text-muted-foreground">{v.model}</p>

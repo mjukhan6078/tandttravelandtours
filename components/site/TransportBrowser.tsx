@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Briefcase, Bus, Car, Check, ChevronDown, Clock, Info, MapPin, Minus, Plus, Route, Users, X } from "lucide-react";
+import { Briefcase, Car, Check, ChevronDown, Clock, Info, MapPin, Minus, Plus, Route, Users, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { waLink } from "@/lib/site/contact";
 import {
@@ -22,6 +22,7 @@ import {
 } from "@/lib/site/transport";
 import { useInquire } from "./InquireContext";
 import { WhatsAppIcon } from "./icons";
+import VehiclePhoto from "./VehiclePhoto";
 
 const pkr = (n: number) => `PKR ${Math.round(n).toLocaleString("en-PK")}`;
 const getLargest = () => Math.max(...transportVehicles.map((v) => v.seats));
@@ -387,7 +388,6 @@ function VehicleCard({
   const seatsOk = v.seats >= passengers;
   const bagsOk = v.bags >= luggage;
   const fits = seatsOk && bagsOk;
-  const Icon = v.seats > 7 ? Bus : Car;
   const pax = `${passengers} passenger${passengers > 1 ? "s" : ""}${
     luggage ? ` and ${luggage} bag${luggage > 1 ? "s" : ""}` : ", no large luggage"
   }`;
@@ -427,15 +427,13 @@ function VehicleCard({
           </span>
         )}
 
+        <VehiclePhoto vehicle={v} className="-mx-2 -mt-2 mb-4 aspect-[16/10] rounded-2xl" sizes="(max-width: 768px) 100vw, 380px" />
+
         <div className="flex items-start justify-between gap-3">
-          <span
-            className={cn(
-              "grid size-14 place-items-center rounded-2xl",
-              best ? "bg-cta/10 text-cta" : "bg-secondary text-primary",
-            )}
-          >
-            <Icon className="size-7" />
-          </span>
+          <div>
+            <h3 className="text-lg font-bold text-navy">{v.name}</h3>
+            <p className="text-sm text-muted-foreground">{v.model}</p>
+          </div>
           <div className="flex gap-2 text-xs font-semibold text-navy">
             <span className="flex items-center gap-1 rounded-full bg-surface px-2.5 py-1">
               <Users className="size-3.5 text-primary" />
@@ -447,9 +445,6 @@ function VehicleCard({
             </span>
           </div>
         </div>
-
-        <h3 className="mt-4 text-lg font-bold text-navy">{v.name}</h3>
-        <p className="text-sm text-muted-foreground">{v.model}</p>
 
         <ul className="mt-4 flex flex-wrap gap-2">
           {v.perks.map((p) => (

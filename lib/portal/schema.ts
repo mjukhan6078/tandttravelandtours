@@ -362,6 +362,8 @@ export const COLLECTIONS: Collection[] = [
       num("seats", "Seats", { required: true, min: 1 }),
       num("bags", "Bags", { required: true }),
       { kind: "list", key: "perks", label: "Perks", help: "One per line." },
+      { kind: "image", key: "image", label: "Photo" },
+      photoCredit,
     ],
   },
   {
