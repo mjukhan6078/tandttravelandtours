@@ -15,7 +15,18 @@ export default function HomeHero() {
   return (
     <section className="px-2 pt-2 md:px-3 md:pt-3">
       <div className="relative isolate overflow-hidden rounded-[1.75rem] bg-navy md:rounded-[2.25rem]">
-        <Image src="/makka.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+        {/* The still is the video's first frame: it shows while the video loads and for reduced motion. */}
+        <Image src="/hero-poster.jpg" alt="" fill preload sizes="100vw" className="-z-20 object-cover" />
+        <video
+          src="/hero.mp4"
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden
+          tabIndex={-1}
+          className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
+        />
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-navy/80 via-navy/65 to-navy/90" aria-hidden />
 
         <motion.div
