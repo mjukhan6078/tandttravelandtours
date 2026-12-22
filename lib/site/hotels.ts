@@ -7,6 +7,8 @@
  * controls the "sample rates" notice).
  */
 
+import { SAR_TO_PKR } from "./transport";
+
 export const HOTELS_ARE_PLACEHOLDER = false;
 
 export type HotelCity = "makkah" | "madinah";
@@ -254,6 +256,11 @@ export const roomsOf = (h: Hotel) => ROOM_TYPES.filter((r) => h.rates[r.id] != n
 
 export function lowestRate(h: Hotel): number {
   return Math.min(...Object.values(h.rates));
+}
+
+/** A PKR amount in whole riyals, at the rate set in the agent portal. */
+export function formatSAR(pkr: number): string {
+  return `SAR ${Math.round(pkr / SAR_TO_PKR).toLocaleString("en-PK")}`;
 }
 
 export function formatPKR(n: number): string {

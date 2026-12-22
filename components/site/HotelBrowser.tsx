@@ -20,6 +20,7 @@ import {
   roomsOf,
   formatDistance,
   formatPKR,
+  formatSAR,
   hotels,
   lowestRate,
   walkMinutes,
@@ -263,17 +264,19 @@ function HotelCard({ hotel: h, landmark, index }: { hotel: Hotel; landmark: stri
                 {r.label}
               </p>
               <p className="mt-1 text-sm font-extrabold text-navy">
-                {h.rates[r.id]!.toLocaleString("en-PK")}
+                {formatSAR(h.rates[r.id]!)}
               </p>
+              <p className="text-[11px] text-muted-foreground">{formatPKR(h.rates[r.id]!)}</p>
             </div>
           ))}
         </div>
-        <p className="mt-2 text-xs text-muted-foreground">PKR per room, per night</p>
+        <p className="mt-2 text-xs text-muted-foreground">Per room, per night</p>
 
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
           <div>
             <p className="text-xs text-muted-foreground">From</p>
-            <p className="text-xl font-extrabold text-primary">{formatPKR(lowestRate(h))}</p>
+            <p className="text-xl font-extrabold text-primary">{formatSAR(lowestRate(h))}</p>
+            <p className="text-xs text-muted-foreground">{formatPKR(lowestRate(h))}</p>
           </div>
           <div className="flex gap-2">
             <a

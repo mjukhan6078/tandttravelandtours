@@ -15,7 +15,7 @@ import {
   Route,
   Users,
 } from "lucide-react";
-import { HOTEL_CITIES, formatDistance, formatPKR, hotels, lowestRate, walkMinutes } from "@/lib/site/hotels";
+import { HOTEL_CITIES, formatDistance, formatPKR, formatSAR, hotels, lowestRate, walkMinutes } from "@/lib/site/hotels";
 import { transportRoutes, transportVehicles } from "@/lib/site/transport";
 import { ZIARAAT_CITIES, ziaraatTours } from "@/lib/site/ziaraat";
 import { cn } from "@/lib/utils";
@@ -156,7 +156,7 @@ export function HomeStays() {
               {formatDistance(h.distanceM)} to the Haram, {h.shuttle ? "shuttle" : `${walkMinutes(h.distanceM)} min walk`}
             </p>
           </div>
-          <CardFooter price={formatPKR(lowestRate(h))} unit="per room, per night" href="/services/hotels" action="View" />
+          <CardFooter price={formatSAR(lowestRate(h))} unit={`${formatPKR(lowestRate(h))} per room, per night`} href="/services/hotels" action="View" />
         </article>
       )}
     />

@@ -58,7 +58,7 @@ import {
   type RouteId,
   type Stop,
 } from "@/lib/site/pricing";
-import { ROOM_TYPES, formatDistance, roomsOf, type RoomType } from "@/lib/site/hotels";
+import { ROOM_TYPES, formatDistance, formatSAR, roomsOf, type RoomType } from "@/lib/site/hotels";
 import { SAR_TO_PKR, transportRoutes, transportVehicles, type VehicleId } from "@/lib/site/transport";
 import { UMRAH_BUILDER_INTRO, emailInquiry, openWhatsAppInquiry } from "@/lib/inquire/client";
 import QuerySent, { SendButtons, submittedChannel, type SentState } from "@/components/site/QuerySent";
@@ -827,7 +827,8 @@ function Hotels({ state, update }: { state: PlannerState; update: Update }) {
                       <div key={r.id} className="flex items-center justify-between rounded-2xl bg-surface p-2.5 pl-3">
                         <div>
                           <p className="text-sm font-bold text-navy">{r.label}</p>
-                          <p className="text-[11px] text-muted-foreground">{formatPKR(hotel.rates[r.id]!)}/night</p>
+                          <p className="text-xs font-semibold text-navy">{formatSAR(hotel.rates[r.id]!)}/night</p>
+                          <p className="text-[10px] text-muted-foreground">{formatPKR(hotel.rates[r.id]!)}</p>
                         </div>
                         <Stepper
                           value={stop.rooms[r.id]}

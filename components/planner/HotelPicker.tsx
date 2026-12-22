@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpDown, Bus, Check, Coffee, Footprints, MapPin, Star, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import HotelPhoto from "@/components/site/HotelPhoto";
-import { roomsOf, formatDistance, formatPKR, lowestRate, walkMinutes, type Hotel } from "@/lib/site/hotels";
+import { roomsOf, formatDistance, formatPKR, formatSAR, lowestRate, walkMinutes, type Hotel } from "@/lib/site/hotels";
 import { breakfastIncluded, hotelsIn, type CityId } from "@/lib/site/pricing";
 
 type SortKey = "distance" | "price" | "rating";
@@ -239,17 +239,19 @@ function HotelProfile({ hotel: h, selected, onSelect }: { hotel: Hotel; selected
           {roomsOf(h).map((r) => (
             <div key={r.id} className="rounded-xl border border-border px-1 py-2 text-center">
               <p className="text-[10px] font-semibold uppercase text-muted-foreground">{r.label}</p>
-              <p className="mt-0.5 text-xs font-extrabold text-navy">{h.rates[r.id]!.toLocaleString("en-PK")}</p>
+              <p className="mt-0.5 text-xs font-extrabold text-navy">{formatSAR(h.rates[r.id]!)}</p>
+              <p className="text-[10px] text-muted-foreground">{formatPKR(h.rates[r.id]!)}</p>
             </div>
           ))}
         </div>
         <p className="mt-1.5 text-[11px] text-muted-foreground">
-          PKR per room, per night{breakfastIncluded(h) ? " · breakfast included" : ""}
+          Per room, per night{breakfastIncluded(h) ? " · breakfast included" : ""}
         </p>
         <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-4">
           <div>
             <p className="text-[11px] text-muted-foreground">From</p>
-            <p className="font-extrabold text-primary">{formatPKR(lowestRate(h))}</p>
+            <p className="font-extrabold text-primary">{formatSAR(lowestRate(h))}</p>
+            <p className="text-[11px] text-muted-foreground">{formatPKR(lowestRate(h))}</p>
           </div>
           <button
             type="button"
