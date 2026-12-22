@@ -268,7 +268,7 @@ export const COLLECTIONS: Collection[] = [
         key: "stars",
         label: "Stars",
         required: true,
-        options: [3, 4, 5].map((n) => ({ value: n, label: `${n} star` })),
+        options: [1, 2, 3, 4, 5].map((n) => ({ value: n, label: `${n} star` })),
       },
       num("distanceM", "Distance to the Haram (metres)", { required: true }),
       { kind: "bool", key: "shuttle", label: "Guests use a shuttle" },

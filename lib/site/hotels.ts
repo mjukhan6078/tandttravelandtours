@@ -35,7 +35,7 @@ export type Hotel = {
   name: string;
   city: HotelCity;
   area: string;
-  stars: 3 | 4 | 5;
+  stars: 1 | 2 | 3 | 4 | 5;
   /** Approximate walking distance to the nearest Haram gate, in metres. */
   distanceM: number;
   /** True when guests normally use a shuttle rather than walk. */
