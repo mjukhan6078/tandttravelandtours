@@ -10,7 +10,7 @@
  * (it controls the "sample rates" notice).
  */
 
-import { ROOM_TYPES, hotels, type Hotel, type RoomType } from "./hotels";
+import { ROOM_TYPES, hotels, roomsOf, type Hotel, type RoomType } from "./hotels";
 import { SAR_TO_PKR, transportRoutes, transportVehicles, type TransportVehicle, type VehicleId } from "./transport";
 import { visaTypes } from "./visa";
 
@@ -94,14 +94,19 @@ export type Rooms = Record<RoomType, number>;
 export const bedsIn = (rooms: Rooms) => ROOM_TYPES.reduce((n, r) => n + rooms[r.id] * r.guests, 0);
 export const roomCount = (rooms: Rooms) => ROOM_TYPES.reduce((n, r) => n + rooms[r.id], 0);
 
-/** Fill rooms of the preferred type, then one smaller room for any remainder. */
-export function suggestRooms(guests: number, pref: RoomType): Rooms {
+/**
+ * Fill rooms of the preferred type, then one smaller room for any remainder.
+ * With a hotel, only the room types it has a rate for are used (quad when it lacks the preferred one).
+ */
+export function suggestRooms(guests: number, wanted: RoomType, hotel?: Hotel): Rooms {
   const rooms = Object.fromEntries(ROOM_TYPES.map((r) => [r.id, 0])) as Rooms;
+  const offered = hotel ? roomsOf(hotel) : ROOM_TYPES;
+  const pref = offered.some((r) => r.id === wanted) ? wanted : "quad";
   const beds = ROOM_TYPES.find((r) => r.id === pref)!.guests;
   rooms[pref] = Math.floor(guests / beds);
   const rest = guests % beds;
   if (rest) {
-    const fit = ROOM_TYPES.find((r) => r.guests >= rest)!;
+    const fit = offered.find((r) => r.guests >= rest)!;
     rooms[fit.id] += 1;
   }
   return rooms;
@@ -224,7 +229,7 @@ export function calculateQuote(state: PlannerState) {
       lines.push({ label: where, detail: `Transit only · ${stop.nights} nights`, amount: 0 });
       return;
     }
-    const perNight = ROOM_TYPES.reduce((sum, r) => sum + stop.rooms[r.id] * hotel.rates[r.id], 0);
+    const perNight = ROOM_TYPES.reduce((sum, r) => sum + stop.rooms[r.id] * (hotel.rates[r.id] ?? 0), 0);
     const rooms = ROOM_TYPES.filter((r) => stop.rooms[r.id])
       .map((r) => `${stop.rooms[r.id]} ${r.label.toLowerCase()}`)
       .join(", ");

@@ -1,6 +1,6 @@
 import { ADDRESS, EMAIL, MAKKAH_ADDRESS, SITE_NAME, WHATSAPP_DISPLAY } from "@/lib/site/contact";
 import { faqs, services, whyUs } from "@/lib/site/content";
-import { ROOM_TYPES, hotels, formatDistance } from "@/lib/site/hotels";
+import { ROOM_TYPES, hotels, formatDistance, roomsOf } from "@/lib/site/hotels";
 import { BOOKING, BREAKFAST_PER_PERSON_NIGHT, FLIGHTS, ROUTE_PRESETS, breakfastIncluded, formatPKR } from "@/lib/site/pricing";
 import { transportRoutes, transportVehicles } from "@/lib/site/transport";
 import { PACKAGE_INCLUDES, PACKAGE_SEASON, PACKAGE_SHARING, SHOW_SEASON_NOTICE, umrahPackages } from "@/lib/site/umrah-packages";
@@ -86,7 +86,7 @@ function hotelsSection() {
   const rooms = ROOM_TYPES.map((r) => `${r.label} sleeps ${r.guests}`).join(", ");
   const rows = hotels
     .map((h) => {
-      const rates = ROOM_TYPES.map((r) => `${r.label} ${pkr(h.rates[r.id])}`).join(", ");
+      const rates = roomsOf(h).map((r) => `${r.label} ${pkr(h.rates[r.id]!)}`).join(", ");
       const where = `${formatDistance(h.distanceM)} to the Haram${h.shuttle ? ", shuttle" : ""}`;
       return `- id "${h.id}": ${h.name}, ${h.city === "makkah" ? "Makkah" : "Madinah"}, ${h.area}, ${h.stars}★, ${where}. Per room per night: ${rates}.${breakfastIncluded(h) ? " Breakfast included." : ""} ${h.perks.join("; ")}`;
     })

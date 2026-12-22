@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpDown, Bus, Check, Coffee, Footprints, MapPin, Star, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import HotelPhoto from "@/components/site/HotelPhoto";
-import { ROOM_TYPES, formatDistance, formatPKR, lowestRate, walkMinutes, type Hotel } from "@/lib/site/hotels";
+import { roomsOf, formatDistance, formatPKR, lowestRate, walkMinutes, type Hotel } from "@/lib/site/hotels";
 import { breakfastIncluded, hotelsIn, type CityId } from "@/lib/site/pricing";
 
 type SortKey = "distance" | "price" | "rating";
@@ -236,10 +236,10 @@ function HotelProfile({ hotel: h, selected, onSelect }: { hotel: Hotel; selected
           ))}
         </ul>
         <div className="mt-4 grid grid-cols-3 gap-1.5">
-          {ROOM_TYPES.map((r) => (
+          {roomsOf(h).map((r) => (
             <div key={r.id} className="rounded-xl border border-border px-1 py-2 text-center">
               <p className="text-[10px] font-semibold uppercase text-muted-foreground">{r.label}</p>
-              <p className="mt-0.5 text-xs font-extrabold text-navy">{h.rates[r.id].toLocaleString("en-PK")}</p>
+              <p className="mt-0.5 text-xs font-extrabold text-navy">{h.rates[r.id]!.toLocaleString("en-PK")}</p>
             </div>
           ))}
         </div>

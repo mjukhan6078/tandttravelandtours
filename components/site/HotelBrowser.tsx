@@ -17,7 +17,7 @@ import { waLink } from "@/lib/site/contact";
 import {
   HOTEL_CITIES,
   HOTELS_ARE_PLACEHOLDER,
-  ROOM_TYPES,
+  roomsOf,
   formatDistance,
   formatPKR,
   hotels,
@@ -257,13 +257,13 @@ function HotelCard({ hotel: h, landmark, index }: { hotel: Hotel; landmark: stri
         </ul>
 
         <div className="mt-5 grid grid-cols-3 gap-2">
-          {ROOM_TYPES.map((r) => (
+          {roomsOf(h).map((r) => (
             <div key={r.id} className="rounded-2xl border border-border p-2.5 text-center">
               <p className="text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">
                 {r.label}
               </p>
               <p className="mt-1 text-sm font-extrabold text-navy">
-                {h.rates[r.id].toLocaleString("en-PK")}
+                {h.rates[r.id]!.toLocaleString("en-PK")}
               </p>
             </div>
           ))}

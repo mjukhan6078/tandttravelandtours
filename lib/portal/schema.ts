@@ -21,7 +21,7 @@ export type Field =
   /** Several uploaded images, saved as a list of paths. */
   | (Base & { kind: "images" })
   /** A number per fixed key (room type, vehicle). Optional ones may be left blank. */
-  | (Base & { kind: "numbers"; keys: { id: string; label: string }[] })
+  | (Base & { kind: "numbers"; keys: { id: string; label: string }[]; optionalKeys?: string[] })
   | (Base & { kind: "group"; fields: Field[]; optional?: boolean })
   /** A list of sub-records. `title` names the field shown as each row's heading. */
   | (Base & {
@@ -282,7 +282,9 @@ export const COLLECTIONS: Collection[] = [
         kind: "numbers",
         key: "rates",
         label: "Rate per room per night (PKR)",
+        help: "Leave Quint or Suite blank if the hotel doesn't offer that room.",
         required: true,
+        optionalKeys: ["quint", "suite"],
         keys: ROOMS,
       },
     ],
@@ -642,7 +644,7 @@ function cleanField(f: Field, raw: unknown, where: string): unknown {
       const out: Record<string, number> = {};
       for (const k of f.keys) {
         if (blank(src[k.id])) {
-          if (f.required)
+          if (f.required && !f.optionalKeys?.includes(k.id))
             throw new InputError(`${name}: ${k.label} is required.`);
           continue;
         }

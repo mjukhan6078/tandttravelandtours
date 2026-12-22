@@ -175,7 +175,7 @@ function quote(input: QuoteInput) {
       city: s.city,
       nights: s.nights,
       hotelId: hotel ? hotel.id : null,
-      rooms: suggestRooms(input.adults + input.children, input.room_sharing),
+      rooms: suggestRooms(input.adults + input.children, input.room_sharing, hotel ?? undefined),
       breakfast: Boolean(s.breakfast),
     });
   });

@@ -58,7 +58,7 @@ import {
   type RouteId,
   type Stop,
 } from "@/lib/site/pricing";
-import { ROOM_TYPES, formatDistance, type RoomType } from "@/lib/site/hotels";
+import { ROOM_TYPES, formatDistance, roomsOf, type RoomType } from "@/lib/site/hotels";
 import { SAR_TO_PKR, transportRoutes, transportVehicles, type VehicleId } from "@/lib/site/transport";
 import { UMRAH_BUILDER_INTRO, emailInquiry, openWhatsAppInquiry } from "@/lib/inquire/client";
 import QuerySent, { SendButtons, submittedChannel, type SentState } from "@/components/site/QuerySent";
@@ -132,6 +132,14 @@ function normalize(prev: PlannerState, next: PlannerState): PlannerState {
   if (guests !== seated(prev) || next.roomPref !== prev.roomPref) {
     next.stops = next.stops.map((s) => (s.hotelId ? { ...s, rooms: suggestRooms(guests, next.roomPref) } : s));
   }
+
+  // A hotel with no rate for a room type doesn't offer it: re-suggest from the rooms it has.
+  next.stops = next.stops.map((s) => {
+    const h = hotelById(s.hotelId);
+    return h && ROOM_TYPES.some((r) => s.rooms[r.id] && h.rates[r.id] == null)
+      ? { ...s, rooms: suggestRooms(guests, next.roomPref, h) }
+      : s;
+  });
 
   // Enough cars for everyone; reset to the minimum when the vehicle changes.
   const needed = carsNeeded(vehicleById(next.vehicleId), guests);
@@ -785,7 +793,7 @@ function Hotels({ state, update }: { state: PlannerState; update: Update }) {
           const hotel = hotelById(stop.hotelId);
           const beds = bedsIn(stop.rooms);
           const included = breakfastIncluded(hotel);
-          const stayCost = hotel ? ROOM_TYPES.reduce((s, r) => s + stop.rooms[r.id] * hotel.rates[r.id], 0) * stop.nights : 0;
+          const stayCost = hotel ? ROOM_TYPES.reduce((s, r) => s + stop.rooms[r.id] * (hotel.rates[r.id] ?? 0), 0) * stop.nights : 0;
           return (
             <div key={`${i}-${stop.city}`} className="rounded-3xl border border-border p-4 md:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
@@ -815,11 +823,11 @@ function Hotels({ state, update }: { state: PlannerState; update: Update }) {
                   <HotelSummary hotel={hotel} onChange={() => setPicking(i)} />
 
                   <div className="mt-4 grid gap-2 sm:grid-cols-3">
-                    {ROOM_TYPES.map((r) => (
+                    {roomsOf(hotel).map((r) => (
                       <div key={r.id} className="flex items-center justify-between rounded-2xl bg-surface p-2.5 pl-3">
                         <div>
                           <p className="text-sm font-bold text-navy">{r.label}</p>
-                          <p className="text-[11px] text-muted-foreground">{formatPKR(hotel.rates[r.id])}/night</p>
+                          <p className="text-[11px] text-muted-foreground">{formatPKR(hotel.rates[r.id]!)}/night</p>
                         </div>
                         <Stepper
                           value={stop.rooms[r.id]}

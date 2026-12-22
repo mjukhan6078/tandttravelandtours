@@ -47,8 +47,8 @@ export type Hotel = {
   imagePosition?: string;
   /** Required for openly licensed photos (CC BY / BY-SA): shown on the card. */
   photoCredit?: { author: string; license: string; licenseUrl: string; source: string };
-  /** PKR per room per night. */
-  rates: Record<RoomType, number>;
+  /** PKR per room per night. A hotel without a quint or suite rate doesn't offer that room. */
+  rates: Record<"double" | "triple" | "quad", number> & { quint?: number; suite?: number };
 };
 
 export const hotels: Hotel[] = [
@@ -248,6 +248,9 @@ export function formatDistance(m: number): string {
 export function walkMinutes(m: number): number {
   return Math.max(1, Math.round(m / 80));
 }
+
+/** The room types a hotel has a rate for. */
+export const roomsOf = (h: Hotel) => ROOM_TYPES.filter((r) => h.rates[r.id] != null);
 
 export function lowestRate(h: Hotel): number {
   return Math.min(...Object.values(h.rates));
